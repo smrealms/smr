@@ -5,9 +5,10 @@ namespace Smr;
 class SectorsFile {
 
 	/**
-	 * Create a ".smr" sectors file. If player is null, create with admin vision.
+	 * Prepare the contents of a Sectors File for a given gameID. If player is null,
+	 * create with admin vision.
 	 */
-	public static function create(int $gameID, ?Player $player): never {
+	public static function prepareContents(int $gameID, ?Player $player): string {
 		// NOTE: If the format of this file is changed in an incompatible way,
 		// make sure to update the SMR_FILE_VERSION!
 
@@ -172,18 +173,26 @@ class SectorsFile {
 			Sector::clearCache();
 		}
 
-		$size = strlen($file);
+		return $file;
+	}
+
+	/**
+	 * Create a ".smr" sectors file. If player is null, create with admin vision.
+	 */
+	public static function create(int $gameID, ?Player $player): never {
+		$text = self::prepareContents($gameID, $player);
+		$size = strlen($text);
 
 		header('Pragma: public');
 		header('Expires: 0');
 		header('Cache-Control: must-revalidate, post-check=0, pre-check=0');
 		header('Cache-Control: private', false);
 		header('Content-Type: application/force-download');
-		header('Content-Disposition: attachment; filename="' . $game->getName() . '.smr"');
+		header('Content-Disposition: attachment; filename="' . Game::getGame($gameID)->getName() . '.smr"');
 		header('Content-Transfer-Encoding: binary');
 		header('Content-Length: ' . $size);
 
-		echo $file;
+		echo $text;
 
 		exit;
 	}
