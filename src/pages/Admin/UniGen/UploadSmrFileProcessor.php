@@ -32,6 +32,11 @@ class UploadSmrFileProcessor extends AccountPageProcessor {
 			throw new Exception('Failed to read temporary file');
 		}
 
+		$this->import($ini_str);
+		new EditGalaxy(canEdit: true, gameID: $this->gameID)->go();
+	}
+
+	public function import(string $ini_str): void {
 		// We only care about the sections after [Metadata], and the earlier
 		// sections have invalid INI key characters (e.g. Creonti "Big Daddy", Salvene
 		// Supply & Plunder). For this reason, we simply remove the offending sections
@@ -50,10 +55,13 @@ class UploadSmrFileProcessor extends AccountPageProcessor {
 			create_error('Uploaded v' . $version . ' is incompatible with server expecting v' . SMR_FILE_VERSION);
 		}
 
-		// Create the galaxies
+		// PHP parses exported galaxy IDs as integer keys.
+		if (!Type::array(keyType: Type::int())->accepts($data['Galaxies'])) {
+			throw new Exception('Invalid SMR galaxy IDs.');
+		}
 		foreach ($data['Galaxies'] as $galID => $details) {
 			[$width, $height, $type, $name, $maxForceTime] = explode(',', $details);
-			$galaxy = Galaxy::createGalaxy($this->gameID, str2int($galID));
+			$galaxy = Galaxy::createGalaxy($this->gameID, $galID);
 			$galaxy->setWidth(str2int($width));
 			$galaxy->setHeight(str2int($height));
 			$galaxy->setGalaxyType($type);
@@ -140,14 +148,12 @@ class UploadSmrFileProcessor extends AccountPageProcessor {
 		// (otherwise they are overwritten somewhere while forwarding)
 		Sector::saveSectors();
 		Port::savePorts();
-
-		new EditGalaxy(canEdit: true, gameID: $this->gameID)->go();
 	}
 
 	/**
 	 * Parses an SMR export into the section/value structure it requires.
 	 *
-	 * @return array<string, array<string, string>>
+	 * @return array<string, array<array-key, string>>
 	 */
 	private function parseSmrFile(string $contents): array {
 		$data = parse_ini_string($contents, true, INI_SCANNER_RAW);
@@ -155,7 +161,7 @@ class UploadSmrFileProcessor extends AccountPageProcessor {
 			throw new Exception('Failed to parse SMR file. Please check the file for errors.');
 		}
 
-		$sectionType = Type::array(valueType: Type::string(), keyType: Type::string());
+		$sectionType = Type::array(valueType: Type::string());
 		$type = Type::array(valueType: $sectionType, keyType: Type::string());
 		if (!$type->accepts($data)) {
 			throw new Exception('Invalid SMR file sections.');
