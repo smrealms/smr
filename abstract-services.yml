@@ -78,7 +78,7 @@ services:
             - ./test:/smr/test:rw
 
     mysql-base:
-        image: mysql:8.1
+        image: mysql:8.4
         # By using the default image, we must expose the secrets in
         # the runtime environment (because we can't specify build args).
         environment:
