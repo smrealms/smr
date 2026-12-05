@@ -29,35 +29,6 @@ class AllianceForces extends PlayerPage {
 
 		$db = Database::getInstance();
 		$dbResult = $db->read('
-		SELECT
-			IFNULL(sum(mines), 0) as tot_mines,
-			IFNULL(sum(combat_drones), 0) as tot_cds,
-			IFNULL(sum(scout_drones), 0) as tot_sds
-		FROM sector_has_forces JOIN player ON player.player_id = sector_has_forces.owner_player_id
-		WHERE player.game_id = :game_id
-			AND player.alliance_id = :alliance_id
-			AND expire_time >= :now', [
-			'game_id' => $db->escapeNumber($alliance->getGameID()),
-			'alliance_id' => $db->escapeNumber($alliance->getAllianceID()),
-			'now' => $db->escapeNumber(Epoch::time()),
-		]);
-		$dbRecord = $dbResult->record();
-
-		// Get total number of forces
-		$total = [
-			'Mines' => $dbRecord->getInt('tot_mines'),
-			'CDs' => $dbRecord->getInt('tot_cds'),
-			'SDs' => $dbRecord->getInt('tot_sds'),
-		];
-
-			// Get total cost of forces
-		$totalCost = [
-			'Mines' => $total['Mines'] * HardwareType::get(HARDWARE_MINE)->cost,
-			'CDs' => $total['CDs'] * HardwareType::get(HARDWARE_COMBAT)->cost,
-			'SDs' => $total['SDs'] * HardwareType::get(HARDWARE_SCOUT)->cost,
-		];
-
-		$dbResult = $db->read('
 		SELECT sector_has_forces.*
 		FROM player
 		JOIN sector_has_forces ON player.player_id = sector_has_forces.owner_player_id
@@ -70,10 +41,26 @@ class AllianceForces extends PlayerPage {
 			'now' => $db->escapeNumber(Epoch::time()),
 		]);
 
+		$total = ['Mines' => 0, 'CDs' => 0, 'SDs' => 0];
 		$forces = [];
 		foreach ($dbResult->records() as $dbRecord) {
-			$forces[] = Force::getForce($player->getGameID(), $dbRecord->getInt('sector_id'), $dbRecord->getInt('owner_player_id'), false, $dbRecord);
+			$force = Force::getForce(
+				gameID: $player->getGameID(),
+				sectorID: $dbRecord->getInt('sector_id'),
+				ownerPlayerID: $dbRecord->getInt('owner_player_id'),
+				dbRecord: $dbRecord,
+			);
+			$forces[] = $force;
+			$total['Mines'] += $force->getMines();
+			$total['CDs'] += $force->getCDs();
+			$total['SDs'] += $force->getSDs();
 		}
+
+		$totalCost = [
+			'Mines' => $total['Mines'] * HardwareType::get(HARDWARE_MINE)->cost,
+			'CDs' => $total['CDs'] * HardwareType::get(HARDWARE_COMBAT)->cost,
+			'SDs' => $total['SDs'] * HardwareType::get(HARDWARE_SCOUT)->cost,
+		];
 
 		$template->pageRenderer = fn() => AllianceForcesRenderer::render(
 			template: $template,
