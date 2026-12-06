@@ -73,7 +73,7 @@ try {
 		create_error('Your login and password cannot be the same!');
 	}
 
-	$referral = Request::getInt('referral_id');
+	$referral = Request::getInt('referral_id', 0);
 
 	$timez = Request::getInt('timez');
 
