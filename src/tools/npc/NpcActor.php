@@ -52,6 +52,17 @@ class NpcActor {
 			'Alliance' => $player->getAlliance()->getAllianceName(),
 		]);
 
+		// Get NPC Galaxy (from alliance leader's planet)
+		$this->npcGalaxyID = self::getNpcGalaxyID($player);
+
+		// Initialize the trade route for this NPC (before acquiring sector lock)
+		$this->allTradeRoutes = findRoutes($player, $this->npcGalaxyID);
+		shuffle($this->allTradeRoutes); // randomize
+		$this->changeRoute();
+
+		$player = $this->lockPlayerSector($player);
+		$player->updateTurns();
+
 		// Ensure the NPC doesn't think it's under attack at startup,
 		// since this could cause it to get stuck in a loop in Fed.
 		$player->setUnderAttack(false);
@@ -60,21 +71,13 @@ class NpcActor {
 		// but this ensures a clean startup even if shutdown was unclean.
 		$player->deletePlottedCourse();
 
-		// Get NPC Galaxy (from alliance leader's planet)
-		$this->npcGalaxyID = self::getNpcGalaxyID($player);
-
-		// Initialize the trade route for this NPC
-		$this->allTradeRoutes = findRoutes($player, $this->npcGalaxyID);
-		shuffle($this->allTradeRoutes); // randomize
-		$this->changeRoute();
-
 		// Upgrade ship if possible, reset hardware to max, etc.
 		setupShip($player);
 
 		// Launch from planet, if necessary
 		$player->setLandedOnPlanet(false);
 
-		// Update database (not essential to have a lock here)
+		// Update database
 		$player->update();
 
 		$this->startingCredits = $player->getCredits();
@@ -99,12 +102,12 @@ class NpcActor {
 		return Player::getPlayer($this->playerID, forceUpdate: true);
 	}
 
-	public function hasTakenActions(): bool {
+	private function hasTakenActions(): bool {
 		return $this->actions > 0;
 	}
 
 	public function shutdown(): void {
-		$player = $this->refreshPlayer();
+		$player = $this->lockPlayerSector($this->refreshPlayer());
 		$sector = $player->getSector();
 		if ($sector->offersFederalProtection() && !$player->hasFederalProtection()) {
 			debug('Disarming so we can get Fed protection');
@@ -139,6 +142,17 @@ class NpcActor {
 	public function processNextAction(): never {
 		// We have to reload player on each loop
 		$player = $this->refreshPlayer();
+
+		// Before locking, extra sleep if we're trading at a port to make the
+		// NPC more vulnerable.
+		if (
+			$this->tradeRoute?->getCurrentSectorID() === $player->getSectorID()
+			&& !$player->hasPlottedCourse()
+		) {
+			sleepNPC();
+		}
+
+		$player = $this->lockPlayerSector($player);
 		$action = $this->getNextAction($player);
 
 		global $forwardedPage;
@@ -160,21 +174,20 @@ class NpcActor {
 		// The next "page request" must occur at an updated time.
 		Epoch::update();
 		Session::getInstance()->setCurrentPage($action);
+		$action->build($player);
+	}
 
-		// Acquire a lock in the sector where we chose our action
+	private function lockPlayerSector(Player $player): Player {
 		$lock = SectorLock::getInstance();
 		$lock->acquireForPlayer($player);
 
 		clearCaches(); // do not retain anything from before lock acquisition
 		$player = $this->refreshPlayer();
 		if ($player->getSectorID() !== $lock->getSectorID()) {
-			// NPC sector was modified externally (e.g. back to HQ in a pod) while
-			// deciding what to do, so skip this action and select a new action.
-			debug('Player sector has changed from lock sector. Will try another action.');
-			throw new ForwardAction();
+			debug('Player sector changed while acquiring the sector lock.');
+			throw new FinalAction();
 		}
-
-		$action->build($player);
+		return $player;
 	}
 
 	private function getNextAction(Player $player): PlayerPageProcessor {
@@ -260,7 +273,12 @@ class NpcActor {
 				return plotToSector($player, $targetSectorID);
 			}
 
-			$port = $player->getSector()->getPort();
+			$port = $player->getSector()->getPortOrNull();
+			if ($port === null || !$port->hasGood($currentRoute->getGoodID(), $transaction)) {
+				debug('Trade route is no longer available at this port.');
+				$this->changeRoute();
+				throw new ForwardAction();
+			}
 			$tradeRestriction = $port->getTradeRestriction($player);
 			if ($tradeRestriction !== false) {
 				debug('We cannot trade at this port: ' . $tradeRestriction);

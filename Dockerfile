@@ -22,7 +22,7 @@ FROM php:8.5.14-apache
 RUN apt-get --quiet=2 update \
 	&& apt-get --quiet=2 install zip unzip \
 	&& rm -rf /var/lib/apt/lists/* \
-	&& docker-php-ext-install pdo_mysql calendar > /dev/null
+	&& docker-php-ext-install pdo_mysql calendar pcntl > /dev/null
 
 # Set the baseline php.ini version (default to production)
 ARG NO_DEV=1
@@ -30,12 +30,11 @@ RUN MODE=$([ "$NO_DEV" = "0" ] && echo "development" || echo "production") \
 	&& echo "Using $MODE php.ini" \
 	&& mv "$PHP_INI_DIR/php.ini-$MODE" "$PHP_INI_DIR/php.ini"
 
-# Install PHP modules needed for development (xdebug and pcntl)
+# Install Xdebug for development
 # xdebug profiler output will go to /tmp/xdebug
 RUN if [ "$NO_DEV" = "0" ]; \
 	then \
-		docker-php-ext-install pcntl \
-		&& curl -fsSL https://github.com/php/pie/releases/latest/download/pie.phar -o /tmp/pie.phar \
+		curl -fsSL https://github.com/php/pie/releases/latest/download/pie.phar -o /tmp/pie.phar \
 		&& php /tmp/pie.phar install --no-cache xdebug/xdebug:3.5.3 \
 		&& rm /tmp/pie.phar \
 		&& echo "xdebug.output_dir = /tmp/xdebug" > "$PHP_INI_DIR/conf.d/xdebug.ini" \

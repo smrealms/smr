@@ -1,5 +1,6 @@
 <?php declare(strict_types=1);
 
+use React\EventLoop\StreamSelectLoop;
 use Smr\Combat\Weapon\Weapon;
 use Smr\Container\DiContainer;
 use Smr\Database;
@@ -11,6 +12,8 @@ use Smr\Npc\Exceptions\AbandonTradeRoute;
 use Smr\Npc\Exceptions\FinalAction;
 use Smr\Npc\Exceptions\ForwardAction;
 use Smr\Npc\NpcDriver;
+use Smr\Npc\NpcWorker;
+use Smr\Npc\ScheduleTraders;
 use Smr\Page\Page;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Pages\Account\ErrorDisplay;
@@ -27,7 +30,6 @@ use Smr\Race;
 use Smr\Routes\MultiplePortRoute;
 use Smr\Routes\RouteGenerator;
 use Smr\Sector;
-use Smr\SectorLock;
 use Smr\Session;
 use Smr\Ship;
 use Smr\TradeGood;
@@ -144,18 +146,31 @@ const SHIP_UPGRADE_PATH = [
 ];
 
 try {
-	$npcDriver = new NpcDriver();
-	while ($npcDriver->run() === false) {
-		// No actions taken, try another NPC
+	$options = getopt('', ['worker:']);
+	if ($options === false) {
+		throw new InvalidArgumentException('Usage: php npc.php [--worker PLAYER_ID]');
 	}
+	$isWorker = array_key_exists('worker', $options);
+
+	if (!$isWorker) {
+		$runner = new NpcDriver(new StreamSelectLoop(), [new ScheduleTraders()]);
+	} else {
+		if (!is_string($options['worker'])) {
+			throw new InvalidArgumentException('Usage: php npc.php [--worker PLAYER_ID]');
+		}
+		$playerID = str2int($options['worker']);
+		$runner = new NpcWorker($playerID);
+	}
+
+	$runner->run();
 } catch (Throwable $e) {
 	logException($e);
+	exit(1);
 }
-// Try to shut down cleanly
-exitNPC();
 
 function debug(string $message, mixed $debugObject = null): void {
-	echo date('Y-m-d H:i:s - ') . $message . ($debugObject !== null ? EOL . var_export($debugObject, true) : '') . EOL;
+	echo date('Y-m-d H:i:s ') . '[pid ' . getmypid() . '] '
+		. $message . ($debugObject !== null ? EOL . var_export($debugObject, true) : '') . EOL;
 	if (NPC_LOG_TO_DATABASE) {
 		$session = Session::getInstance();
 		$accountID = $session->getAccountID();
@@ -197,39 +212,7 @@ function sleepNPC(): void {
 	usleep(rand(NPC_MIN_SLEEP_TIME, NPC_MAX_SLEEP_TIME)); //Sleep for a random time
 }
 
-// Releases an NPC when it is done working
-function releaseNPC(): void {
-	$session = Session::getInstance();
-	if (!$session->hasAccount()) {
-		debug('releaseNPC: no NPC to release');
-		return;
-	}
-	$player = $session->getPlayer();
-	$db = Database::getInstance();
-	$changedRows = $db->update(
-		'npc_players',
-		['working' => $db->escapeBoolean(false)],
-		$player->SQLID,
-	);
-	if ($changedRows > 0) {
-		$msg = 'Released NPC';
-	} else {
-		$msg = 'Failed to release NPC';
-	}
-	debug($msg, [...$player->SQLID, 'name' => $player->getPlayerName()]);
-
-	// Delete sector lock associated with this NPC
-	SectorLock::resetInstance();
-}
-
-function exitNPC(): never {
-	debug('Exiting NPC script.');
-	releaseNPC();
-	exit;
-}
-
 function tradeGoods(int $goodID, Player $player, Port $port): PlayerPageProcessor {
-	sleepNPC(); //We have an extra sleep at port to make the NPC more vulnerable.
 	$ship = $player->getShip();
 	$relations = $player->getRelation($port->getRaceID());
 
@@ -478,7 +461,7 @@ function setupShip(Player $player): void {
 		$ship->setIllusion($illusionShipID, rand(8, 25), rand(6, 20));
 	}
 
-	// Update database (not essential to have a lock here)
+	// Update player and ship while holding the sector lock.
 	$player->update();
 	$ship->update();
 }
@@ -579,7 +562,8 @@ function findRoutes(Player $player, ?int $galaxyID): array {
 		throw new FinalAction();
 	}
 
-	$db->insert('route_cache', [
+	// Replace in case another NPC inserted this key while we computed routes.
+	$db->replace('route_cache', [
 		...$routeCacheKey,
 		'routes' => $db->escapeObject($routesMerged, true),
 	]);

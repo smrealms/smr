@@ -53,6 +53,9 @@ services:
     # Base configuration for the SMR command line tools
     smr-cli:
         extends: smr-base
+        # Override php-apache image's SIGWINCH stop signal so that Docker sends
+        # a SIGTERM, which our CLI programs handle for graceful shutdown.
+        stop_signal: SIGTERM
         networks:
             - backend
         depends_on:
