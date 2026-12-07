@@ -70,8 +70,7 @@ class SectorMoveProcessor extends PlayerPageProcessor {
 		}
 
 		// log action
-		$targetSector = Sector::getSector($player->getGameID(), $this->targetSectorID);
-		$player->log(LOG_TYPE_MOVEMENT, 'Walks to sector : ' . $targetSector->getSectorID());
+		$player->log(LOG_TYPE_MOVEMENT, 'Walks to sector : ' . $this->targetSectorID);
 
 		// send scout msg
 		$sector->leavingSector($player, $movement);
