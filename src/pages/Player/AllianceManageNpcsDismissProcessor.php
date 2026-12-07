@@ -4,6 +4,7 @@ namespace Smr\Pages\Player;
 
 use Smr\Alliance;
 use Smr\Database;
+use Smr\NpcLock;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
 
@@ -14,19 +15,17 @@ class AllianceManageNpcsDismissProcessor extends PlayerPageProcessor {
 	) {}
 
 	public function build(Player $player): never {
-		$npc = Player::getPlayer($this->npcPlayerID);
-		if (!$npc->sameAlliance($player)) {
-			create_error('You cannot dismiss an NPC that is not in your alliance!');
-		}
-
-		// Dismissing an NPC while working could lead to abuse, so forbid it.
-		$db = Database::getInstance();
-		$dbResult = $db->select('npc_players', $npc->SQLID);
-		if ($dbResult->record()->getBoolean('working')) {
+		$gotLock = NpcLock::withLock($this->npcPlayerID, function() use ($player) {
+			$npc = Player::getPlayer($this->npcPlayerID, forceUpdate: true);
+			if (!$npc->sameAlliance($player)) {
+				create_error('You cannot dismiss an NPC that is not in your alliance!');
+			}
+			self::dismissNpc($npc, $player);
+		});
+		if (!$gotLock) {
+			// Dismissing an NPC while working could lead to abuse, so forbid it.
 			create_error('You cannot dismiss an NPC while it is on the job! Wait for it to finish working.');
 		}
-
-		self::dismissNpc($npc, $player);
 
 		new AllianceManageNpcs()->go();
 	}

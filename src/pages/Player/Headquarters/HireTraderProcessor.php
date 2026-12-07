@@ -3,6 +3,7 @@
 namespace Smr\Pages\Player\Headquarters;
 
 use Smr\Database;
+use Smr\NpcLock;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
 
@@ -21,24 +22,38 @@ class HireTraderProcessor extends PlayerPageProcessor {
 		}
 		$player->decreaseCredits($this->hireCost);
 
-		// Leave NPC alliance and join player's alliance (this should be locked)
-		$npc = Player::getPlayer($this->npcPlayerID);
-		$npcAlliance = $npc->getAlliance();
-		if ($npcAlliance->getNumMembers() === 1) {
-			$npcAlliance->setLeaderPlayerID(0);
-			$npcAlliance->update();
-		}
-		$npc->leaveAlliance();
-		$npc->joinAlliance($player->getAllianceID());
-		$npc->update(); // make sure Alliance::getMembers is accurate
+		$gotLock = NpcLock::withLock($this->npcPlayerID, function() use ($player) {
+			$npc = Player::getPlayer($this->npcPlayerID, forceUpdate: true);
 
-		// Enable NPC
-		$db = Database::getInstance();
-		$db->update(
-			'npc_players',
-			['active' => $db->escapeBoolean(true)],
-			$npc->SQLID,
-		);
+			// Make sure the NPC is still in the NPC for-hire alliance.
+			$npcAlliance = $npc->getAlliance();
+			if ($npcAlliance->getAllianceName() !== NPC_FOR_HIRE_ALLIANCE_NAME) {
+				create_error('This NPC is no longer available for hire.');
+			}
+
+			// If last NPC in the NPC alliance, "disband" it.
+			if ($npcAlliance->getNumMembers() === 1) {
+				$npcAlliance->setLeaderPlayerID(0);
+				$npcAlliance->update();
+			}
+
+			// Leave NPC alliance and join player's alliance
+			$npc->leaveAlliance();
+			$npc->joinAlliance($player->getAllianceID());
+			$npc->update(); // make sure Alliance::getMembers is accurate
+
+			// Enable NPC
+			$db = Database::getInstance();
+			$db->update(
+				'npc_players',
+				['active' => $db->escapeBoolean(true)],
+				$npc->SQLID,
+			);
+		});
+		if (!$gotLock) {
+			// Tried to hire the NPC at the same time as another player.
+			create_error('This NPC is no longer available for hire.');
+		}
 
 		new HireTrader($this->locationID)->go();
 	}

@@ -6,6 +6,7 @@ README.md
 
 # Ignore directories that will be volume-mounted
 config
+npc_logs
 opendkim
 vol_*
 

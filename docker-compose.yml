@@ -87,7 +87,10 @@ services:
             file: abstract-services.yml
             service: smr-cli
         command: php src/tools/npc/npc.php
-        restart: "no"
+        volumes:
+            - ./npc_logs:/npc_logs
+        # Give NPCs time to run actions to shutdown gracefully
+        stop_grace_period: 25s
 
     traefik:
         image: traefik:v3.8
