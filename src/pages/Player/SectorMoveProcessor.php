@@ -5,7 +5,6 @@ namespace Smr\Pages\Player;
 use Smr\MovementType;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
-use Smr\Sector;
 use Smr\SectorLock;
 
 class SectorMoveProcessor extends PlayerPageProcessor {
