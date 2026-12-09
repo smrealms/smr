@@ -5,7 +5,6 @@ namespace Smr\Pages\Player;
 use Smr\MovementType;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
-use Smr\Sector;
 use Smr\SectorLock;
 
 class SectorMoveProcessor extends PlayerPageProcessor {
@@ -70,8 +69,7 @@ class SectorMoveProcessor extends PlayerPageProcessor {
 		}
 
 		// log action
-		$targetSector = Sector::getSector($player->getGameID(), $this->targetSectorID);
-		$player->log(LOG_TYPE_MOVEMENT, 'Walks to sector : ' . $targetSector->getSectorID());
+		$player->log(LOG_TYPE_MOVEMENT, 'Walks to sector : ' . $this->targetSectorID);
 
 		// send scout msg
 		$sector->leavingSector($player, $movement);
