@@ -548,20 +548,17 @@ function findRoutes(Player $player, ?int $galaxyID): array {
 	$maxDistance = 15;
 
 	$db = Database::getInstance();
-	$dbResult = $db->select(
-		'route_cache',
-		[
-			'game_id' => $player->getGameID(),
-			'max_ports' => $maxNumberOfPorts,
-			'goods_allowed' => $db->escapeObject($tradeGoods),
-			'races_allowed' => $db->escapeObject($tradeRaces),
-			'start_sector_id' => $startSectorID,
-			'end_sector_id' => $endSectorID,
-			'routes_for_port' => $routesForPort,
-			'max_distance' => $maxDistance,
-		],
-		['routes'],
-	);
+	$routeCacheKey = [
+		'game_id' => $player->getGameID(),
+		'max_ports' => $maxNumberOfPorts,
+		'goods_allowed' => $db->escapeObject($tradeGoods),
+		'races_allowed' => $db->escapeObject($tradeRaces),
+		'start_sector_id' => $startSectorID,
+		'end_sector_id' => $endSectorID,
+		'routes_for_port' => $routesForPort,
+		'max_distance' => $maxDistance,
+	];
+	$dbResult = $db->select('route_cache', $routeCacheKey, ['routes']);
 	if ($dbResult->hasRecord()) {
 		$routes = $dbResult->record()->getObject('routes', true);
 		if (!Type::array(valueType: Type::object(MultiplePortRoute::class))->accepts($routes)) {
@@ -595,14 +592,7 @@ function findRoutes(Player $player, ?int $galaxyID): array {
 	}
 
 	$db->insert('route_cache', [
-		'game_id' => $player->getGameID(),
-		'max_ports' => $maxNumberOfPorts,
-		'goods_allowed' => $db->escapeObject($tradeGoods),
-		'races_allowed' => $db->escapeObject($tradeRaces),
-		'start_sector_id' => $startSectorID,
-		'end_sector_id' => $endSectorID,
-		'routes_for_port' => $routesForPort,
-		'max_distance' => $maxDistance,
+		...$routeCacheKey,
 		'routes' => $db->escapeObject($routesMerged, true),
 	]);
 	debug('Found Routes: #' . count($routesMerged));
