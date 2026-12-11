@@ -18,7 +18,7 @@ RUN rm -rf node_modules
 
 #---------------------------
 
-FROM php:8.5.13-apache
+FROM php:8.6.0-apache
 RUN apt-get --quiet=2 update \
 	&& apt-get --quiet=2 install zip unzip \
 	&& rm -rf /var/lib/apt/lists/* \
