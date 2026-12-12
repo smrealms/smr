@@ -12,7 +12,7 @@ class AccountEditSearchProcessor extends AccountPageProcessor {
 	public function build(Account $account): never {
 		$db = Database::getInstance();
 
-		$account_id = Request::getInt('account_id');
+		$account_id = Request::getInt('account_id', 0);
 		$player_name = Request::get('player_name');
 		$searchGameID = Request::getInt('game_id');
 
