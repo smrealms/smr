@@ -293,6 +293,10 @@ class Planet implements NormalCombatantInterface {
 		return $this->sectorID;
 	}
 
+	public function getSector(): Sector {
+		return Sector::getSector(gameID: $this->gameID, sectorID: $this->sectorID);
+	}
+
 	public function getGalaxy(): Galaxy {
 		return Galaxy::getGalaxyContaining($this->getGameID(), $this->getSectorID());
 	}

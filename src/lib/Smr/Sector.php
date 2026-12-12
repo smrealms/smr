@@ -907,13 +907,15 @@ class Sector {
 	public function getFightingTradersAgainstPlanet(Player $attackingPlayer, Planet $defendingPlanet, bool $allEligible = false): array {
 		$fightingPlayers = [];
 		$alliancePlayers = Player::getSectorPlayersByAlliances($this->getGameID(), $this->getSectorID(), [$attackingPlayer->getAllianceID()]);
-		if (count($alliancePlayers) > 0) {
-			$planetOwner = $defendingPlanet->getOwner();
-			foreach ($alliancePlayers as $playerID => $player) {
-				if ($player->canFight()) {
-					if ($attackingPlayer->traderAttackPlanetAlliance($player) && !$planetOwner->planetNAPAlliance($player)) {
-						$fightingPlayers[$playerID] = $alliancePlayers[$playerID];
-					}
+		$planetOwner = $defendingPlanet->getOwner();
+		foreach ($alliancePlayers as $playerID => $player) {
+			// NPCs will only attack NPC planets, for now at least
+			if ($player->isNPC() && !$planetOwner->isNPC()) {
+				continue;
+			}
+			if ($player->canFight()) {
+				if ($attackingPlayer->traderAttackPlanetAlliance($player) && !$planetOwner->planetNAPAlliance($player)) {
+					$fightingPlayers[$playerID] = $alliancePlayers[$playerID];
 				}
 			}
 		}
@@ -933,10 +935,22 @@ class Sector {
 		$fightingPlayers = ['Attackers' => [], 'Defenders' => []];
 		$alliancePlayers = Player::getSectorPlayersByAlliances($this->getGameID(), $this->getSectorID(), [$attackingPlayer->getAllianceID(), $defendingPlayer->getAllianceID()]);
 		foreach ($alliancePlayers as $playerID => $player) {
+			// NPCs will only join ship vs. ship if defending another NPC
 			if ($player->canFight()) {
-				if ($attackingPlayer->traderAttackTraderAlliance($player) && !$defendingPlayer->traderDefendTraderAlliance($player) && !$defendingPlayer->traderNAPAlliance($player)) {
+				if (
+					$attackingPlayer->traderAttackTraderAlliance($player)
+					&& !$defendingPlayer->traderDefendTraderAlliance($player)
+					&& !$defendingPlayer->traderNAPAlliance($player)
+					&& !$player->isNPC()
+				) {
 					$fightingPlayers['Attackers'][$playerID] = $player;
-				} elseif ($defendingPlayer->traderDefendTraderAlliance($player) && !$attackingPlayer->traderAttackTraderAlliance($player) && !$attackingPlayer->traderNAPAlliance($player) && ($checkForCloak === false || $attackingPlayer->canSee($player))) {
+				} elseif (
+					$defendingPlayer->traderDefendTraderAlliance($player)
+					&& !$attackingPlayer->traderAttackTraderAlliance($player)
+					&& !$attackingPlayer->traderNAPAlliance($player)
+					&& ($checkForCloak === false || $attackingPlayer->canSee($player))
+					&& (!($player->isNPC() ^ $defendingPlayer->isNPC()))
+				) {
 					$fightingPlayers['Defenders'][$playerID] = $player;
 				}
 			}
@@ -1038,6 +1052,10 @@ class Sector {
 
 	public function getSectorScanHREF(Player $player): string {
 		return Globals::getSectorScanHREF($player, $this->getSectorID());
+	}
+
+	public function getBBLink(): string {
+		return Globals::getSectorBBLink($this->sectorID);
 	}
 
 	public function hasX(mixed $x, ?Player $player = null): bool {

@@ -31,10 +31,10 @@ class ScheduleTraders implements ScheduleInterface {
 			FROM npc_players
 			JOIN game USING(game_id)
 			JOIN player USING(player_id)
-			WHERE npc_players.active = \'TRUE\' AND player.npc = \'TRUE\'
+			WHERE npc_players.npc_type = :npc_type AND npc_players.active = \'TRUE\' AND player.npc = \'TRUE\'
 				AND game.start_time < :now AND game.end_time > :now
 			ORDER BY player.last_turn_update, npc_players.player_id',
-			['now' => time()],
+			['npc_type' => $this->type()->value, 'now' => time()],
 		);
 		foreach ($result->records() as $record) {
 			yield $record->getInt('player_id');

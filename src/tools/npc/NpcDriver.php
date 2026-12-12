@@ -45,6 +45,7 @@ class NpcDriver {
 		}
 
 		// Run the loop, and make sure we don't leak any workers afterwards
+		error_log('Starting main driver loop');
 		try {
 			$this->loop->run();
 		} finally {
@@ -109,7 +110,8 @@ class NpcDriver {
 
 		// "exec" replaces the shell so signals are delivered to the PHP worker.
 		$command = 'exec ' . escapeshellarg(PHP_BINARY)
-			. ' ' . escapeshellarg(__DIR__ . '/npc.php') . ' --worker ' . $playerID;
+			. ' ' . escapeshellarg(__DIR__ . '/npc.php') . ' --worker ' . $playerID
+			. ' --type ' . escapeshellarg($type->value);
 		$worker = new Process(
 			cmd: $command,
 			fds: [

@@ -63,6 +63,17 @@ class ShipTest extends TestCase {
 		self::assertSame(0, $ship->getCost());
 	}
 
+	public function test_getDefense_includes_remaining_shields_armour_and_drones(): void {
+		$ship = new Ship($this->player);
+		$ship->setShields(75);
+		$ship->setArmour(70);
+		$ship->setCDs(2);
+
+		// The two drones push the total past 150, where the rating rounds up to 2.
+		self::assertSame(151, $ship->getDefense());
+		self::assertSame(2, $ship->getDefenseRating());
+	}
+
 	/**
 	 * @param array<int> $expectedIDs
 	 */

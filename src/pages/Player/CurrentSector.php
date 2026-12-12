@@ -142,10 +142,15 @@ class CurrentSector extends PlayerPage {
 		// *******************************************
 		$otherPlayers = $sector->getOtherTraders($player);
 		$visiblePlayers = [];
+		$visibleNpcPlayers = [];
 		$displayCloakedShipMessage = false;
 		foreach ($otherPlayers as $playerID => $otherPlayer) {
 			if ($player->canSee($otherPlayer)) {
-				$visiblePlayers[$playerID] = $otherPlayer;
+				if ($otherPlayer->isNPC()) {
+					$visibleNpcPlayers[$playerID] = $otherPlayer;
+				} else {
+					$visiblePlayers[$playerID] = $otherPlayer;
+				}
 			} else {
 				// Display message if at least one unseen cloaked ship
 				$displayCloakedShipMessage = true;
@@ -164,8 +169,8 @@ class CurrentSector extends PlayerPage {
 			TradeMessage: $this->tradeMessage,
 			PortIsAtWar: $portIsAtWar,
 			VisiblePlayers: $visiblePlayers,
+			VisibleNpcPlayers: $visibleNpcPlayers,
 			DisplayCloakedShipMessage: $displayCloakedShipMessage,
-			SectorPlayersLabel: 'Ships',
 			AttackResults: checkForAttackMessage($this->attackMessage, $player),
 			ThisAccount: $player->getAccount(),
 			ThisPlanet: $sector->getPlanetOrNull(),

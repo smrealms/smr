@@ -5,6 +5,7 @@ namespace Smr;
 use Exception;
 use Smr\Exceptions\AllianceNotFound;
 use Smr\Exceptions\UserError;
+use Smr\Npc\NpcRaiders;
 
 class Alliance {
 
@@ -330,10 +331,31 @@ class Alliance {
 	}
 
 	public function decreaseBank(int $credits): void {
-		if ($credits > $this->bank) {
+		if (!$this->tryDecreaseBank($credits)) {
 			throw new Exception('Do not allow negative credits');
 		}
-		$this->updateBank(-$credits);
+	}
+
+	public function tryDecreaseBank(int $credits): bool {
+		if ($credits < 0) {
+			throw new Exception('Alliance debit must be nonnegative');
+		}
+		if ($credits === 0) {
+			return true;
+		}
+		$db = Database::getInstance();
+		$affected = $db->write('UPDATE alliance
+			SET alliance_account = alliance_account - :credits
+			WHERE ' . self::SQL . ' AND alliance_account >= :credits', [
+			...$this->SQLID,
+			'credits' => $credits,
+		]);
+		if ($affected === 0) {
+			return false;
+		}
+		$this->bank = $db->select('alliance', $this->SQLID, ['alliance_account'])
+			->record()->getInt('alliance_account');
+		return true;
 	}
 
 	private function updateBank(int $creditChange): void {
@@ -486,6 +508,22 @@ class Alliance {
 			return;
 		}
 		$this->flagshipPlayerID = $playerID;
+	}
+
+	public function scheduleOperation(int $time): void {
+		$db = Database::getInstance();
+		$db->transaction(function() use ($db, $time): void {
+			$db->insert('alliance_has_op', [...$this->SQLID, 'time' => $time]);
+			NpcRaiders::syncOpResponses($this);
+		});
+	}
+
+	public function cancelOperation(): void {
+		$db = Database::getInstance();
+		$db->transaction(function() use ($db): void {
+			$db->delete('alliance_has_op', $this->SQLID);
+			$db->delete('alliance_has_op_response', $this->SQLID);
+		});
 	}
 
 	public function getJoinRestriction(Player $player, bool $doAllianceCheck = true, bool $doRecruitingCheck = true): string|false {

@@ -4,6 +4,8 @@ namespace Smr\Pages\Player;
 
 use Smr\Alliance;
 use Smr\Database;
+use Smr\Npc\NpcRaiders;
+use Smr\Npc\NpcType;
 use Smr\NpcLock;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
@@ -32,6 +34,7 @@ class AllianceManageNpcsDismissProcessor extends PlayerPageProcessor {
 
 	public static function dismissNpc(Player $npc, Player $kickedBy): void {
 		// Return to NPC-For-Hire alliance and deactive.
+		$leavingAlliance = $npc->getAlliance();
 		$npc->leaveAlliance($kickedBy);
 		$npcAlliance = Alliance::getAllianceByName(NPC_FOR_HIRE_ALLIANCE_NAME, $npc->getGameID());
 		$npc->joinAlliance($npcAlliance->getAllianceID());
@@ -43,9 +46,14 @@ class AllianceManageNpcsDismissProcessor extends PlayerPageProcessor {
 		$db = Database::getInstance();
 		$db->update(
 			'npc_players',
-			['active' => $db->escapeBoolean(false)],
+			[
+				'active' => $db->escapeBoolean(false),
+				'lock_ship' => $db->escapeBoolean(false),
+				'npc_type' => NpcType::Trader->value,
+			],
 			$npc->SQLID,
 		);
+		NpcRaiders::syncOpResponses($leavingAlliance);
 	}
 
 }
