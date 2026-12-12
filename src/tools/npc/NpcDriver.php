@@ -26,7 +26,7 @@ class NpcDriver {
 	public function __construct(
 		private readonly LoopInterface $loop,
 		private readonly array $schedules,
-		private readonly int $maxWorkers = 4,
+		private readonly int $maxWorkers = 25, // global worker limit
 	) {}
 
 	public function run(): void {
@@ -45,6 +45,7 @@ class NpcDriver {
 		}
 
 		// Run the loop, and make sure we don't leak any workers afterwards
+		error_log('Starting main driver loop');
 		try {
 			$this->loop->run();
 		} finally {
@@ -98,8 +99,9 @@ class NpcDriver {
 		} catch (Throwable $error) {
 			error_log('Failed to dispatch NPC type ' . $type->name . ': ' . $error);
 		} finally {
-			// Close the database connection after a dispatch has executed.
-			// This is necessary to prevent a blocking database timeout error.
+			// Treat each dispatch as a fresh invocation. Cached game data can
+			// become stale and the database connection can time out between calls.
+			clearCaches();
 			Database::resetInstance();
 		}
 	}
@@ -109,7 +111,8 @@ class NpcDriver {
 
 		// "exec" replaces the shell so signals are delivered to the PHP worker.
 		$command = 'exec ' . escapeshellarg(PHP_BINARY)
-			. ' ' . escapeshellarg(__DIR__ . '/npc.php') . ' --worker ' . $playerID;
+			. ' ' . escapeshellarg(__DIR__ . '/npc.php') . ' --worker ' . $playerID
+			. ' --type ' . escapeshellarg($type->value);
 		$worker = new Process(
 			cmd: $command,
 			fds: [

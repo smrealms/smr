@@ -3,6 +3,7 @@
 namespace Smr\Npc;
 
 use Smr\Database;
+use Smr\Player;
 
 class ScheduleTraders implements ScheduleInterface {
 
@@ -26,19 +27,30 @@ class ScheduleTraders implements ScheduleInterface {
 
 	public function selectCandidates(): iterable {
 		// Order by the last turn update as a proxy for available turns.
+		$now = time();
 		$result = Database::getInstance()->read(
-			'SELECT npc_players.player_id
+			'SELECT player.*
 			FROM npc_players
 			JOIN game USING(game_id)
 			JOIN player USING(player_id)
-			WHERE npc_players.active = \'TRUE\' AND player.npc = \'TRUE\'
+			WHERE npc_players.npc_type = :npc_type AND npc_players.active = \'TRUE\' AND player.npc = \'TRUE\'
 				AND game.start_time < :now AND game.end_time > :now
 			ORDER BY player.last_turn_update, npc_players.player_id',
-			['now' => time()],
+			['npc_type' => $this->type()->value, 'now' => $now],
 		);
 		foreach ($result->records() as $record) {
-			yield $record->getInt('player_id');
+			$playerID = $record->getInt('player_id');
+			$player = Player::getPlayer($playerID, dbRecord: $record);
+			if (self::canStart($player, $now)) {
+				yield $playerID;
+			}
 		}
+	}
+
+	public static function canStart(Player $player, int $now): bool {
+		$turnsRequired = rand($player->getMaxTurns() / 2, $player->getMaxTurns());
+		$currentTurns = $player->getTurnsAtTime($now);
+		return $currentTurns > $turnsRequired || $player->canFight();
 	}
 
 }

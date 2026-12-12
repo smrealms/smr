@@ -130,7 +130,6 @@ class MainRenderer {
 			ThisPlanet: $ThisPlanet,
 			ThisPlayer: $ThisPlayer,
 			VisiblePlayers: $AllPlayers,
-			DisplayCloakedShipMessage: false, // landed ships are always visible
 			SectorPlayersLabel: $SectorPlayersLabel,
 		);
 

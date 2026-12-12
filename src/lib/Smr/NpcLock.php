@@ -15,10 +15,14 @@ class NpcLock {
 	 * @param callable(): void $operation
 	 * @return bool Whether the lock was acquired and the operation ran
 	 */
-	public static function withLock(int $playerID, callable $operation): bool {
+	public static function withLock(
+		int $playerID,
+		callable $operation,
+		int $timeout = 0, // in seconds
+	): bool {
 		$db = Database::getInstance();
 		$dbResult = $db->read(
-			'SELECT GET_LOCK(' . self::LOCK_NAME . ', 0) AS acquired',
+			'SELECT GET_LOCK(' . self::LOCK_NAME . ', ' . $timeout . ') AS acquired',
 			['player_id' => $playerID],
 		);
 		$acquired = $dbResult->record()->getNullableInt('acquired');

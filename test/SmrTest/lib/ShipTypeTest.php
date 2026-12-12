@@ -3,8 +3,10 @@
 namespace SmrTest\lib;
 
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use Smr\BuyerRestriction;
+use Smr\Game;
 use Smr\ShipClass;
 use Smr\ShipType;
 
@@ -46,6 +48,23 @@ class ShipTypeTest extends TestCase {
 		foreach ($hardware as $hardwareID => $amount) {
 			self::assertSame($amount, $shipType->getMaxHardware($hardwareID));
 		}
+	}
+
+	// Check the last second before unlock and the exact unlock time.
+	#[TestWith([SHIP_TYPE_FEDERAL_ULTIMATUM, 1, true])]
+	#[TestWith([SHIP_TYPE_FEDERAL_ULTIMATUM, 0, false])]
+	#[TestWith([SHIP_TYPE_PLANETARY_SUPER_FREIGHTER, 1, true])]
+	#[TestWith([SHIP_TYPE_PLANETARY_SUPER_FREIGHTER, 0, false])]
+	#[TestWith([SHIP_TYPE_LIGHT_FREIGHTER, 1, false])]
+	public function test_isLockedForPurchase_uses_game_unlock_time(
+		int $shipTypeID,
+		int $secondsUntilUnlock,
+		bool $locked,
+	): void {
+		$game = $this->createStub(Game::class);
+		$game->method('timeUntilShipUnlock')->willReturn($secondsUntilUnlock);
+
+		self::assertSame($locked, ShipType::get($shipTypeID)->isLockedForPurchase($game));
 	}
 
 	public function test_getAll_matches_get(): void {

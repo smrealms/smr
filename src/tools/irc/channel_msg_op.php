@@ -80,9 +80,7 @@ function channel_msg_op_cancel($fp, Message $msg, Player $player): bool {
 			return true;
 		}
 
-		// just get rid of op
-		$db->delete('alliance_has_op', $alliance->SQLID);
-		$db->delete('alliance_has_op_response', $alliance->SQLID);
+		$alliance->cancelOperation();
 
 		fwrite($fp, 'PRIVMSG ' . $channel . ' :The OP has been canceled.' . EOL);
 		return true;
@@ -122,12 +120,7 @@ function channel_msg_op_set($fp, Message $msg, Player $player): bool {
 			return true;
 		}
 
-		// add op to db
-		$db->insert('alliance_has_op', [
-			'alliance_id' => $player->getAllianceID(),
-			'game_id' => $player->getGameID(),
-			'time' => $op_time,
-		]);
+		$player->getAlliance()->scheduleOperation($op_time);
 
 		fwrite($fp, 'PRIVMSG ' . $channel . ' :The OP has been scheduled.' . EOL);
 		return true;

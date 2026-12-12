@@ -16,6 +16,10 @@ class MissionStateIntegrationTest extends BaseIntegrationSpec {
 		MissionState::clearCache();
 	}
 
+	protected function tearDown(): void {
+		MissionState::clearCache();
+	}
+
 	public function test_database_layer(): void {
 		$missionID = 9;
 		$player = new PlayerFake(gameID: 3, accountID: 7);

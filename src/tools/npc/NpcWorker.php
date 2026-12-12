@@ -2,6 +2,7 @@
 
 namespace Smr\Npc;
 
+use Smr\Database;
 use Smr\Epoch;
 use Smr\Exceptions\SectorLockTimeout;
 use Smr\Npc\Exceptions\FinalAction;
@@ -14,12 +15,16 @@ use Smr\Session;
 
 class NpcWorker {
 
+	private const int ACQUIRE_LOCK_TIMEOUT = 5; // in seconds
+
 	private bool $stopping = false;
+	private ?NpcActor $actor = null;
 
 	public function __construct(
 		private readonly int $playerID,
+		private readonly NpcType $expectedType,
 	) {
-		// Workers finish their current action before stopping.
+		// Workers try to stop gracefully (e.g. return to safety)
 		pcntl_async_signals(true);
 		pcntl_signal(SIGTERM, $this->stop(...));
 		pcntl_signal(SIGINT, $this->stop(...));
@@ -27,39 +32,55 @@ class NpcWorker {
 
 	private function stop(): void {
 		$this->stopping = true;
+		if ($this->actor !== null) {
+			$this->actor->stopping = true;
+		}
 	}
 
 	public function run(): void {
-		if ($this->stopping) {
-			return;
-		}
-
 		// Note that since this lock is tied to the database connection,
 		// workers cannot reconnect to recover from a failed connection.
-		NpcLock::withLock($this->playerID, $this->runActor(...));
+		debug('Starting NPC worker for player ' . $this->playerID);
+		$gotLock = NpcLock::withLock(
+			playerID: $this->playerID,
+			operation: $this->runActor(...),
+			timeout: self::ACQUIRE_LOCK_TIMEOUT,
+		);
+		if (!$gotLock) {
+			debug('Could not acquire lock after ' . self::ACQUIRE_LOCK_TIMEOUT . ' seconds!');
+		}
 	}
 
 	private function runActor(): void {
-		$player = Player::getPlayer($this->playerID);
+		$player = Player::getPlayer($this->playerID, forceUpdate: true);
+		$settings = Database::getInstance()->select('npc_players', $player->SQLID, ['active', 'npc_type']);
+		$record = $settings->record();
+		$type = NpcType::from($record->getString('npc_type'));
+		if (!$record->getBoolean('active') || $this->expectedType !== $type) {
+			debug('NPC status has changed since starting this worker. Exiting.');
+			return;
+		}
 		$session = Session::getInstance();
 		$session->setCurrentPage(new Page());
 		$session->setAccount($player->getAccount());
 		$session->updateGame($player->getGameID());
-		debug('Starting NPC worker', $this->playerID);
 
-		Epoch::update();
 		try {
-			$actor = new NpcActor($this->playerID);
+			$this->actor = $type->createActor($player);
 		} catch (FinalAction) {
 			// Startup conditions not satisfied
 			return;
 		}
 
+		if ($this->stopping) {
+			return;
+		}
+
 		// Loop over actions for this NPC.
-		while (!$this->stopping) {
+		while (true) {
 			Epoch::update();
 			try {
-				$actor->processNextAction();
+				$this->actor->nextAction();
 			} catch (SectorLockTimeout $error) {
 				// On timeout, skip this action and select a new action. This is
 				// comparable to refreshing the page rather than aborting uncleanly.
@@ -71,16 +92,17 @@ class NpcWorker {
 			} finally {
 				$this->finishAction();
 			}
+
 			// Small sleep between actions
-			sleepNPC();
+			sleepNPC($this->stopping);
 		}
 
 		try {
-			$actor->shutdown();
+			$this->actor->shutdown();
 		} finally {
 			$this->finishAction();
 		}
-		debug('Finished NPC worker', $this->playerID);
+		debug('Finished NPC worker for player ' . $this->playerID);
 	}
 
 	private function finishAction(): void {

@@ -25,11 +25,10 @@ class SectorPlayersRenderer {
 		?Planet $ThisPlanet,
 		Player $ThisPlayer,
 		array $VisiblePlayers,
-		bool $DisplayCloakedShipMessage,
 		string $SectorPlayersLabel,
 	): void {
 		?>
-		<div id="players_cs" class="ajax"><?php
+		<div id="cs_<?php echo str_replace(' ', '_', $SectorPlayersLabel); ?>" class="ajax"><?php
 			if (count($VisiblePlayers) > 0) { ?>
 				<table class="standard fullwidth csShips">
 					<tr>
@@ -99,9 +98,6 @@ class SectorPlayersRenderer {
 						</tr><?php
 					} ?>
 				</table><?php
-			}
-			if ($DisplayCloakedShipMessage) {
-				?><p><span class="red bold">WARNING:</span> Sensors have detected the presence of cloaked vessels in this sector</p><?php
 			} ?>
 		</div><br />
 

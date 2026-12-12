@@ -7,6 +7,7 @@ use Smr\Account;
 use Smr\Database;
 use Smr\Galaxy;
 use Smr\Game;
+use Smr\Npc\NpcType;
 use Smr\NpcLock;
 use Smr\Page\AccountPage;
 use Smr\Player;
@@ -73,6 +74,7 @@ class NpcManage extends AccountPage {
 				'active' => $dbRecord->getBoolean('active'),
 				'working' => NpcLock::isLocked($playerID),
 				'lock_ship' => $dbRecord->getBoolean('lock_ship'),
+				'type' => NpcType::from($dbRecord->getString('npc_type')),
 			];
 		}
 

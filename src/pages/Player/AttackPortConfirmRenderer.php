@@ -70,7 +70,6 @@ class AttackPortConfirmRenderer {
 			ThisPlanet: $ThisPlanet,
 			ThisPlayer: $ThisPlayer,
 			VisiblePlayers: $EligibleAttackers,
-			DisplayCloakedShipMessage: false, // only showing allied ships
 			SectorPlayersLabel: $SectorPlayersLabel,
 		);
 		?>

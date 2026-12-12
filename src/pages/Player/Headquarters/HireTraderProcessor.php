@@ -3,6 +3,7 @@
 namespace Smr\Pages\Player\Headquarters;
 
 use Smr\Database;
+use Smr\Npc\NpcType;
 use Smr\NpcLock;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
@@ -46,7 +47,10 @@ class HireTraderProcessor extends PlayerPageProcessor {
 			$db = Database::getInstance();
 			$db->update(
 				'npc_players',
-				['active' => $db->escapeBoolean(true)],
+				[
+					'active' => $db->escapeBoolean(true),
+					'npc_type' => NpcType::Trader->value,
+				],
 				$npc->SQLID,
 			);
 		});

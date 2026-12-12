@@ -8,7 +8,7 @@ class NpcManageRenderer {
 
 	/**
 	 * @param list<array{Name: string, ID: int, Selected: bool}> $Games
-	 * @param array<int, array{default_player_name: string, default_alliance: string, href: string, player: ?array{active: bool, working: bool, lock_ship: bool, disable_toggles: bool, name: string, race: string, alliance: string, ship: string}}> $Npcs
+	 * @param array<int, array{default_player_name: string, default_alliance: string, href: string, player: ?array{active: bool, working: bool, lock_ship: bool, disable_toggles: bool, name: string, type: \Smr\Npc\NpcType, race: string, alliance: string, ship: string}}> $Npcs
 	 * @param list<\Smr\Galaxy> $NpcGalaxyChoices
 	 * @param array<int, string> $NpcGalaxyAllianceChoices
 	 * @param array<int, \Smr\ShipType> $ShipTypes
@@ -47,6 +47,7 @@ class NpcManageRenderer {
 				<tr>
 					<th>ID</th>
 					<th>Active</th>
+					<th>Role</th>
 					<th>Player Name</th>
 					<th>Race</th>
 					<th>Alliance</th>
@@ -60,6 +61,7 @@ class NpcManageRenderer {
 						if ($npc['player'] === null) {
 							$formID = 'npc-create-' . $accountID; ?>
 							<td><form id="<?php echo $formID; ?>" method="POST" action="<?php echo $npc['href']; ?>"></form></td>
+							<td></td>
 							<td><input form="<?php echo $formID; ?>" required name="player_name" value="<?php echo $npc['default_player_name']; ?>" /></td>
 							<td>
 								<select form="<?php echo $formID; ?>" name="race_id"><?php
@@ -87,6 +89,7 @@ class NpcManageRenderer {
 									<input type="hidden" name="active-submit" />
 								</form>
 							</td>
+							<td><?php echo $npcPlayer['type']->value; ?></td>
 							<td><?php echo $npcPlayer['name']; ?></td>
 							<td><?php echo $npcPlayer['race']; ?></td>
 							<td><?php echo $npcPlayer['alliance']; ?></td>
