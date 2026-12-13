@@ -181,12 +181,18 @@ class Player {
 	public static function getSectorPlayers(int $gameID, int $sectorID, bool $forceUpdate = false): array {
 		if ($forceUpdate || !isset(self::$CACHE_SECTOR_PLAYERS[$gameID][$sectorID])) {
 			$db = Database::getInstance();
-			$dbResult = $db->read('SELECT * FROM player WHERE sector_id = :sector_id AND game_id = :game_id AND land_on_planet = :land_on_planet AND (last_cpl_action > :hidden_time OR newbie_turns = 0) ORDER BY last_cpl_action DESC', [
-				'sector_id' => $db->escapeNumber($sectorID),
-				'game_id' => $db->escapeNumber($gameID),
-				'land_on_planet' => $db->escapeBoolean(false),
-				'hidden_time' => $db->escapeNumber(Epoch::time() - TIME_BEFORE_HIDDEN),
-			]);
+			$dbResult = $db->read(
+				'SELECT * FROM player
+				WHERE sector_id = :sector_id AND game_id = :game_id AND land_on_planet = :land_on_planet
+					AND (last_cpl_action > :hidden_time OR newbie_turns = 0)
+				ORDER BY last_cpl_action DESC, player_id ASC',
+				[
+					'sector_id' => $db->escapeNumber($sectorID),
+					'game_id' => $db->escapeNumber($gameID),
+					'land_on_planet' => $db->escapeBoolean(false),
+					'hidden_time' => $db->escapeNumber(Epoch::time() - TIME_BEFORE_HIDDEN),
+				],
+			);
 			$players = [];
 			foreach ($dbResult->records() as $dbRecord) {
 				$playerID = $dbRecord->getInt('player_id');
