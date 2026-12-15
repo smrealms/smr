@@ -2,6 +2,7 @@
 
 namespace Smr;
 
+use InvalidArgumentException;
 use Smr\Combat\Weapon\Weapon;
 
 /**
@@ -92,18 +93,8 @@ class EnhancedWeaponEvent {
 
 		$expires = Epoch::time() + self::DURATION;
 
-		// Determine which bonuses the weapon should have
-		$random = rand(1, 100);
-		if ($random <= 40) {
-			$bonusAccuracy = false;
-			$bonusDamage = true;
-		} elseif ($random <= 80) {
-			$bonusAccuracy = true;
-			$bonusDamage = false;
-		} else {
-			$bonusAccuracy = true;
-			$bonusDamage = true;
-		}
+		// Bonus chances must sum to 100% here
+		[$bonusAccuracy, $bonusDamage] = self::rollBonuses(accuracy: 40, damage: 40, both: 20);
 
 		// We replace instead of insert in the very unlikely case that we have
 		// selected the same configuration twice in a row.
@@ -118,6 +109,28 @@ class EnhancedWeaponEvent {
 		]);
 
 		return new self($gameID, $weaponTypeID, $locationTypeID, $sectorID, $expires, $bonusAccuracy, $bonusDamage);
+	}
+
+	/**
+	 * Roll for weapon bonuses using whole percentages. Any remaining chance gives no bonus.
+	 *
+	 * @return array{bool, bool} Accuracy bonus followed by damage bonus.
+	 */
+	public static function rollBonuses(int $accuracy, int $damage, int $both): array {
+		$total = $accuracy + $damage + $both;
+		if (min($accuracy, $damage, $both) < 0 || $total > 100) {
+			throw new InvalidArgumentException('Invalid bonus percentages');
+		}
+
+		$lastNoBonus = 100 - $total;
+		$lastDamage = $lastNoBonus + $damage;
+		$lastAccuracy = 100 - $both;
+		$roll = rand(min: 1, max: 100);
+
+		return [
+			$roll > $lastDamage,
+			($roll > $lastNoBonus && $roll <= $lastDamage) || $roll > $lastAccuracy,
+		];
 	}
 
 	/**
