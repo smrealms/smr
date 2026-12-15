@@ -6,6 +6,7 @@ use Smr\Account;
 use Smr\Alliance;
 use Smr\Combat\Weapon\Weapon;
 use Smr\Database;
+use Smr\EnhancedWeaponEvent;
 use Smr\Force;
 use Smr\Galaxy;
 use Smr\Page\AccountPageProcessor;
@@ -69,6 +70,15 @@ class NpcManageSetupGalaxyProcessor extends AccountPageProcessor {
 			Weapon::getWeapon(WEAPON_TYPE_HELL_BLASTER),
 		];
 		foreach ($weapons as $orderID => $weapon) {
+			// 35% chance of no bonus
+			[$bonusAccuracy, $bonusDamage] = EnhancedWeaponEvent::rollBonuses(
+				accuracy: 25,
+				damage: 25,
+				both: 15,
+			);
+			$weapon->setBonusAccuracy($bonusAccuracy);
+			$weapon->setBonusDamage($bonusDamage);
+
 			$planet->addMountedWeapon($weapon, $orderID);
 		}
 		$planet->update();
