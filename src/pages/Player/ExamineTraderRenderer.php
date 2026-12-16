@@ -34,7 +34,7 @@ class ExamineTraderRenderer {
 				if ($NewbieKill) { ?>
 					<p class="big red">Your target is a new player, so you will not receive credit for killing them!</p><?php
 				} ?>
-				<p><a class="submitStyle" href="<?php echo $TargetPlayer->getAttackTraderHREF(); ?>">Attack Trader (<?php echo TURNS_TO_SHOOT_SHIP; ?>)</a></p><?php
+				<p class="center"><a class="buttonA enemyExamine" href="<?php echo $TargetPlayer->getAttackTraderHREF(); ?>">Attack Trader (<?php echo TURNS_TO_SHOOT_SHIP; ?>)</a></p><?php
 			} else {
 				?><p class="big red">You have no targets!</p><?php
 			}
