@@ -98,7 +98,7 @@ class ExaminePlanetRenderer {
 
 		<div class="center ajax"><?php
 			if (!$PlanetLand) { ?>
-				<div class="buttonA"><a class="buttonA" href="<?php echo $ThisPlanet->getAttackHREF(); ?>">Attack Planet (<?php echo TURNS_TO_SHOOT_PLANET; ?>)</a></div><?php
+				<div class="buttonA"><a class="buttonA enemyExamine" href="<?php echo $ThisPlanet->getAttackHREF(); ?>">Attack Planet (<?php echo TURNS_TO_SHOOT_PLANET; ?>)</a></div><?php
 			} elseif ($ThisPlanet->isInhabitable()) { ?>
 				<div class="buttonA"><a class="buttonA" href="<?php echo $ThisPlanet->getLandHREF(); ?>">Land on Planet (<?php echo TURNS_TO_LAND; ?>)</a></div><?php
 			} else { ?>
