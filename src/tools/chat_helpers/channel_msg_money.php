@@ -16,7 +16,8 @@ function shared_channel_msg_money(Player $player): array {
 	$result = [];
 
 	// get money from AA
-	$result[] = 'The alliance has ' . number_format($player->getAlliance(true)->getBank()) . ' credits in the bank account.';
+	$balance = $player->getAlliance()->getBank();
+	$result[] = 'The alliance has ' . number_format($balance) . ' credits in the bank account.';
 
 	// get money on ships and personal bank accounts
 	$db = Database::getInstance();

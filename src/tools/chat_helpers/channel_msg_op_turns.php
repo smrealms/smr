@@ -21,16 +21,13 @@ function shared_channel_msg_op_turns(Player $player): array {
 		['player_id'],
 	);
 	foreach ($dbResult->records() as $dbRecord) {
-		$attendeePlayer = Player::getPlayer(
-			playerID: $dbRecord->getInt('player_id'),
-			forceUpdate: true,
-		);
+		$attendeePlayer = Player::getPlayer($dbRecord->getInt('player_id'));
 		// check that the player is still in this alliance
 		if (!$player->sameAlliance($attendeePlayer)) {
 			continue;
 		}
 		$turns = min(
-			$attendeePlayer->getTurns() + $attendeePlayer->getTurnsGained(time(), true),
+			$attendeePlayer->getTurns() + $attendeePlayer->getTurnsGained(time()),
 			$attendeePlayer->getMaxTurns(),
 		);
 		$oppers[$attendeePlayer->getPlayerName()] = $turns;

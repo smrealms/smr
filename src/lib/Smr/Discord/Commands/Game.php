@@ -15,7 +15,7 @@ class Game extends DatabaseCommand {
 	}
 
 	public function databaseResponse(string ...$args): array {
-		$gameName = $this->player->getGame(true)->getDisplayName();
+		$gameName = $this->player->getGame()->getDisplayName();
 		return ['I am linked to game `' . $gameName . '` in this channel.'];
 	}
 

@@ -38,7 +38,7 @@ function shared_channel_msg_seedlist(Player $player): array {
  */
 function shared_channel_msg_seedlist_add(Player $player, ?array $sectors): array {
 	// check if $nick is leader
-	if (!$player->isAllianceLeader(true)) {
+	if (!$player->isAllianceLeader()) {
 		return ['Only the leader of the alliance manages the seedlist.'];
 	}
 
@@ -98,7 +98,7 @@ function shared_channel_msg_seedlist_add(Player $player, ?array $sectors): array
  */
 function shared_channel_msg_seedlist_del(Player $player, ?array $sectors): array {
 	// check if $nick is leader
-	if (!$player->isAllianceLeader(true)) {
+	if (!$player->isAllianceLeader()) {
 		return ['Only the leader of the alliance manages the seedlist.'];
 	}
 

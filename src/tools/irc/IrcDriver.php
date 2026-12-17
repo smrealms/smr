@@ -39,7 +39,7 @@ final class IrcDriver {
 			echo_r('Socket ' . $fp . ' is connected...');
 
 			try {
-				$this->runConnection($fp, $db);
+				$this->runConnection($fp);
 			} catch (Timeout) {
 				// Ignore the timeout exception, then loop round and reconnect.
 			} finally {
@@ -51,7 +51,7 @@ final class IrcDriver {
 	/**
 	 * @param resource $fp
 	 */
-	private function runConnection($fp, Database $db): void {
+	private function runConnection($fp): void {
 		// Reset last ping each time we try connecting.
 		$this->lastPing = time();
 
@@ -70,6 +70,7 @@ final class IrcDriver {
 			$joinChannels = ['#smr', '#smr-bar'];
 
 			// Join all alliance channels.
+			$db = Database::getInstance();
 			$dbResult = $db->read('SELECT channel
 						FROM irc_alliance_has_channel
 						JOIN game USING (game_id)
@@ -92,9 +93,6 @@ final class IrcDriver {
 		stream_set_blocking($fp, true);
 		while (!feof($fp)) {
 			$this->readFromStream($fp);
-			// Close database connection between calls to avoid stale or timed out
-			// server errors.
-			Database::resetInstance();
 		}
 	}
 
@@ -125,6 +123,21 @@ final class IrcDriver {
 		if ($rdata === false) { // No message or error.
 			return false;
 		}
+
+		try {
+			return $this->handleMessage($fp, $rdata);
+		} finally {
+			// Treat each event as a fresh invocation. Cached game data can
+			// become stale and the database connection can time out between events.
+			clearCaches();
+			Database::resetInstance();
+		}
+	}
+
+	/**
+	 * @param resource $fp
+	 */
+	private function handleMessage($fp, string $rdata): bool {
 		$rdata = preg_replace('/\s+/', ' ', $rdata);
 		if ($rdata === null) {
 			throw new Exception('An error occurred in preg_replace!');

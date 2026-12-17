@@ -25,10 +25,7 @@ function shared_channel_msg_op_list(Player $player): array {
 		['player_id', 'response'],
 	);
 	foreach ($dbResult->records() as $dbRecord) {
-		$respondingPlayer = Player::getPlayer(
-			playerID: $dbRecord->getInt('player_id'),
-			forceUpdate: true,
-		);
+		$respondingPlayer = Player::getPlayer($dbRecord->getInt('player_id'));
 		// check that the player is still in this alliance
 		if (!$player->sameAlliance($respondingPlayer)) {
 			continue;

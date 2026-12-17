@@ -44,7 +44,7 @@ function check_for_registration($fp, string $nick, string $channel, Closure $cal
 
 	// get alliance_id and game_id for this channel
 	try {
-		$alliance = Alliance::getAllianceByIrcChannel($channel, true);
+		$alliance = Alliance::getAllianceByIrcChannel($channel);
 	} catch (AllianceNotFound) {
 		if ($validationMessages === true) {
 			fwrite($fp, 'PRIVMSG ' . $channel . ' :' . $nick . ', the channel ' . $channel . ' has not been registered with me.' . EOL);
@@ -54,10 +54,10 @@ function check_for_registration($fp, string $nick, string $channel, Closure $cal
 
 	// get smr account
 	try {
-		$account = Account::getAccountByIrcNick($nick, true);
+		$account = Account::getAccountByIrcNick($nick);
 	} catch (AccountNotFound) {
 		try {
-			$account = Account::getAccountByIrcNick($registeredNick, true);
+			$account = Account::getAccountByIrcNick($registeredNick);
 		} catch (AccountNotFound) {
 			if ($validationMessages === true) {
 				fwrite($fp, 'PRIVMSG ' . $channel . ' :' . $nick . ', please set your \'irc nick\' in SMR preferences to your registered nick so i can recognize you.' . EOL);
@@ -68,7 +68,10 @@ function check_for_registration($fp, string $nick, string $channel, Closure $cal
 
 	// get smr player
 	try {
-		$player = Player::getPlayerByAccountAndGame($account->getAccountID(), $alliance->getGameID(), true);
+		$player = Player::getPlayerByAccountAndGame(
+			accountID: $account->getAccountID(),
+			gameID: $alliance->getGameID(),
+		);
 	} catch (PlayerNotFound) {
 		if ($validationMessages === true) {
 			fwrite($fp, 'PRIVMSG ' . $channel . ' :' . $nick . ', you have not joined the game that this channel belongs to.' . EOL);
