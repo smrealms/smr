@@ -21,10 +21,7 @@ class Turns extends DatabaseCommand {
 
 	private function getTurnsMessage(Player $player): string {
 		// turns only update when the player is active, so calculate current turns
-		$turns = min(
-			$player->getTurns() + $player->getTurnsGained(time()),
-			$player->getMaxTurns(),
-		);
+		$turns = $player->getTurnsAtTime(time());
 		$msg = $player->getPlayerName() . " has $turns/" . $player->getMaxTurns() . ' turns.';
 
 		// Calculate time to max turns
