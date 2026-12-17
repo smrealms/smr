@@ -119,7 +119,7 @@ class Player {
 	protected bool $hasChanged = false;
 	/** @var array<string, int> */
 	protected array $hasHOFChanged = [];
-	/** @var array<string, int> */
+	/** @var array<string, true> */
 	protected static array $hasHOFVisChanged = [];
 
 	public static function clearCache(): void {
@@ -2399,10 +2399,8 @@ class Player {
 		}
 
 		$hofType = implode(':', $typeList);
-		if (!isset(self::$HOFVis[$hofType])) {
-			self::$hasHOFVisChanged[$hofType] = self::HOF_NEW;
-		} elseif (self::$HOFVis[$hofType] !== $visibility) {
-			self::$hasHOFVisChanged[$hofType] = self::HOF_CHANGED;
+		if ((self::$HOFVis[$hofType] ?? null) !== $visibility) {
+			self::$hasHOFVisChanged[$hofType] = true;
 		}
 		self::$HOFVis[$hofType] = $visibility;
 
@@ -3297,19 +3295,11 @@ class Player {
 
 	public function saveHOF(): void {
 		$db = Database::getInstance();
-		foreach (self::$hasHOFVisChanged as $hofType => $changeType) {
-			if ($changeType === self::HOF_NEW) {
-				$db->insert('hof_visibility', [
-					'type' => $hofType,
-					'visibility' => self::$HOFVis[$hofType],
-				]);
-			} else {
-				$db->update(
-					'hof_visibility',
-					['visibility' => self::$HOFVis[$hofType]],
-					['type' => $hofType],
-				);
-			}
+		foreach (array_keys(self::$hasHOFVisChanged) as $hofType) {
+			$db->replace('hof_visibility', [
+				'type' => $hofType,
+				'visibility' => self::$HOFVis[$hofType],
+			]);
 			unset(self::$hasHOFVisChanged[$hofType]);
 		}
 
