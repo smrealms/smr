@@ -16,17 +16,18 @@ function shared_channel_msg_op_info(Player $player, bool $discord = false): arra
 
 	// check if the op has already started
 	$opTime = $dbResult->record()->getInt('time');
-	if ($opTime < time()) {
+	$now = time();
+	if ($opTime < $now) {
 		if ($discord) {
 			$when = format_time_discord($opTime);
 		} else {
-			$when = format_time(time() - $opTime, true) . ' ago';
+			$when = format_time($now - $opTime, true) . ' ago';
 		}
 		return ['The op started ' . $when . '!'];
 	}
 
 	// function to return op info message for each player
-	$getOpInfoMessage = function(Player $player) use ($opTime): string {
+	$getOpInfoMessage = function(Player $player) use ($opTime, $now): string {
 		// have we signed up?
 		$db = Database::getInstance();
 		$dbResult = $db->select(
@@ -40,14 +41,10 @@ function shared_channel_msg_op_info(Player $player, bool $discord = false): arra
 			$msg = $player->getPlayerName() . ' has not signed up for this one.';
 		}
 
-		// note: `getTurns` only gives turns at last access time
-		$turnsAtLastAccess = $player->getTurns();
-		$turnsGainedUntilNow = $player->getTurnsGained(time());
-		$turnsGainedUntilOp = $player->getTurnsGained($opTime);
-		$turnsGainedFromNowToOp = $turnsGainedUntilOp - $turnsGainedUntilNow;
-
-		// We may already have already reached the turn cap
-		$currentTurns = min($player->getMaxTurns(), $turnsAtLastAccess + $turnsGainedUntilNow);
+		// We may have already reached the turn cap
+		// note: `getTurns` only gives turns at last turn update
+		$currentTurns = $player->getTurnsAtTime($now);
+		$turnsGainedFromNowToOp = $player->getTurnsGained($opTime) - $player->getTurnsGained($now);
 		$opTurns = $currentTurns + $turnsGainedFromNowToOp;
 
 		if ($opTurns >= $player->getMaxTurns()) {
@@ -65,7 +62,7 @@ function shared_channel_msg_op_info(Player $player, bool $discord = false): arra
 	if ($discord) {
 		$when = format_time_discord($opTime);
 	} else {
-		$when = in_time_or_now($opTime - time(), true);
+		$when = in_time_or_now($opTime - $now, true);
 	}
 	array_unshift($result, 'The next scheduled op is ' . $when . '.');
 

@@ -2798,6 +2798,9 @@ class Player {
 		};
 	}
 
+	/**
+	 * Return the turns at the last access time.
+	 */
 	public function getTurns(): int {
 		return $this->turns;
 	}
@@ -2894,6 +2897,16 @@ class Player {
 		$timeDiff = $time - $this->getLastTurnUpdate();
 		$ship = $this->getShip($forceUpdate);
 		return IFloor($timeDiff * $ship->getRealSpeed() / 3600);
+	}
+
+	/**
+	 * Get expected number of turns at a given time.
+	 */
+	public function getTurnsAtTime(int $time, bool $forceUpdate = false): int {
+		return min(
+			$this->getTurns() + $this->getTurnsGained($time, $forceUpdate),
+			$this->getMaxTurns(),
+		);
 	}
 
 	public function updateTurns(): void {

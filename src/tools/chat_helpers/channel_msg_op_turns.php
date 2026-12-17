@@ -26,10 +26,7 @@ function shared_channel_msg_op_turns(Player $player): array {
 		if (!$player->sameAlliance($attendeePlayer)) {
 			continue;
 		}
-		$turns = min(
-			$attendeePlayer->getTurns() + $attendeePlayer->getTurnsGained(time()),
-			$attendeePlayer->getMaxTurns(),
-		);
+		$turns = $attendeePlayer->getTurnsAtTime(time());
 		$oppers[$attendeePlayer->getPlayerName()] = $turns;
 	}
 

@@ -94,6 +94,39 @@ class PlayerTest extends TestCase {
 		self::assertSame(self::TURN_INTERVAL / 2, $player->getTimeUntilNextTurn());
 	}
 
+	public function test_getTurnsAtTime_projects_turns_without_mutating_player(): void {
+		$lastTurnUpdate = 10_000;
+		$turns = 5;
+		$player = $this->createPlayer(turns: $turns, lastTurnUpdate: $lastTurnUpdate);
+
+		self::assertSame($turns, $player->getTurnsAtTime($lastTurnUpdate));
+		// A partial turn is not awarded until a full interval has elapsed.
+		self::assertSame($turns, $player->getTurnsAtTime($lastTurnUpdate + self::TURN_INTERVAL - 1));
+		self::assertSame($turns + 1, $player->getTurnsAtTime($lastTurnUpdate + self::TURN_INTERVAL));
+
+		// Projected turns are always bounded by max turns.
+		$maxTurns = $player->getMaxTurns();
+		$timeAtMaxTurns = $lastTurnUpdate + ($maxTurns - $turns) * self::TURN_INTERVAL;
+		self::assertSame($maxTurns - 1, $player->getTurnsAtTime($timeAtMaxTurns - 1));
+		self::assertSame($maxTurns, $player->getTurnsAtTime($timeAtMaxTurns));
+		self::assertSame($maxTurns, $player->getTurnsAtTime($timeAtMaxTurns + self::TURN_INTERVAL));
+
+		// Make sure the Player attributes are unchanged.
+		self::assertSame($turns, $player->getTurns());
+		self::assertSame($lastTurnUpdate, $player->getLastTurnUpdate());
+	}
+
+	public function test_getTurnsAtTime_reflects_turn_debt(): void {
+		$now = 10_000;
+		// The next two intervals are needed to repay turn debt.
+		$lastTurnUpdate = $now + 2 * self::TURN_INTERVAL;
+		$player = $this->createPlayer(turns: 0, lastTurnUpdate: $lastTurnUpdate);
+
+		self::assertSame(-2, $player->getTurnsAtTime($now));
+		self::assertSame(0, $player->getTurnsAtTime($lastTurnUpdate));
+		self::assertSame(1, $player->getTurnsAtTime($lastTurnUpdate + self::TURN_INTERVAL));
+	}
+
 	private function setTime(int $time): void {
 		$epoch = $this->createStub(Epoch::class);
 		$epoch->method('getTime')->willReturn($time);
