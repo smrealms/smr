@@ -32,7 +32,7 @@
 	</coverage>
 	<source>
 		<include>
-			<directory suffix=".php">src/lib</directory>
+			<directory suffix=".php">src</directory>
 			<directory suffix=".php">test/SmrTest/PHPStanExtensions</directory>
 		</include>
 	</source>
