@@ -1,5 +1,7 @@
 <?php declare(strict_types=1);
 
+use Smr\Account;
+use Smr\Alliance;
 use Smr\AssetUrlCache;
 use Smr\BBCodeFormatter;
 use Smr\Container\DiContainer;
@@ -319,6 +321,22 @@ function do_voodoo(): never {
 	$session->update();
 
 	exit;
+}
+
+/**
+ * Discard cached game states. Especially useful for long-running processes to
+ * rebuild new caches without manually forcing updates in individual calls.
+ */
+function clearCaches(): void {
+	Account::clearCache();
+	Alliance::clearCache();
+	Game::clearCache();
+	Sector::clearCache();
+	Planet::clearCache();
+	Player::clearCache();
+	DatabaseShip::clearCache();
+	Force::clearCache();
+	Port::clearCache();
 }
 
 function saveAllAndReleaseLock(bool $updateSession = true): void {

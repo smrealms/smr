@@ -31,8 +31,9 @@ abstract class DatabaseCommand extends Command {
 			$this->player = $link->player;
 			return $this->databaseResponse(...$args);
 		} finally {
-			// Close the database connection after a command has executed.
-			// This is necessary to prevent a blocking database timeout error.
+			// Treat each command as a fresh invocation. Cached game data can
+			// become stale and the database connection can time out between commands.
+			clearCaches();
 			Database::resetInstance();
 		}
 	}

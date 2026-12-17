@@ -23,14 +23,13 @@ class PlayerLink {
 	public readonly Player $player;
 
 	public function __construct(Message $message) {
-		// force update in case the ID has been changed in-game
 		$user_id = $message->author?->id;
 		if ($user_id === null) {
 			throw new Exception('This message does not have an author somehow!');
 		}
 
 		try {
-			$account = Account::getAccountByDiscordId($user_id, true);
+			$account = Account::getAccountByDiscordId($user_id);
 		} catch (AccountNotFound) {
 			throw new UserError("There is no SMR account associated with your Discord User ID. To set this up, go to `Preferences` in-game and set `$user_id` as your `Discord User ID`.");
 		}
@@ -50,10 +49,9 @@ class PlayerLink {
 			$alliance = null;
 		} else {
 			// Find the alliance associated with this public channel
-			// force update in case the ID has been changed in-game
 			$channel_id = $channel->id;
 			try {
-				$alliance = Alliance::getAllianceByDiscordChannel($channel_id, true);
+				$alliance = Alliance::getAllianceByDiscordChannel($channel_id);
 			} catch (AllianceNotFound) {
 				throw new UserError("There is no SMR alliance associated with this Discord Channel ID. To set this up (you must have permission to set this for your alliance), go to `Change Alliance Stats` and set `$channel_id` as your `Discord Channel ID`.\n\n-- If this Discord Channel is public, you probably want to choose a different channel for your alliance.\n-- If you are not in an alliance (or if your alliance doesn't want a channel), send your command again in a direct message to me.");
 			}
@@ -62,7 +60,10 @@ class PlayerLink {
 
 		// Get their player associated with this game
 		try {
-			$player = Player::getPlayerByAccountAndGame($account->getAccountID(), $game_id, true);
+			$player = Player::getPlayerByAccountAndGame(
+				accountID: $account->getAccountID(),
+				gameID: $game_id,
+			);
 		} catch (PlayerNotFound) {
 			throw new UserError('You have not joined game `' . Game::getGame($game_id)->getName() . '` yet!');
 		}

@@ -42,8 +42,8 @@ function shared_channel_msg_op_info(Player $player, bool $discord = false): arra
 
 		// note: `getTurns` only gives turns at last access time
 		$turnsAtLastAccess = $player->getTurns();
-		$turnsGainedUntilNow = $player->getTurnsGained(time(), true);
-		$turnsGainedUntilOp = $player->getTurnsGained($opTime, true);
+		$turnsGainedUntilNow = $player->getTurnsGained(time());
+		$turnsGainedUntilOp = $player->getTurnsGained($opTime);
 		$turnsGainedFromNowToOp = $turnsGainedUntilOp - $turnsGainedUntilNow;
 
 		// We may already have already reached the turn cap
@@ -59,7 +59,7 @@ function shared_channel_msg_op_info(Player $player, bool $discord = false): arra
 	};
 
 	// Get op info for each player we have access to
-	$result = array_map($getOpInfoMessage, $player->getSharingPlayers(true));
+	$result = array_map($getOpInfoMessage, $player->getSharingPlayers());
 
 	// Prepend the time left until the op
 	if ($discord) {

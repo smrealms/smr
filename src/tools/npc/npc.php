@@ -3,10 +3,8 @@
 use Smr\Combat\Weapon\Weapon;
 use Smr\Container\DiContainer;
 use Smr\Database;
-use Smr\DatabaseShip;
 use Smr\Epoch;
 use Smr\Exceptions\PathNotFound;
-use Smr\Force;
 use Smr\Galaxy;
 use Smr\Location;
 use Smr\Npc\Exceptions\AbandonTradeRoute;
@@ -21,7 +19,6 @@ use Smr\Pages\Player\CurrentSector;
 use Smr\Pages\Player\PlotCourseConventionalProcessor;
 use Smr\Pages\Player\SectorMoveProcessor;
 use Smr\Pages\Player\ShopGoodsProcessor;
-use Smr\Planet;
 use Smr\PlanetTypes\PlanetType;
 use Smr\Player;
 use Smr\Plotter;
@@ -156,15 +153,6 @@ try {
 }
 // Try to shut down cleanly
 exitNPC();
-
-function clearCaches(): void {
-	Sector::clearCache();
-	Planet::clearCache();
-	Player::clearCache();
-	DatabaseShip::clearCache();
-	Force::clearCache();
-	Port::clearCache();
-}
 
 function debug(string $message, mixed $debugObject = null): void {
 	echo date('Y-m-d H:i:s - ') . $message . ($debugObject !== null ? EOL . var_export($debugObject, true) : '') . EOL;

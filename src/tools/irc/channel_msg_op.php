@@ -65,7 +65,7 @@ function channel_msg_op_cancel($fp, Message $msg, Player $player): bool {
 		echo_r('[OP_CANCEL] by ' . $nick . ' in ' . $channel);
 
 		// check if $nick is leader
-		if (!$player->isAllianceLeader(true)) {
+		if (!$player->isAllianceLeader()) {
 			fwrite($fp, 'PRIVMSG ' . $channel . ' :' . $nick . ', only the leader of the alliance can cancel an OP.' . EOL);
 			return true;
 		}
@@ -103,7 +103,7 @@ function channel_msg_op_set($fp, Message $msg, Player $player): bool {
 		echo_r('[OP_SET] by ' . $nick . ' in ' . $channel);
 
 		// check if $nick is leader
-		if (!$player->isAllianceLeader(true)) {
+		if (!$player->isAllianceLeader()) {
 			fwrite($fp, 'PRIVMSG ' . $channel . ' :' . $nick . ', only the leader of the alliance can setup an OP.' . EOL);
 			return true;
 		}
@@ -147,7 +147,7 @@ function channel_msg_op_turns($fp, Message $msg, Player $player): bool {
 
 		echo_r('[OP_TURNS] by ' . $nick . ' in ' . $channel);
 
-		if (!$player->isAllianceLeader(true)) {
+		if (!$player->isAllianceLeader()) {
 			fwrite($fp, 'PRIVMSG ' . $channel . ' :' . $nick . ', only the leader of the alliance can use this command.' . EOL);
 			return true;
 		}
