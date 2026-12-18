@@ -121,17 +121,6 @@ function debug(string $message, mixed $debugObject = null): void {
 	}
 }
 
-/**
- * Determines if a player has enough turns to start taking actions
- */
-function checkStartConditions(Player $player): void {
-	$minTurnsThreshold = rand($player->getMaxTurns() / 2, $player->getMaxTurns());
-	if ($player->getTurns() < $minTurnsThreshold && !$player->canFight()) {
-		debug('We don\'t have enough turns to bother starting trading, and we are protected: ' . $player->getTurns());
-		throw new FinalAction();
-	}
-}
-
 function sleepNPC(): void {
 	usleep(rand(NPC_MIN_SLEEP_TIME, NPC_MAX_SLEEP_TIME)); //Sleep for a random time
 }

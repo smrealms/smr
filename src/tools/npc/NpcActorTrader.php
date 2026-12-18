@@ -3,8 +3,10 @@
 namespace Smr\Npc;
 
 use Exception;
+use Smr\Epoch;
 use Smr\Force;
 use Smr\Npc\Exceptions\AbandonTradeRoute;
+use Smr\Npc\Exceptions\FinalAction;
 use Smr\Npc\Exceptions\ForwardAction;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Pages\Player\AttackForcesProcessor;
@@ -26,8 +28,6 @@ class NpcActorTrader extends NpcActor {
 
 	public function __construct(Player $player) {
 		parent::__construct($player);
-		$player->updateTurns();
-		checkStartConditions($player);
 
 		// Get NPC Galaxy (from alliance leader's planet)
 		$this->npcGalaxyID = self::getNpcGalaxyID($player);
@@ -92,7 +92,9 @@ class NpcActorTrader extends NpcActor {
 
 		if ($player->isDead()) {
 			$this->processDeath($player);
-			checkStartConditions($player);
+			if (!ScheduleTraders::canStart($player, Epoch::time())) {
+				throw new FinalAction();
+			}
 
 			// We died, we don't care what we were doing beforehand.
 			// If we haven't started yet, let startWork handle reshipping.

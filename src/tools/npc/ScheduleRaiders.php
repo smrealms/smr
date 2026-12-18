@@ -19,7 +19,12 @@ class ScheduleRaiders implements ScheduleInterface {
 	}
 
 	public function selectCandidates(): iterable {
-		return array_keys(NpcRaiders::activeOperations(time()));
+		// Don't start up NPCs that have too few turns to act.
+		$readyRaiders = NpcRaiders::activeOperations(
+			now: time(),
+			minimumTurns: IFloor(1.5 * NPC_LOW_TURNS),
+		);
+		return array_keys($readyRaiders);
 	}
 
 }

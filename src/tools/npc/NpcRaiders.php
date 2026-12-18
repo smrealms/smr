@@ -59,10 +59,14 @@ final class NpcRaiders {
 	/**
 	 * @return array<int, int> Operation start timestamps keyed by Raider player ID in dispatch order.
 	 */
-	public static function activeOperations(int $now, ?int $playerID = null): array {
+	public static function activeOperations(
+		int $now,
+		?int $playerID = null,
+		?int $minimumTurns = null,
+	): array {
 		$db = Database::getInstance();
 		$dbResult = $db->read(
-			'SELECT npc_players.player_id, op.time AS op_start
+			'SELECT player.*, op.time AS op_start
 			FROM npc_players
 			JOIN player USING (player_id, game_id)
 			JOIN game USING (game_id)
@@ -85,6 +89,14 @@ final class NpcRaiders {
 		);
 		$opStarts = [];
 		foreach ($dbResult->records() as $record) {
+			$playerID = $record->getInt('player_id');
+			if ($minimumTurns !== null) {
+				// Skip NPCs below the minimum turn limit
+				$player = Player::getPlayer($playerID, dbRecord: $record);
+				if ($player->getTurnsAtTime($now) < $minimumTurns) {
+					continue;
+				}
+			}
 			$opStarts[$record->getInt('player_id')] = $record->getInt('op_start');
 		}
 		return $opStarts;

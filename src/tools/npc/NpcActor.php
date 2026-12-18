@@ -2,7 +2,7 @@
 
 namespace Smr\Npc;
 
-use LogicException;
+use Exception;
 use Smr\Database;
 use Smr\Epoch;
 use Smr\Exceptions\SectorLockTimeout;
@@ -33,11 +33,11 @@ abstract class NpcActor {
 		debug('Player Status', [
 			'Game' => $player->getGame()->getDisplayName(),
 			'Player' => $player->getPlayerName(),
-			'Alliance' => $player->getAlliance()->getAllianceName(),
 			'Ship' => $player->getShip()->getName(),
-			'Turns' => $player->getTurns(),
+			'Turns' => $player->getTurnsAtTime(time()),
 			'Credits' => $player->getCredits(),
 			'Exp' => $player->getExperience(),
+			'Alliance' => $player->getAlliance()->getAllianceName(),
 		]);
 	}
 
@@ -135,6 +135,7 @@ abstract class NpcActor {
 
 	abstract protected function processNextAction(): void;
 
+// TODO: this is too duplicative
 	public function retreat(): never {
 		$player = $this->lockPlayerSector($this->refreshPlayer());
 		if ($player->isDead()) {
@@ -199,7 +200,7 @@ abstract class NpcActor {
 	protected function moveToNextSector(Player $player): PlayerPageProcessor {
 		$course = $player->getPlottedCourse();
 		if ($course === false) {
-			throw new LogicException('Movement requires a plotted course.');
+			throw new Exception('Movement requires a plotted course.');
 		}
 		$nextSectorID = $course->getNextOnPath();
 		$turns = $player->getSector()->getWarp() === $nextSectorID ? TURNS_PER_WARP : TURNS_PER_SECTOR;

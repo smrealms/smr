@@ -99,8 +99,9 @@ class NpcDriver {
 		} catch (Throwable $error) {
 			error_log('Failed to dispatch NPC type ' . $type->name . ': ' . $error);
 		} finally {
-			// Close the database connection after a dispatch has executed.
-			// This is necessary to prevent a blocking database timeout error.
+			// Treat each dispatch as a fresh invocation. Cached game data can
+			// become stale and the database connection can time out between calls.
+			clearCaches();
 			Database::resetInstance();
 		}
 	}
