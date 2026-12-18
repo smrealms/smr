@@ -38,7 +38,7 @@ function shared_channel_msg_op_list(Player $player): array {
 		if (count($responders) > 0) {
 			$results[] = $response . ' (' . count($responders) . '):';
 			foreach ($responders as $responder) {
-				$results[] = ' * ' . $responder->getPlayerName();
+				$results[] = '* ' . $responder->getPlayerName();
 			}
 		}
 	}
