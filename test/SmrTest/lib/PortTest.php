@@ -12,6 +12,7 @@ use Smr\Combat\Results\Damage\WeaponDamage;
 use Smr\Combat\Results\Kill\PortDestroyedByPlayer;
 use Smr\Container\DiContainer;
 use Smr\Database;
+use Smr\Epoch;
 use Smr\Game;
 use Smr\Port;
 use Smr\Sector;
@@ -34,6 +35,82 @@ class PortTest extends TestCase {
 	public function test_new_port_does_not_exist_yet(): void {
 		$port = Port::createPort(1, 1);
 		self::assertFalse($port->exists());
+	}
+
+	public function test_getDefenseRating_uses_restock_capacity(): void {
+		$now = 10_000;
+		$epoch = $this->createStub(Epoch::class);
+		$epoch->method('getTime')->willReturn($now);
+		DiContainer::getContainer()->set(Epoch::class, $epoch);
+		$port = Port::createPort(gameID: 1, sectorID: 1);
+		$port->setLevel(3);
+		$port->setCredits(10_000_000);
+		$port->setReinforceTime($now + 1000);
+		$port->setShields(100);
+		$port->setArmour(200);
+		$port->setCDs(50);
+
+		// Level 3 and ten million credits give 500 + 3 * 700 + 250 defenses
+		// and 725 + 3 * 100 + 25 drones. Reinforcements have not arrived yet.
+		self::assertSame(2850, $port->getMaxShields());
+		self::assertSame(2850, $port->getMaxArmour());
+		self::assertSame(1050, $port->getMaxCDs());
+		self::assertSame(89, $port->getMaxDefenseRating());
+		self::assertSame(5, $port->getDefenseRating());
+		// Six 125/125 turrets and 50 drones doing one damage each.
+		self::assertSame(39, $port->getAttackRating());
+
+		// Halfway through the 30-minute federal defense bonus, half remains.
+		$port->setReinforceTime($now - 900);
+		self::assertSame(4850, $port->getMaxShields());
+		self::assertSame(1250, $port->getMaxCDs());
+
+		// Simulate a fully reinforced port starting a new raid. attackedBy()
+		// overwrites the previous reinforcement time with the next arrival.
+		$port->setShields($port->getMaxShields());
+		$port->setArmour($port->getMaxArmour());
+		$port->setCDs($port->getMaxCDs());
+		$port->setReinforceTime($now + 900); // Five minutes per level.
+
+		// The original reinforced capacity is lost, but the actual defenses
+		// remain. Fixing this would require storing the original capacity in
+		// the database. For now, max defenses equal the current defenses
+		// whenever they exceed the normal restock capacity.
+		self::assertSame(4850, $port->getMaxShields());
+		self::assertSame(4850, $port->getMaxArmour());
+		self::assertSame(1250, $port->getMaxCDs());
+
+		// The bar stays full as defenses drop until normal capacity is reached.
+		$port->decreaseShields(1000);
+		self::assertSame(3850, $port->getShields());
+		self::assertSame(3850, $port->getMaxShields());
+		$port->decreaseShields(2000);
+		self::assertSame(1850, $port->getShields());
+		self::assertSame(2850, $port->getMaxShields());
+	}
+
+	public function test_getReinforcePercent_tracks_remaining_federal_bonus(): void {
+		$now = 10_000;
+		$epoch = $this->createStub(Epoch::class);
+		$epoch->method('getTime')->willReturn($now);
+		DiContainer::getContainer()->set(Epoch::class, $epoch);
+		$port = Port::createPort(gameID: 1, sectorID: 1);
+
+		// Reinforcements contribute only after arrival.
+		$port->setReinforceTime($now + 1);
+		self::assertSame(0.0, $port->getReinforcePercent());
+		$port->setReinforceTime($now);
+		self::assertSame(0.0, $port->getReinforcePercent());
+
+		// The bonus decays linearly over 30 minutes (1800 seconds).
+		$port->setReinforceTime($now - 1);
+		self::assertSame(1799 / 1800, $port->getReinforcePercent());
+		$port->setReinforceTime($now - 900);
+		self::assertSame(0.5, $port->getReinforcePercent());
+		$port->setReinforceTime($now - 1800);
+		self::assertSame(0.0, $port->getReinforcePercent());
+		$port->setReinforceTime($now - 1801);
+		self::assertSame(0.0, $port->getReinforcePercent());
 	}
 
 	public function test_port_primary_keys(): void {

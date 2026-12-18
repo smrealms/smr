@@ -65,8 +65,9 @@ class SectorPlayersRenderer {
 								if ($Ship->isCloaked()) {
 									?> <span class="red">[Cloaked]</span><?php
 								}
-								if ($Player->hasCustomShipName() && ($ThisAccount->isDisplayShipImages() || stripos($Player->getCustomShipName(), '<img') === false)) {
-									?><br /><?php echo $Player->getCustomShipName();
+								$CustomShipName = $Player->getCustomShipName($ThisAccount->isDisplayShipImages());
+								if ($CustomShipName !== false) {
+									?><br /><?php echo $CustomShipName;
 								} ?>
 							</td>
 							<td class="shrink center noWrap"><?php
@@ -89,7 +90,7 @@ class SectorPlayersRenderer {
 												?>"> Kick </a><?php
 										}
 						} else {
-										?><a href="<?php echo $Player->getExamineTraderHREF() ?>" class="<?php
+										?><a href="<?php echo $Player->getExamineTraderHREF($ThisPlayer) ?>" class="<?php
 											echo getPlayerOptionClass($ThisPlayer, $Player);
 										?>"> Examine </a><?php
 						} ?>

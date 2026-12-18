@@ -6,6 +6,7 @@ use Exception;
 use Generator;
 use Smr\Combat\CombatantInterface;
 use Smr\Combat\NormalCombatantInterface;
+use Smr\Combat\NormalCombatantRatings;
 use Smr\Combat\NormalDamageCombatResolver;
 use Smr\Combat\Results\Combatant\CombatantResult;
 use Smr\Combat\Results\Damage\NormalTakenDamage;
@@ -25,6 +26,7 @@ use Smr\Traits\RaceID;
 /** @implements NormalCombatantInterface<Ship> */
 class Port implements NormalCombatantInterface {
 
+	use NormalCombatantRatings;
 	use RaceID;
 
 	/** @var array<int, array<int, self>> */
@@ -211,21 +213,7 @@ class Port implements NormalCombatantInterface {
 
 	public function checkDefenses(): void {
 		if (!$this->isUnderAttack()) {
-			$defences = self::BASE_DEFENCES + $this->getLevel() * self::DEFENCES_PER_LEVEL;
-			$cds = self::BASE_CDS + $this->getLevel() * self::CDS_PER_LEVEL;
-			// Upgrade modifier
-			$defences += max(0, IRound(self::DEFENCES_PER_LEVEL * $this->getUpgrade() / $this->getUpgradeRequirement()));
-			$cds += max(0, IRound(self::CDS_PER_LEVEL * $this->getUpgrade() / $this->getUpgradeRequirement()));
-			// Credits modifier
-			$defences += max(0, IRound(self::DEFENCES_PER_TEN_MIL_CREDITS * $this->getCredits() / 10000000));
-			$cds += max(0, IRound(self::CDS_PER_TEN_MIL_CREDITS * $this->getCredits() / 10000000));
-			// Defences restock (check for fed arrival)
-			if (Epoch::time() < $this->getReinforceTime() + self::TIME_FEDS_STAY) {
-				$federalMod = (self::TIME_FEDS_STAY - (Epoch::time() - $this->getReinforceTime())) / self::TIME_FEDS_STAY;
-				$federalMod = max(0, IRound($federalMod * self::MAX_FEDS_BONUS));
-				$defences += $federalMod;
-				$cds += IRound($federalMod / 10);
-			}
+			[$defences, $cds] = $this->getRestockDefenses();
 			$this->setShields($defences);
 			$this->setArmour($defences);
 			$this->setCDs($cds);
@@ -235,6 +223,29 @@ class Port implements NormalCombatantInterface {
 			$db = Database::getInstance();
 			$db->delete('player_attacks_port', $this->SQLID);
 		}
+	}
+
+	/**
+	 * Calculate full shield/armour and combat drone supplies using the restock rules.
+	 *
+	 * @return array{int, int}
+	 */
+	private function getRestockDefenses(): array {
+		$defences = self::BASE_DEFENCES + $this->getLevel() * self::DEFENCES_PER_LEVEL;
+		$cds = self::BASE_CDS + $this->getLevel() * self::CDS_PER_LEVEL;
+		// Upgrade modifier
+		if ($this->getLevel() > 0) {
+			$defences += max(0, IRound(self::DEFENCES_PER_LEVEL * $this->getUpgrade() / $this->getUpgradeRequirement()));
+			$cds += max(0, IRound(self::CDS_PER_LEVEL * $this->getUpgrade() / $this->getUpgradeRequirement()));
+		}
+		// Credits modifier
+		$defences += max(0, IRound(self::DEFENCES_PER_TEN_MIL_CREDITS * $this->getCredits() / 10000000));
+		$cds += max(0, IRound(self::CDS_PER_TEN_MIL_CREDITS * $this->getCredits() / 10000000));
+		// Federal reinforcements only contribute after they arrive.
+		$federalMod = IRound($this->getReinforcePercent() * self::MAX_FEDS_BONUS);
+		$defences += $federalMod;
+		$cds += IRound($federalMod / 10);
+		return [$defences, $cds];
 	}
 
 	/**
@@ -934,6 +945,10 @@ class Port implements NormalCombatantInterface {
 		return $this->shields;
 	}
 
+	public function getMaxShields(): int {
+		return max($this->getShields(), $this->getRestockDefenses()[0]);
+	}
+
 	public function hasShields(): bool {
 		return ($this->getShields() > 0);
 	}
@@ -942,12 +957,20 @@ class Port implements NormalCombatantInterface {
 		return $this->combatDrones;
 	}
 
+	public function getMaxCDs(): int {
+		return max($this->getCDs(), $this->getRestockDefenses()[1]);
+	}
+
 	public function hasCDs(): bool {
 		return ($this->getCDs() > 0);
 	}
 
 	public function getArmour(): int {
 		return $this->armour;
+	}
+
+	public function getMaxArmour(): int {
+		return max($this->getArmour(), $this->getRestockDefenses()[0]);
 	}
 
 	public function hasArmour(): bool {
@@ -986,11 +1009,15 @@ class Port implements NormalCombatantInterface {
 		return min(1, max(0, $this->credits / 32000000));
 	}
 
+	/**
+	 * Return the remaining fraction of the federal defense bonus after arrival.
+	 */
 	public function getReinforcePercent(): float {
-		if (!$this->isUnderAttack()) {
+		if ($this->isUnderAttack()) {
 			return 0;
 		}
-		return min(1, max(0, ($this->getReinforceTime() - Epoch::time()) / ($this->getReinforceTime() - $this->getAttackStarted())));
+		$elapsed = Epoch::time() - $this->getReinforceTime();
+		return max(0, (self::TIME_FEDS_STAY - $elapsed) / self::TIME_FEDS_STAY);
 	}
 
 	public function getReinforceTime(): int {

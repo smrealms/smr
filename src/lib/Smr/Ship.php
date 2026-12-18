@@ -5,6 +5,7 @@ namespace Smr;
 use Exception;
 use Smr\Combat\CombatantInterface;
 use Smr\Combat\NormalCombatantInterface;
+use Smr\Combat\NormalCombatantRatings;
 use Smr\Combat\NormalDamageCombatResolver;
 use Smr\Combat\Results\Combatant\CombatantResult;
 use Smr\Combat\Results\Damage\NormalTakenDamage;
@@ -24,6 +25,8 @@ use Smr\Combat\WeaponShotAtCombatant;
  * @implements NormalCombatantInterface<CombatantInterface>
  */
 class Ship implements NormalCombatantInterface {
+
+	use NormalCombatantRatings;
 
 	// Player exp gained for each point of damage done
 	protected const float EXP_PER_DAMAGE_PLAYER = 0.375;
@@ -169,32 +172,9 @@ class Ship implements NormalCombatantInterface {
 		return $this->player->getAccountID();
 	}
 
-	public function getAttackRating(): int {
-		return IRound(($this->getTotalShieldDamage() + $this->getTotalArmourDamage() + $this->getCDs() * 2) / 40);
-	}
-
 	public function getAttackRatingWithMaxCDs(): int {
 		return IRound(($this->getTotalShieldDamage() + $this->getTotalArmourDamage() + $this->getMaxCDs() * 2) / 40);
 	}
-
-	public function getDefense(): int {
-		return $this->getShields() + $this->getArmour() + $this->getCDs() * CD_ARMOUR;
-	}
-
-	public function getDefenseRating(): int {
-		return IRound($this->getDefense() / 100);
-	}
-
-	public function getMaxDefenseRating(): int {
-		return IRound(($this->getMaxShields() + $this->getMaxArmour() + $this->getMaxCDs() * CD_ARMOUR) / 100);
-	}
-
-	public function getShieldLow(): int { return IFloor($this->getShields() / 100) * 100; }
-	public function getShieldHigh(): int { return $this->getShieldLow() + 100; }
-	public function getArmourLow(): int { return IFloor($this->getArmour() / 100) * 100; }
-	public function getArmourHigh(): int { return $this->getArmourLow() + 100; }
-	public function getCDsLow(): int { return IFloor($this->getCDs() / 100) * 100; }
-	public function getCDsHigh(): int { return $this->getCDsLow() + 100; }
 
 	public function addWeapon(Weapon $weapon): Weapon|false {
 		if ($this->hasOpenWeaponSlots() && $this->checkPowerAvailable($weapon->getPowerLevel())) {
@@ -751,32 +731,12 @@ class Ship implements NormalCombatantInterface {
 		return $this->hasWeapons() || $this->hasCDs();
 	}
 
-	public function getNumWeapons(): int {
-		return count($this->getWeapons());
-	}
-
 	public function getOpenWeaponSlots(): int {
 		return $this->getHardpoints() - $this->getNumWeapons();
 	}
 
 	public function hasOpenWeaponSlots(): bool {
 		return $this->getOpenWeaponSlots() > 0;
-	}
-
-	public function getTotalShieldDamage(): int {
-		$shieldDamage = 0;
-		foreach ($this->getWeapons() as $weapon) {
-			$shieldDamage += $weapon->getShieldDamage();
-		}
-		return $shieldDamage;
-	}
-
-	public function getTotalArmourDamage(): int {
-		$armourDamage = 0;
-		foreach ($this->getWeapons() as $weapon) {
-			$armourDamage += $weapon->getArmourDamage();
-		}
-		return $armourDamage;
 	}
 
 	public function isFederal(): bool {

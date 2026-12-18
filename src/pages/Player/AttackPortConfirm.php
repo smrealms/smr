@@ -28,10 +28,6 @@ class AttackPortConfirm extends PlayerPage {
 			PortAttackHREF: new AttackPortProcessor()->href(),
 			Port: $port,
 			EligibleAttackers: $eligibleAttackers,
-			SectorPlayersLabel: 'Attackers',
-			ThisShip: $player->getShip(),
-			ThisAccount: $player->getAccount(),
-			ThisPlanet: $sector->getPlanet(),
 			ThisPlayer: $player,
 		);
 	}

@@ -3,6 +3,8 @@
 namespace Smr\Pages\Layout;
 
 use Smr\Globals;
+use Smr\Pages\Shared\ShipHardwareRenderer;
+use Smr\Pages\Shared\ShipWeaponsRenderer;
 use Smr\TradeGood;
 
 class RightPanelShipRenderer {
@@ -31,17 +33,8 @@ class RightPanelShipRenderer {
 		<?php
 		if ($ThisPlayer->hasCustomShipName()) {
 			echo $ThisPlayer->getCustomShipName(); ?><br /><?php
-		} ?>
-		Rating : <span id="offense"><?php echo get_colored_text_range($ThisShip->getAttackRating() <= $ThisPlayer->getSafeAttackRating() ? 1 : 0, 1, number_format($ThisShip->getAttackRating())); ?></span>/<span id="defense"><?php echo get_colored_text_range($ThisShip->getDefenseRating(), $ThisShip->getMaxDefenseRating()); ?></span><br />
-		Shields : <span id="shields"><?php echo get_colored_text_range($ThisShip->getShields(), $ThisShip->getMaxShields(), number_format($ThisShip->getShields()) . '/' . number_format($ThisShip->getMaxShields())); ?></span><br />
-		Armour : <span id="armour"><?php echo get_colored_text_range($ThisShip->getArmour(), $ThisShip->getMaxArmour(), number_format($ThisShip->getArmour()) . '/' . number_format($ThisShip->getMaxArmour())); ?></span><br />
-		<a href="<?php echo $HardwareLink; ?>">CIJSD</a> : <?php
-		echo $ThisShip->hasCloak() ? '*' : '-';
-		echo $ThisShip->hasIllusion() ? '*' : '-';
-		echo $ThisShip->hasJump() ? '*' : '-';
-		echo $ThisShip->hasScanner() ? '*' : '-';
-		echo $ThisShip->hasDCS() ? '*' : '-';
-		?><br /><br /><?php
+		}
+		ShipHardwareRenderer::render(player: $ThisPlayer, hardwareLink: $HardwareLink, ajax: true); ?><br /><?php
 		if ($ThisShip->hasCloak()) { ?>
 			<span id="cloak"><a href="<?php echo $HardwareLink; ?>"><?php
 				if ($ThisShip->isCloaked()) {
@@ -94,15 +87,11 @@ class RightPanelShipRenderer {
 					Show/Hide (<?php echo $ThisShip->getNumWeapons(); ?>)<br />
 				</a>
 				<span class="wep1"<?php if (!$ThisPlayer->isDisplayWeapons()) { ?> style="display: none;"<?php } ?>><?php
-					foreach ($ThisShip->getWeapons() as $Weapon) {
-						echo $Weapon->getName(); ?><br /><?php
-					} ?>
+					ShipWeaponsRenderer::renderList($ThisShip); ?>
 				</span>
 			</div><?php
-		} ?>
-		Open : <?php echo $ThisShip->getOpenWeaponSlots(); ?><br />
-		Total Damage: (<?php echo $ThisShip->getTotalShieldDamage(); ?>/<?php echo $ThisShip->getTotalArmourDamage(); ?>)<br />
-		Power Used: <?php echo $ThisShip->getPowerUsed(); ?>/<?php echo $ThisShip->getType()->getMaxPower(); ?><br /><br /><?php
+		}
+		ShipWeaponsRenderer::renderSummary($ThisShip); ?><br /><?php
 		if (ENABLE_BETA) {
 			?><a href="<?php echo Globals::getBetaFunctionsHREF(); ?>"><span class="bold">Beta Functions</span></a><?php
 		}

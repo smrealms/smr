@@ -3,12 +3,15 @@
 namespace SmrTest\lib;
 
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
+use ReflectionProperty;
 use Smr\Account;
 use Smr\Container\DiContainer;
 use Smr\Epoch;
 use Smr\Player;
 use Smr\Ship;
+use SmrTest\Fakes\PlayerFake;
 use SmrTest\Fakes\TurnPlayerFake;
 
 #[CoversClass(Player::class)]
@@ -37,6 +40,19 @@ class PlayerTest extends TestCase {
 		self::assertTrue($first->equals($first));
 		self::assertTrue($first->equals($same));
 		self::assertFalse($first->equals($different));
+	}
+
+	#[TestWith([false, false])]
+	#[TestWith(['<span class="green">Ship</span>', '<span class="green">Ship</span>'])]
+	#[TestWith(['<img src="upload/logo.png">', false])]
+	#[TestWith(['<span>Ship</span><IMG src="upload/logo.png">', false])]
+	public function test_getCustomShipName_hides_images(string|false $name, string|false $expected): void {
+		$player = new PlayerFake(gameID: 1, accountID: 1);
+		new ReflectionProperty(Player::class, 'customShipName')->setValue($player, $name);
+
+		self::assertSame($expected, $player->getCustomShipName(displayImages: false));
+		// Filtering the name must not change the cached original.
+		self::assertSame($name, $player->getCustomShipName());
 	}
 
 	public function test_takeTurns_creates_turn_debt(): void {

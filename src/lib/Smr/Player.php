@@ -10,6 +10,7 @@ use Smr\Exceptions\PlayerNotFound;
 use Smr\Exceptions\UserError;
 use Smr\MissionActions\EnterSector;
 use Smr\Pages\Account\HallOfFamePersonal;
+use Smr\Pages\Player\ExamineFriendlyTrader;
 use Smr\Pages\Player\ExamineTrader;
 use Smr\Pages\Player\NewbieLeaveProcessor;
 use Smr\Pages\Player\Planet\KickProcessor;
@@ -582,7 +583,7 @@ class Player {
 		return $this->getCustomShipName() !== false;
 	}
 
-	public function getCustomShipName(): string|false {
+	public function getCustomShipName(bool $displayImages = true): string|false {
 		if (!isset($this->customShipName)) {
 			$db = Database::getInstance();
 			$dbResult = $db->select('ship_has_name', $this->SQLID);
@@ -592,7 +593,12 @@ class Player {
 				$this->customShipName = false;
 			}
 		}
-		return $this->customShipName;
+		if ($displayImages || $this->customShipName === false) {
+			return $this->customShipName;
+		}
+		return stripos(haystack: $this->customShipName, needle: '<img') === false
+			? $this->customShipName
+			: false;
 	}
 
 	public function setCustomShipName(string $name): void {
@@ -3196,7 +3202,10 @@ class Player {
 		return new NewbieLeaveProcessor()->href();
 	}
 
-	public function getExamineTraderHREF(): string {
+	public function getExamineTraderHREF(self $viewer): string {
+		if ($viewer->traderMAPAlliance($this)) {
+			return new ExamineFriendlyTrader($this->getPlayerID())->href();
+		}
 		return new ExamineTrader($this->getPlayerID())->href();
 	}
 

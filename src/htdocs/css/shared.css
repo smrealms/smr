@@ -288,6 +288,45 @@ table.standard td, table.standard th {
 	padding:2px;
 }
 
+/* Combat preview table */
+.examineTraderRow {
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) auto;
+	align-items: center;
+	gap: 0.5em;
+	padding: 0.25em;
+	overflow-wrap: anywhere;
+}
+.examineDefenseBars {
+	display: flex;
+	align-items: flex-end;
+	gap: 3px;
+	height: 4em;
+}
+.examineDefenseBar,
+.examineDefenseBarPlaceholder {
+	flex: none;
+	box-sizing: border-box;
+	width: 10px;
+}
+.examineDefenseBar {
+	display: flex;
+	align-items: flex-end;
+	min-height: 2px;
+	border: 1px solid currentColor;
+	background: rgba(0, 0, 0, 0.3);
+}
+.examineDefenseBar > span {
+	width: 100%;
+	background: currentColor;
+}
+.examineDefenseLegend > span {
+	margin: 0 0.4em;
+}
+.examineDefenseLegend img {
+	vertical-align: middle;
+}
+
 table.csl {
 	width: 27em;
 }
