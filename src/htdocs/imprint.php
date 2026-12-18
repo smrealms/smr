@@ -38,7 +38,7 @@ $contact = getImprintArray($data, 'imprintContact');
 $contactCountry = getImprintString(getImprintArray($contact, 'country'), 'en');
 $contactName = getImprintString($contact, 'name');
 $contactAddress = getImprintString($contact, 'address');
-$contactPostcode = getImprintString($contact, 'postcode');
+$contactPostcode = ArrayValue::get($contact, 'postcode', Type::int());
 $contactCity = getImprintString($contact, 'city');
 $contactEmail = getImprintString($contact, 'email');
 $contactPhone = getImprintString($contact, 'phone');
@@ -54,7 +54,7 @@ $lastUpdateTimestamp = strtotime(getImprintString($data, 'lastUpdate'));
 if ($lastUpdateTimestamp === false) {
 	throw new Exception('Invalid imprint update date');
 }
-$lastUpdated = date(DateTimeInterface::RFC7231, $lastUpdateTimestamp);
+$lastUpdated = date(DateTimeInterface::RFC1123, $lastUpdateTimestamp);
 
 ?>
 <!DOCTYPE html>
