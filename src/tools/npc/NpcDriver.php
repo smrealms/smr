@@ -68,6 +68,12 @@ class NpcDriver {
 	}
 
 	private function dispatch(ScheduleInterface $schedule): void {
+		if ($this->stopping) {
+			error_log('Shutdown requested. Skipping dispatch.');
+			return;
+		}
+
+		// Check to see if we have an open slots to start an NPC worker.
 		$type = $schedule->type();
 		$maxConcurrentForType = $schedule->maxConcurrent();
 		$availableSlots = $this->maxWorkers - count($this->workers);
@@ -78,11 +84,17 @@ class NpcDriver {
 			));
 			$availableSlots = min($availableSlots, $maxConcurrentForType - $workersOfType);
 		}
-		if ($this->stopping || $availableSlots <= 0) {
+		if ($availableSlots <= 0) {
+			error_log('Insufficient worker slots. Skipping dispatch');
 			return;
 		}
 
 		try {
+			if (Database::getInstance()->select('game_disable')->hasRecord()) {
+				error_log('Server is closed. Skipping dispatch.');
+				return;
+			}
+
 			foreach ($schedule->selectCandidates() as $playerID) {
 				if ($this->stopping) {
 					break;
@@ -98,6 +110,7 @@ class NpcDriver {
 			}
 		} catch (Throwable $error) {
 			error_log('Failed to dispatch NPC type ' . $type->name . ': ' . $error);
+			logException($error);
 		} finally {
 			// Treat each dispatch as a fresh invocation. Cached game data can
 			// become stale and the database connection can time out between calls.
