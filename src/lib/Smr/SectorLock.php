@@ -161,14 +161,14 @@ class SectorLock {
 		if (!$this->isActive()) {
 			return false;
 		}
-		// Delete this lock (and any stale locks)
 		$db = Database::getInstance();
-		$db->write('DELETE from locks_queue WHERE lock_id = :lock_id OR timestamp < :lock_time', [
-			'lock_id' => $db->escapeNumber($this->lockID),
-			'lock_time' => $db->escapeNumber(Epoch::time() - self::LOCK_DURATION),
-		]);
-
+		$db->delete('locks_queue', ['lock_id' => $this->lockID]);
 		$this->lockID = null;
+
+		// Clean up stale locks separately to avoid deadlocks between indexes.
+		$db->write('DELETE FROM locks_queue WHERE timestamp < :lock_time', [
+			'lock_time' => Epoch::time() - self::LOCK_DURATION,
+		]);
 		return true;
 	}
 
