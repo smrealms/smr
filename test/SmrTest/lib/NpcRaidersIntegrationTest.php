@@ -6,10 +6,13 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\CoversFunction;
 use Smr\Alliance;
 use Smr\Database;
+use Smr\DatabaseShip;
 use Smr\Game;
 use Smr\MissionState;
 use Smr\Npc\NpcRaiders;
 use Smr\Npc\NpcType;
+use Smr\Npc\ScheduleRaiders;
+use Smr\Npc\ScheduleTraders;
 use Smr\Planet;
 use Smr\Player;
 use Smr\Port;
@@ -18,11 +21,14 @@ use SmrTest\BaseIntegrationSpec;
 
 #[CoversClass(NpcRaiders::class)]
 #[CoversClass(Alliance::class)]
+#[CoversClass(ScheduleTraders::class)]
+#[CoversClass(ScheduleRaiders::class)]
 #[CoversFunction('shared_channel_msg_op_list')]
 class NpcRaidersIntegrationTest extends BaseIntegrationSpec {
 
 	protected function tearDown(): void {
 		Alliance::clearCache();
+		DatabaseShip::clearCache();
 		Game::clearCache();
 		MissionState::clearCache();
 		Player::clearCache();
@@ -33,8 +39,8 @@ class NpcRaidersIntegrationTest extends BaseIntegrationSpec {
 
 	public function test_activeOperations_requires_raider_flagship_and_current_operation(): void {
 		$game = Game::createGame(42);
-		// The game starts before the operation and ends after the two-hour window.
-		$start = 1000;
+		// Start the operation one minute ago so that both schedulers can run.
+		$start = time() - 60;
 		$expiry = $start + 7200;
 		$game->setName('Raider test');
 		$game->setDescription('Raider eligibility fixture');
@@ -42,7 +48,8 @@ class NpcRaidersIntegrationTest extends BaseIntegrationSpec {
 		$game->setStartTime($start - 100);
 		$game->setEndTime($expiry + 100);
 		$game->setGameTypeID(Game::GAME_TYPE_DEFAULT);
-		$game->setMaxTurns(100);
+		// Allow enough turns to exceed the Raider dispatch threshold.
+		$game->setMaxTurns(2 * NPC_LOW_TURNS);
 		$game->setStartTurnHours(1);
 		$game->setMaxPlayers(10);
 		$game->setCreditsNeeded(0);
@@ -69,14 +76,27 @@ class NpcRaidersIntegrationTest extends BaseIntegrationSpec {
 			npc: true,
 		);
 		$raider->joinAlliance($alliance->getAllianceID(), log: false);
+		// Make the NPC eligible for dispatch regardless of the Trader's random turn threshold.
+		$raider->setTurns($game->getMaxTurns());
+		$raider->setNewbieTurns(0);
+		Sector::createSector(gameID: $game->getGameID(), sectorID: $raider->getSectorID());
 		$raider->update();
 		$db = Database::getInstance();
 		$db->insert('alliance_has_op', [...$alliance->SQLID, 'time' => $start]);
 		$db->replace('npc_players', [...$raider->SQLID, 'game_id' => $game->getGameID()]);
 		$id = $raider->getPlayerID();
 
+		// The default Trader role is eligible for trading only.
 		self::assertSame([], NpcRaiders::activeOperations($start));
+		self::assertContains($id, new ScheduleTraders()->selectCandidates());
+		// Switching to Sleeper excludes the NPC from both schedules.
+		$db->update('npc_players', ['npc_type' => NpcType::Sleeper->value], $raider->SQLID);
+		self::assertSame([], NpcRaiders::activeOperations($start));
+		self::assertNotContains($id, new ScheduleTraders()->selectCandidates());
+		self::assertNotContains($id, new ScheduleRaiders()->selectCandidates());
+		// Switching to Raider makes the NPC eligible for active operations.
 		$db->update('npc_players', ['npc_type' => NpcType::Raider->value], $raider->SQLID);
+		self::assertContains($id, new ScheduleRaiders()->selectCandidates());
 		self::assertSame([], NpcRaiders::activeOperations($start - 1));
 		self::assertSame([$id => $start], NpcRaiders::activeOperations($start));
 		self::assertSame([$id => $start], NpcRaiders::activeOperations(now: $expiry - 1, playerID: $id));
@@ -145,6 +165,13 @@ class NpcRaidersIntegrationTest extends BaseIntegrationSpec {
 			['YES (1):', '* Raider', 'MAYBE (1):', '* Commander'],
 			shared_channel_msg_op_list($leader),
 		);
+
+		// Switching to Sleeper removes the NPC's automatic YES response.
+		$db->update('npc_players', ['npc_type' => NpcType::Sleeper->value], $raider->SQLID);
+		NpcRaiders::syncOpResponses($alliance);
+		self::assertSame(['MAYBE (1):', '* Commander'], shared_channel_msg_op_list($leader));
+		$db->update('npc_players', ['npc_type' => NpcType::Raider->value], $raider->SQLID);
+		NpcRaiders::syncOpResponses($alliance);
 
 		$alliance->cancelOperation();
 		NpcRaiders::syncOpResponses($alliance);

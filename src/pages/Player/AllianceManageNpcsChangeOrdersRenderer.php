@@ -58,6 +58,7 @@ class AllianceManageNpcsChangeOrdersRenderer {
 				$description = match ($type) {
 					NpcType::Trader => 'Trade in racial and neutral galaxies. Use trade profits for ship upgrades, unless given a specific ship supplied by the alliance. Deposit ' . NpcActorTrader::DEPOSIT_PROFITS_PERCENT . '% of profits into the alliance bank.',
 					NpcType::Raider => 'Participate in scheduled operations against ports and NPC planets. Follow the alliance Flagship until a target is chosen. UNO as necessary using alliance funds. Will <i>not</i> participate in non-NPC ship vs. ship combat.',
+					NpcType::Sleeper => 'Remain idle and accumulate turns until given new orders.',
 				}; ?>
 				<tr>
 					<td class="top"><b><?php echo $type->value; ?>:</b></td>
