@@ -6,7 +6,6 @@ use Smr\HardwareType;
 use Smr\Location;
 use Smr\Page\PlayerPage;
 use Smr\Player;
-use Smr\ShipClass;
 use Smr\ShipType;
 use Smr\Template;
 
@@ -24,14 +23,13 @@ class ShopShip extends PlayerPage {
 		$shipsSold = $location->getShipsSold();
 
 		// Move any locked ships to a separate array so that they can't be bought.
-		// Note: Only Raider-class ships and PSF can be locked.
-		$timeUntilUnlock = $player->getGame()->timeUntilShipUnlock();
+		$game = $player->getGame();
 		$shipsUnavailable = [];
 		foreach ($shipsSold as $shipTypeID => $shipType) {
-			if ($timeUntilUnlock > 0 && ($shipType->getClass() === ShipClass::Raider || $shipType->getTypeID() === SHIP_TYPE_PLANETARY_SUPER_FREIGHTER)) {
+			if ($shipType->isLockedForPurchase($game)) {
 				$shipsUnavailable[] = [
 					'Name' => $shipType->getName(),
-					'TimeUntilUnlock' => $timeUntilUnlock,
+					'TimeUntilUnlock' => $game->timeUntilShipUnlock(),
 				];
 				unset($shipsSold[$shipTypeID]); // remove from available ships
 			}

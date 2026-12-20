@@ -32,6 +32,7 @@ class CurrentSectorRenderer {
 	 * @param array<string, array{ID: int, Class: string}> $Sectors
 	 * @param array<int, ?string> $UnreadMissions
 	 * @param array<int, Player> $VisiblePlayers
+	 * @param array<int, Player> $VisibleNpcPlayers
 	 * @param ?array{Results: \Smr\Combat\Results\Full\FullCombatResults, Link: string} $AttackResults
 	 * @param ?array<array{Time: string, Message: string}> $Ticker
 	 */
@@ -47,8 +48,8 @@ class CurrentSectorRenderer {
 		?string $TradeMessage,
 		?bool $PortIsAtWar,
 		array $VisiblePlayers,
+		array $VisibleNpcPlayers,
 		bool $DisplayCloakedShipMessage,
-		string $SectorPlayersLabel,
 		?array $AttackResults,
 		Player $ThisPlayer,
 		Sector $ThisSector,
@@ -140,13 +141,25 @@ class CurrentSectorRenderer {
 			PortIsAtWar: $PortIsAtWar,
 		);
 		SectorLocationsRenderer::render(ThisSector: $ThisSector);
+		?>
+		<div id="cs_cloak" class="ajax"><?php
+			if ($DisplayCloakedShipMessage) {
+				?><p><span class="red bold">WARNING:</span> Sensors have detected the presence of cloaked vessels in this sector</p><?php
+			} ?>
+		</div><?php
 		SectorPlayersRenderer::render(
 			ThisAccount: $ThisAccount,
 			ThisPlanet: $ThisPlanet,
 			ThisPlayer: $ThisPlayer,
 			VisiblePlayers: $VisiblePlayers,
-			DisplayCloakedShipMessage: $DisplayCloakedShipMessage,
-			SectorPlayersLabel: $SectorPlayersLabel,
+			SectorPlayersLabel: 'Ships',
+		);
+		SectorPlayersRenderer::render(
+			ThisAccount: $ThisAccount,
+			ThisPlanet: $ThisPlanet,
+			ThisPlayer: $ThisPlayer,
+			VisiblePlayers: $VisibleNpcPlayers,
+			SectorPlayersLabel: 'NPC Ships',
 		);
 		SectorForcesRenderer::render(
 			ThisAccount: $ThisAccount,

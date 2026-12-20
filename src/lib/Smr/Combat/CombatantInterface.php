@@ -5,6 +5,7 @@ namespace Smr\Combat;
 use Smr\Combat\Results\Damage\TakenDamage;
 use Smr\Combat\Results\Damage\WeaponDamage;
 use Smr\Combat\Results\Kill\KillResultInterface;
+use Smr\Sector;
 
 /**
  * Common combat capabilities shared by ships, ports, planets, and forces.
@@ -23,6 +24,8 @@ interface CombatantInterface {
 	public function getCombatName(): string;
 
 	public function getCombatID(): int;
+
+	public function getSector(): Sector;
 
 	/** @param TKiller $killer */
 	public function killBy(CombatantInterface $killer): KillResultInterface;

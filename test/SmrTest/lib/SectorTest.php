@@ -14,6 +14,11 @@ class SectorTest extends TestCase {
 		Sector::clearCache();
 	}
 
+	public function test_getBBLink(): void {
+		$sector = Sector::createSector(1, 123);
+		self::assertSame('[sector=123]', $sector->getBBLink());
+	}
+
 	public function test_getLinkDirs(): void {
 		self::assertSame(['Up', 'Down', 'Left', 'Right'], Sector::getLinkDirs());
 	}

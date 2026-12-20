@@ -177,8 +177,12 @@ class Ship implements NormalCombatantInterface {
 		return IRound(($this->getTotalShieldDamage() + $this->getTotalArmourDamage() + $this->getMaxCDs() * 2) / 40);
 	}
 
+	public function getDefense(): int {
+		return $this->getShields() + $this->getArmour() + $this->getCDs() * CD_ARMOUR;
+	}
+
 	public function getDefenseRating(): int {
-		return IRound(($this->getShields() + $this->getArmour() + $this->getCDs() * CD_ARMOUR) / 100);
+		return IRound($this->getDefense() / 100);
 	}
 
 	public function getMaxDefenseRating(): int {
@@ -406,6 +410,10 @@ class Ship implements NormalCombatantInterface {
 
 	public function getGameID(): int {
 		return $this->gameID;
+	}
+
+	public function getSector(): Sector {
+		return $this->getPlayer()->getSector();
 	}
 
 	public function getGame(): Game {

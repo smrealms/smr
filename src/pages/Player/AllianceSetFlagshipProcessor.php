@@ -3,6 +3,7 @@
 namespace Smr\Pages\Player;
 
 use Exception;
+use Smr\Npc\NpcRaiders;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
 use Smr\Request;
@@ -22,6 +23,7 @@ class AllianceSetFlagshipProcessor extends PlayerPageProcessor {
 
 		$alliance->setFlagshipPlayerID($flagshipPlayerID);
 		$alliance->update();
+		NpcRaiders::syncOpResponses($alliance);
 
 		new AllianceSetOp()->go();
 	}

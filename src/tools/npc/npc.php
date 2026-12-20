@@ -1,5 +1,6 @@
 <?php declare(strict_types=1);
 
+use React\EventLoop\StreamSelectLoop;
 use Smr\Combat\Weapon\Weapon;
 use Smr\Container\DiContainer;
 use Smr\Database;
@@ -11,6 +12,11 @@ use Smr\Npc\Exceptions\AbandonTradeRoute;
 use Smr\Npc\Exceptions\FinalAction;
 use Smr\Npc\Exceptions\ForwardAction;
 use Smr\Npc\NpcDriver;
+use Smr\Npc\NpcShipUpgrades;
+use Smr\Npc\NpcType;
+use Smr\Npc\NpcWorker;
+use Smr\Npc\ScheduleRaiders;
+use Smr\Npc\ScheduleTraders;
 use Smr\Page\Page;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Pages\Account\ErrorDisplay;
@@ -27,9 +33,7 @@ use Smr\Race;
 use Smr\Routes\MultiplePortRoute;
 use Smr\Routes\RouteGenerator;
 use Smr\Sector;
-use Smr\SectorLock;
 use Smr\Session;
-use Smr\Ship;
 use Smr\TradeGood;
 use Smr\TransactionType;
 use Smr\TypeHelpers\Type;
@@ -59,103 +63,38 @@ DiContainer::getContainer()->set('NPC_SCRIPT', true);
 // and to attempt to shut down the NPCs cleanly on errors.
 set_error_handler(exception_error_handler(...));
 
-const SHIP_UPGRADE_PATH = [
-	// Racial pathways
-	RACE_NEUTRAL => [
-		SHIP_TYPE_CELESTIAL_TRADER,
-		SHIP_TYPE_MERCHANT_VESSEL,
-		SHIP_TYPE_FREIGHTER,
-		SHIP_TYPE_PLANETARY_FREIGHTER,
-		SHIP_TYPE_PLANETARY_SUPER_FREIGHTER,
-	],
-	RACE_ALSKANT => [
-		SHIP_TYPE_SMALL_TIMER,
-		SHIP_TYPE_TRIP_MAKER,
-		SHIP_TYPE_DEAL_MAKER,
-		SHIP_TYPE_DEEP_SPACER,
-		SHIP_TYPE_TRADE_MASTER,
-	],
-	RACE_CREONTI => [
-		SHIP_TYPE_MEDIUM_CARGO_HULK,
-		SHIP_TYPE_LEVIATHAN,
-		SHIP_TYPE_GOLIATH,
-		SHIP_TYPE_JUGGERNAUT,
-		SHIP_TYPE_DEVASTATOR,
-	],
-	RACE_HUMAN => [
-		SHIP_TYPE_LIGHT_FREIGHTER,
-		SHIP_TYPE_RENAISSANCE,
-		SHIP_TYPE_AMBASSADOR,
-		SHIP_TYPE_BORDER_CRUISER,
-		SHIP_TYPE_DESTROYER,
-	],
-	RACE_IKTHORNE => [
-		SHIP_TYPE_TINY_DELIGHT,
-		SHIP_TYPE_PROTO_CARRIER,
-		SHIP_TYPE_FAVOURED_OFFSPRING,
-		SHIP_TYPE_ADVANCED_CARRIER,
-		SHIP_TYPE_MOTHER_SHIP,
-	],
-	RACE_SALVENE => [
-		SHIP_TYPE_HATCHLINGS_DUE,
-		SHIP_TYPE_DRUDGE,
-		SHIP_TYPE_PREDATOR,
-		SHIP_TYPE_RAVAGER,
-		SHIP_TYPE_EATER_OF_SOULS,
-	],
-	RACE_THEVIAN => [
-		SHIP_TYPE_SWIFT_VENTURE,
-		SHIP_TYPE_EXPEDITER,
-		SHIP_TYPE_BOUNTY_HUNTER,
-		SHIP_TYPE_CARAPACE,
-		SHIP_TYPE_ASSAULT_CRAFT,
-	],
-	RACE_WQHUMAN => [
-		SHIP_TYPE_SLIP_FREIGHTER,
-		SHIP_TYPE_RESISTANCE,
-		SHIP_TYPE_ROGUE,
-		SHIP_TYPE_BLOCKADE_RUNNER,
-		SHIP_TYPE_DARK_MIRAGE,
-	],
-	RACE_NIJARIN => [
-		SHIP_TYPE_REDEEMER,
-		SHIP_TYPE_RETALIATION,
-		SHIP_TYPE_VENGEANCE,
-		SHIP_TYPE_VINDICATOR,
-		SHIP_TYPE_FURY,
-	],
-	// Alignment pathways
-	'GOOD' => [
-		SHIP_TYPE_GALACTIC_SEMI,
-		SHIP_TYPE_LIGHT_COURIER_VESSEL,
-		SHIP_TYPE_ADVANCED_COURIER_VESSEL,
-		SHIP_TYPE_FEDERAL_DISCOVERY,
-		SHIP_TYPE_FEDERAL_WARRANT,
-		SHIP_TYPE_FEDERAL_ULTIMATUM,
-	],
-	'EVIL' => [
-		SHIP_TYPE_GALACTIC_SEMI,
-		SHIP_TYPE_CELESTIAL_MERCENARY,
-		SHIP_TYPE_STELLAR_FREIGHTER,
-		SHIP_TYPE_THIEF,
-		SHIP_TYPE_ASSASSIN,
-		SHIP_TYPE_DEATH_CRUISER,
-	],
-];
-
 try {
-	$npcDriver = new NpcDriver();
-	while ($npcDriver->run() === false) {
-		// No actions taken, try another NPC
+	$options = getopt('', ['worker:', 'type:']);
+	$usage = 'Usage: php npc.php [--worker PLAYER_ID --type ' . implode('|', array_column(NpcType::cases(), 'value')) . ']';
+	if ($options === false) {
+		throw new InvalidArgumentException($usage);
 	}
+	$isWorker = array_key_exists('worker', $options);
+
+	if (!$isWorker) {
+		$runner = new NpcDriver(
+			new StreamSelectLoop(),
+			[new ScheduleTraders(), new ScheduleRaiders()],
+		);
+	} else {
+		if (!is_string($options['worker']) || !is_string($options['type'])) {
+			throw new InvalidArgumentException($usage);
+		}
+		$runner = new NpcWorker(
+			playerID: str2int($options['worker']),
+			expectedType: NpcType::from($options['type']),
+		);
+	}
+
+	$runner->run();
 } catch (Throwable $e) {
 	logException($e);
+	exit(1);
 }
-// Try to shut down cleanly
-exitNPC();
 
 function debug(string $message, mixed $debugObject = null): void {
-	echo date('Y-m-d H:i:s - ') . $message . ($debugObject !== null ? EOL . var_export($debugObject, true) : '') . EOL;
+	echo date('Y-m-d H:i:s ') . '[pid ' . getmypid() . '] '
+		. $message . ($debugObject !== null ? EOL . var_export($debugObject, true) : '') . EOL;
 	if (NPC_LOG_TO_DATABASE) {
 		$session = Session::getInstance();
 		$accountID = $session->getAccountID();
@@ -182,54 +121,16 @@ function debug(string $message, mixed $debugObject = null): void {
 	}
 }
 
-/**
- * Determines if a player has enough turns to start taking actions
- */
-function checkStartConditions(Player $player): void {
-	$minTurnsThreshold = rand($player->getMaxTurns() / 2, $player->getMaxTurns());
-	if ($player->getTurns() < $minTurnsThreshold && !$player->canFight()) {
-		debug('We don\'t have enough turns to bother starting trading, and we are protected: ' . $player->getTurns());
-		throw new FinalAction();
+function sleepNPC(bool $stopping): void {
+	// If the process is terminating, skip the sleep so we can finish before
+	// the shutdown grace period ends.
+	if ($stopping) {
+		return;
 	}
-}
-
-function sleepNPC(): void {
 	usleep(rand(NPC_MIN_SLEEP_TIME, NPC_MAX_SLEEP_TIME)); //Sleep for a random time
 }
 
-// Releases an NPC when it is done working
-function releaseNPC(): void {
-	$session = Session::getInstance();
-	if (!$session->hasAccount()) {
-		debug('releaseNPC: no NPC to release');
-		return;
-	}
-	$player = $session->getPlayer();
-	$db = Database::getInstance();
-	$changedRows = $db->update(
-		'npc_players',
-		['working' => $db->escapeBoolean(false)],
-		$player->SQLID,
-	);
-	if ($changedRows > 0) {
-		$msg = 'Released NPC';
-	} else {
-		$msg = 'Failed to release NPC';
-	}
-	debug($msg, [...$player->SQLID, 'name' => $player->getPlayerName()]);
-
-	// Delete sector lock associated with this NPC
-	SectorLock::resetInstance();
-}
-
-function exitNPC(): never {
-	debug('Exiting NPC script.');
-	releaseNPC();
-	exit;
-}
-
 function tradeGoods(int $goodID, Player $player, Port $port): PlayerPageProcessor {
-	sleepNPC(); //We have an extra sleep at port to make the NPC more vulnerable.
 	$ship = $player->getShip();
 	$relations = $player->getRelation($port->getRaceID());
 
@@ -296,23 +197,48 @@ function plotToSafety(Player $player): PlayerPageProcessor {
 		if (count($planets) > 0) {
 			// Plot to a random planet
 			$planet = array_rand_value($planets);
-			return plotToSector($player, $planet->getSectorID());
+			try {
+				if (plotToNearest($player, $planet->getSector())) {
+					throw new ForwardAction();
+				}
+				throw new FinalAction();
+			} catch (PathNotFound) {
+				debug('Alliance planet is unreachable, try Fed instead');
+			}
 		}
 	}
 
-	$ship = $player->getShip();
-	$fedLocID = $player->getRaceID() + LOCATION_GROUP_RACIAL_BEACONS;
-	try {
-		$needToMove = plotToNearest($player, Location::getLocation($player->getGameID(), $fedLocID));
-	} catch (PathNotFound) {
-		debug('Racial Beacon not found, trying any safe fed');
-		$needToMove = plotToNearest($player, 'SafeFed');
+	if (!$player->canFight()) {
+		debug('We are protected, time to switch to another NPC.');
+		throw new FinalAction();
 	}
-	if ($needToMove === false) {
-		debug('Plotted to fed whilst in fed, switch NPC and wait for turns');
-		// In the rare case where we are already in fed and have illegal goods,
-		// just remove the cargo since traditional dumping is not allowed here.
+
+	$needToMove = null;
+	$raceID = $player->getRaceID();
+	if ($player->getSector()->hasX('SafeFed', $player)) {
+		$needToMove = false;
+	} elseif ($player->canBeProtectedByRace($raceID)) {
+		$beacon = Location::getLocation(
+			gameID: $player->getGameID(),
+			locationTypeID: $raceID + LOCATION_GROUP_RACIAL_BEACONS,
+		);
+		try {
+			$needToMove = plotToNearest($player, $beacon);
+		} catch (PathNotFound) {
+			debug('Racial Beacon unreachable, trying any safe fed');
+		}
+	}
+	try {
+		$needToMove ??= plotToNearest($player, 'SafeFed');
+	} catch (PathNotFound $error) {
+		debug('Could not plot a course to safety: ' . $error->getMessage());
+		throw new FinalAction();
+	}
+
+	$ship = $player->getShip();
+	if (!$needToMove) {
 		if ($ship->hasIllegalGoods()) {
+			// Traditional dumping is not allowed in Fed.
 			debug('Dumping illegal goods (forced)');
 			$ship->removeAllCargo();
 			$ship->updateCargo();
@@ -320,9 +246,6 @@ function plotToSafety(Player $player): PlayerPageProcessor {
 		throw new FinalAction();
 	}
 
-	// Always drop illegal goods before heading to fed space.
-	// This must be done *after* setting the plotted course and relies on the
-	// course plotting being done directly rather than through a Processor.
 	if ($ship->hasIllegalGoods()) {
 		debug('Dumping illegal goods');
 		return dumpCargo($player);
@@ -361,19 +284,6 @@ function moveToSector(Player $player, int $targetSector): PlayerPageProcessor {
 	return new SectorMoveProcessor($targetSector, new CurrentSector());
 }
 
-function getCurrentShipTier(Ship $ship): int {
-	// Determine current ship tier
-	foreach (SHIP_UPGRADE_PATH as $upgradeGroup) {
-		foreach ($upgradeGroup as $tier => $upgradeShipID) {
-			if ($ship->getTypeID() === $upgradeShipID) {
-				return $tier;
-			}
-		}
-	}
-	// Ship is not in a valid upgrade path; this will upgrade to tier 0
-	return -1;
-}
-
 /**
  * Roll for ship upgrade (if allowed). Returns true if changed ship.
  */
@@ -391,22 +301,22 @@ function checkForShipUpgrade(Player $player): bool {
 
 	// Randomly select which upgrade pathway to choose from
 	$upgradeGroups = [
-		SHIP_UPGRADE_PATH[$player->getRaceID()],
-		SHIP_UPGRADE_PATH[RACE_NEUTRAL],
+		NpcShipUpgrades::PATHS[$player->getRaceID()],
+		NpcShipUpgrades::PATHS[RACE_NEUTRAL],
 	];
 	// 50% chance to pick from evil/good ships
 	if ($player->hasGoodAlignment() && flip_coin()) {
-		$upgradeGroups[] = SHIP_UPGRADE_PATH['GOOD'];
+		$upgradeGroups[] = NpcShipUpgrades::PATHS['GOOD'];
 	}
 	if ($player->hasEvilAlignment() && flip_coin()) {
-		$upgradeGroups[] = SHIP_UPGRADE_PATH['EVIL'];
+		$upgradeGroups[] = NpcShipUpgrades::PATHS['EVIL'];
 	}
 	$upgradeGroup = array_rand_value($upgradeGroups);
 
 	// Select the maximum tier to try upgrading to. Starts at +1 tier, but will
 	// randomly trend higher with each week, which will be especially relevant
 	// after an NPC is podded in the mid/late-game.
-	$currentTier = getCurrentShipTier($ship);
+	$currentTier = NpcShipUpgrades::tier($ship->getTypeID());
 	$weekNum = (Epoch::time() - $player->getGame()->getStartTime()) / 604800;
 	$upgradeTier = min(
 		max(array_keys($upgradeGroup)), // max possible tier
@@ -442,13 +352,18 @@ function checkForShipUpgrade(Player $player): bool {
 	return false;
 }
 
-function setupShip(Player $player): void {
-	// Upgrade ships if we can
-	$upgradedShip = checkForShipUpgrade($player);
+function setupShip(
+	Player $player,
+	bool $tryUpgrade = true,
+	bool $repair = true,
+): void {
+	$upgradedShip = $tryUpgrade && checkForShipUpgrade($player);
 
 	// Start the NPC with max hardware
 	$ship = $player->getShip();
-	$ship->setHardwareToMax();
+	if ($repair) {
+		$ship->setHardwareToMax();
+	}
 
 	// Equip the ship with as many lasers as it can hold
 	// Conditions help preserve any custom weapons on ship
@@ -474,11 +389,11 @@ function setupShip(Player $player): void {
 		$ship->enableCloak();
 	}
 	if ($ship->hasIllusion()) {
-		$illusionShipID = array_rand_value(SHIP_UPGRADE_PATH[$player->getRaceID()]);
+		$illusionShipID = array_rand_value(NpcShipUpgrades::PATHS[$player->getRaceID()]);
 		$ship->setIllusion($illusionShipID, rand(8, 25), rand(6, 20));
 	}
 
-	// Update database (not essential to have a lock here)
+	// Update player and ship while holding the sector lock.
 	$player->update();
 	$ship->update();
 }
@@ -579,7 +494,8 @@ function findRoutes(Player $player, ?int $galaxyID): array {
 		throw new FinalAction();
 	}
 
-	$db->insert('route_cache', [
+	// Replace in case another NPC inserted this key while we computed routes.
+	$db->replace('route_cache', [
 		...$routeCacheKey,
 		'routes' => $db->escapeObject($routesMerged, true),
 	]);

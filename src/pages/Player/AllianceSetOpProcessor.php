@@ -21,9 +21,7 @@ class AllianceSetOpProcessor extends PlayerPageProcessor {
 		$memberPlayerIDs = array_keys($alliance->getMembers(includeNpc: false));
 
 		if ($this->cancel) {
-			// just get rid of op
-			$db->delete('alliance_has_op', $alliance->SQLID);
-			$db->delete('alliance_has_op_response', $alliance->SQLID);
+			$alliance->cancelOperation();
 
 			// Delete the announcement from alliance members message boxes
 			$db->write('DELETE FROM message WHERE sender_player_id = :sender_player_id AND player_id IN (:player_ids)', [
@@ -46,11 +44,7 @@ class AllianceSetOpProcessor extends PlayerPageProcessor {
 				$this->error('The specified date must be in the future.');
 			}
 
-			// add op to db
-			$db->insert('alliance_has_op', [
-				...$alliance->SQLID,
-				'time' => $time,
-			]);
+			$alliance->scheduleOperation($time);
 
 			// Send an alliance message that expires at the time of the op.
 			// Since the message is procedural, don't exclude this player.

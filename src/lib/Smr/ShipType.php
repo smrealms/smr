@@ -128,6 +128,11 @@ class ShipType {
 		return $this->class;
 	}
 
+	public function isLockedForPurchase(Game $game): bool {
+		return $game->timeUntilShipUnlock() > 0
+			&& ($this->class === ShipClass::Raider || $this->typeID === SHIP_TYPE_PLANETARY_SUPER_FREIGHTER);
+	}
+
 	public function getName(): string {
 		return $this->name;
 	}

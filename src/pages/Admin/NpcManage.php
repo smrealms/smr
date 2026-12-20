@@ -7,6 +7,8 @@ use Smr\Account;
 use Smr\Database;
 use Smr\Galaxy;
 use Smr\Game;
+use Smr\Npc\NpcType;
+use Smr\NpcLock;
 use Smr\Page\AccountPage;
 use Smr\Player;
 use Smr\ShipType;
@@ -67,10 +69,12 @@ class NpcManage extends AccountPage {
 		$dbResult = $db->select('npc_players', ['game_id' => $selectedGameID]);
 		$npcPlayerSettings = [];
 		foreach ($dbResult->records() as $dbRecord) {
-			$npcPlayerSettings[$dbRecord->getInt('player_id')] = [
+			$playerID = $dbRecord->getInt('player_id');
+			$npcPlayerSettings[$playerID] = [
 				'active' => $dbRecord->getBoolean('active'),
-				'working' => $dbRecord->getBoolean('working'),
+				'working' => NpcLock::isLocked($playerID),
 				'lock_ship' => $dbRecord->getBoolean('lock_ship'),
+				'type' => NpcType::from($dbRecord->getString('npc_type')),
 			];
 		}
 

@@ -117,7 +117,7 @@ class AllianceOptions extends PlayerPage {
 			$page = new AllianceManageNpcs();
 			$links[] = [
 				'link' => create_link($page, 'Manage NPCs'),
-				'text' => 'Make changes to hired NPC traders.',
+				'text' => 'View and make changes to hired NPCs.',
 			];
 		}
 

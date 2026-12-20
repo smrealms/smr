@@ -17,6 +17,10 @@ use SmrTest\TestUtils;
 #[CoversClass(MissionState::class)]
 class MissionStateTest extends TestCase {
 
+	protected function tearDown(): void {
+		MissionState::clearCache();
+	}
+
 	public function test_addPlayerMission(): void {
 		$missionID = 7;
 		$mission = $this->createStub(MissionFake::class);

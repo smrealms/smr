@@ -2,110 +2,176 @@
 
 namespace Smr\Npc;
 
+use React\ChildProcess\Process;
+use React\EventLoop\LoopInterface;
 use Smr\Database;
-use Smr\Epoch;
-use Smr\Exceptions\SectorLockTimeout;
-use Smr\Npc\Exceptions\FinalAction;
-use Smr\Npc\Exceptions\ForwardAction;
-use Smr\Page\Page;
-use Smr\Player;
-use Smr\SectorLock;
-use Smr\Session;
+use Throwable;
 
+/**
+ * Runs NPC self-rescheduling dispatch timers and supervises worker
+ * subprocesses from launch to shutdown. Enforces global and per-type worker
+ * limits.
+ */
 class NpcDriver {
 
-	/** @var list<int> */
-	private array $availableNpcPlayerIDs;
+	private const int SHUTDOWN_SECONDS = 20;
 
-	public function __construct() {
-		$db = Database::getInstance();
-		// Make sure to select NPCs from active games only.
-		// Lacking a convenient way to get up-to-date turns, order NPCs
-		// by how recently they have taken an action.
-		$result = $db->read('SELECT npc_players.player_id
-			FROM npc_players
-			JOIN game USING(game_id)
-			JOIN player USING(player_id)
-			WHERE active=\'TRUE\' AND working=\'FALSE\'
-				AND start_time < :now AND end_time > :now
-			ORDER BY last_turn_update ASC', [
-			'now' => $db->escapeNumber(Epoch::time()),
-		]);
-		$this->availableNpcPlayerIDs = [];
-		foreach ($result->records() as $record) {
-			$this->availableNpcPlayerIDs[] = $record->getInt('player_id');
-		}
-	}
+	/** @var array<int, array{type: NpcType, process: Process}> */
+	private array $workers = [];
+	private bool $stopping = false;
 
 	/**
-	 * @return bool Whether the selected NPC performed any actions
+	 * @param list<ScheduleInterface> $schedules
 	 */
-	public function run(): bool {
-		// Initialize session with a fake blank page
-		Session::getInstance()->setCurrentPage(new Page());
+	public function __construct(
+		private readonly LoopInterface $loop,
+		private readonly array $schedules,
+		private readonly int $maxWorkers = 25, // global worker limit
+	) {}
 
-		// Load the first available NPC.
-		$playerID = $this->selectNpcPlayer();
-		try {
-			$actor = new NpcActor($playerID);
-		} catch (FinalAction) {
-			// Startup conditions not satisfied, try another NPC.
-			return false;
+	public function run(): void {
+		// Set up graceful termination
+		$onStop = function(): void {
+			if (!$this->stopping) {
+				$this->stopping = true;
+				$this->loop->futureTick($this->stopWorkers(...));
+			}
+		};
+		$this->loop->addSignal(SIGTERM, $onStop);
+		$this->loop->addSignal(SIGINT, $onStop);
+
+		foreach ($this->schedules as $schedule) {
+			$this->scheduleNextDispatch($schedule);
 		}
 
-		// Loop over actions for this NPC.
-		while (true) {
-			try {
-				$actor->processNextAction();
-			} catch (SectorLockTimeout $e) {
-				// On timeout, skip this action and select a new action. This is
-				// comparable to refreshing the page rather than aborting uncleanly.
-				debug('Caught ' . $e::class . ' exception. Will try another action.');
-				SectorLock::resetInstance();
-			} catch (ForwardAction) {
-				// The processor forwarded to the next action.
-			} catch (FinalAction) {
-				$actor->shutdown();
-				// We will switch to a new NPC if we haven't taken any actions yet
-				return $actor->hasTakenActions();
-			} finally {
-				// Save any changes made during this action, then discard caches
-				// because other players may have changed their underlying data.
-				saveAllAndReleaseLock(updateSession: false);
-				clearCaches();
+		// Run the loop, and make sure we don't leak any workers afterwards
+		error_log('Starting main driver loop');
+		try {
+			$this->loop->run();
+		} finally {
+			foreach ($this->workers as $worker) {
+				$worker['process']->terminate(SIGKILL);
 			}
-
-			// Small sleep between actions
-			sleepNPC();
 		}
 	}
 
-	private function selectNpcPlayer(): int {
-		releaseNPC();
-		debug('Choosing new NPC');
-
-		// Pop an NPC off the top of the stack to activate
-		$playerID = array_shift($this->availableNpcPlayerIDs);
-		if ($playerID === null) {
-			debug('No free NPCs. Have you created any yet?');
-			exitNPC();
+	private function scheduleNextDispatch(ScheduleInterface $schedule): void {
+		if ($this->stopping) {
+			return;
 		}
-		$npcPlayer = Player::getPlayer($playerID);
 
-		// Update session info for this chosen NPC
-		$session = Session::getInstance();
-		$session->setAccount($npcPlayer->getAccount());
-		$session->updateGame($npcPlayer->getGameID());
+		$delay = $schedule->nextDelaySeconds();
+		$this->loop->addTimer($delay, function() use ($schedule) {
+			$this->dispatch($schedule);
+			$this->scheduleNextDispatch($schedule);
+		});
+	}
 
-		$db = Database::getInstance();
-		$db->update(
-			'npc_players',
-			['working' => $db->escapeBoolean(true)],
-			$npcPlayer->SQLID,
+	private function dispatch(ScheduleInterface $schedule): void {
+		$type = $schedule->type();
+		$maxConcurrentForType = $schedule->maxConcurrent();
+		$availableSlots = $this->maxWorkers - count($this->workers);
+		if ($maxConcurrentForType !== null) {
+			$workersOfType = count(array_filter(
+				$this->workers,
+				fn(array $worker): bool => $worker['type'] === $type,
+			));
+			$availableSlots = min($availableSlots, $maxConcurrentForType - $workersOfType);
+		}
+		if ($this->stopping || $availableSlots <= 0) {
+			return;
+		}
+
+		try {
+			foreach ($schedule->selectCandidates() as $playerID) {
+				if ($this->stopping) {
+					break;
+				}
+				if (isset($this->workers[$playerID])) {
+					continue;
+				}
+				$this->startWorker($playerID, $type);
+				--$availableSlots;
+				if ($availableSlots === 0) {
+					break;
+				}
+			}
+		} catch (Throwable $error) {
+			error_log('Failed to dispatch NPC type ' . $type->name . ': ' . $error);
+		} finally {
+			// Treat each dispatch as a fresh invocation. Cached game data can
+			// become stale and the database connection can time out between calls.
+			clearCaches();
+			Database::resetInstance();
+		}
+	}
+
+	private function startWorker(int $playerID, NpcType $type): void {
+		error_log('Starting worker for NPC player ' . $playerID);
+
+		// "exec" replaces the shell so signals are delivered to the PHP worker.
+		$command = 'exec ' . escapeshellarg(PHP_BINARY)
+			. ' ' . escapeshellarg(__DIR__ . '/npc.php') . ' --worker ' . $playerID
+			. ' --type ' . escapeshellarg($type->value);
+		$worker = new Process(
+			cmd: $command,
+			fds: [
+				0 => ['file', '/dev/null', 'r'],
+				1 => ['file', '/npc_logs/player-' . $playerID . '.log', 'a'],
+				2 => ['redirect', 1],
+			],
 		);
-		debug('Chosen NPC:', [...$npcPlayer->SQLID, 'name' => $npcPlayer->getPlayerName()]);
 
-		return $playerID;
+		// Listen for worker exit events. Add handler to the loop so that it is
+		// guaranteed to run after the worker registration in the current
+		// function completes (note: consequence of non-default Process fds).
+		$worker->once('exit', function(?int $exitCode, ?int $signal) use ($playerID): void {
+			$this->loop->futureTick(function() use ($playerID, $exitCode, $signal): void {
+				$this->workerExited(playerID: $playerID, exitCode: $exitCode, signal: $signal);
+			});
+		});
+
+		$worker->start($this->loop);
+		$this->workers[$playerID] = ['type' => $type, 'process' => $worker];
+	}
+
+	private function workerExited(int $playerID, ?int $exitCode, ?int $signal): void {
+		// Unregister the worker process
+		unset($this->workers[$playerID]);
+
+		// Stop the loop if instructed and this was the last running worker
+		if ($this->stopping && $this->workers === []) {
+			$this->loop->stop();
+		}
+
+		$msg = 'NPC worker for player ' . $playerID;
+		if ($signal !== null) {
+			$msg .= ' terminated by signal ' . $signal;
+		} elseif ($exitCode !== 0) {
+			$msg .= ' exited with code ' . ($exitCode ?? 'null');
+		} else {
+			$msg .= ' completed successfully';
+		}
+		error_log($msg);
+	}
+
+	private function stopWorkers(): void {
+		if ($this->workers === []) {
+			$this->loop->stop();
+			return;
+		}
+
+		foreach ($this->workers as $worker) {
+			$worker['process']->terminate(SIGTERM);
+		}
+
+		$this->loop->addTimer(self::SHUTDOWN_SECONDS, function() {
+			foreach ($this->workers as $playerID => $worker) {
+				if ($worker['process']->terminate(SIGKILL)) {
+					error_log('NPC worker for player ' . $playerID . ' exceeded the shutdown grace period');
+				}
+			}
+		});
 	}
 
 }

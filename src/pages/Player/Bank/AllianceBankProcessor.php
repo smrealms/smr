@@ -128,8 +128,11 @@ class AllianceBankProcessor extends PlayerPageProcessor {
 				}
 			}
 
-			$amount = $player->increaseCredits($amount); // handles overflow
-			$alliance->decreaseBank($amount);
+			$amount = min($amount, MAX_MONEY - $player->getCredits());
+			if (!$alliance->tryDecreaseBank($amount)) {
+				create_error('Your alliance isn\'t that rich!');
+			}
+			$player->increaseCredits($amount);
 		}
 
 		// log action

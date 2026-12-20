@@ -10,6 +10,7 @@
 /opendkim
 
 # Docker volume mount points
+/npc_logs/
 /vol_*
 
 # Coverage files created by phpunit

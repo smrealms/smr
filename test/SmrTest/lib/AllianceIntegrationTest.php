@@ -139,6 +139,18 @@ class AllianceIntegrationTest extends BaseIntegrationSpec {
 		$alliance->decreaseBank(1);
 	}
 
+	public function test_tryDecreaseBank_checks_current_balance(): void {
+		$alliance = Alliance::createAlliance(1, 'Raider payments');
+		$alliance->increaseBank(100);
+
+		// Hold a stale copy while another withdrawal spends most of the balance.
+		$fresh = Alliance::getAlliance($alliance->getAllianceID(), 1, forceUpdate: true);
+		self::assertTrue($fresh->tryDecreaseBank(75));
+		self::assertFalse($alliance->tryDecreaseBank(75));
+		self::assertTrue($alliance->tryDecreaseBank(25));
+		self::assertSame(0, $alliance->getBank());
+	}
+
 	public function test_increaseBank_decreaseBank(): void {
 		$alliance = Alliance::createAlliance(1, 'test');
 		self::assertSame(0, $alliance->getBank());
