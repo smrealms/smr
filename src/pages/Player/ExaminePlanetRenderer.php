@@ -2,8 +2,7 @@
 
 namespace Smr\Pages\Player;
 
-use Smr\Account;
-use Smr\Pages\Shared\SectorPlayersRenderer;
+use Smr\Pages\Shared\CombatPreviewRenderer;
 use Smr\Planet;
 use Smr\Player;
 
@@ -16,15 +15,13 @@ class ExaminePlanetRenderer {
 		Planet $ThisPlanet,
 		bool $PlanetLand,
 		array $EligibleAttackers,
-		string $SectorPlayersLabel,
-		Account $ThisAccount,
 		Player $ThisPlayer,
 	): void {
 		?>
 		<table>
 			<tr>
 				<td class="bold">Planet Name:</td>
-				<td><span id="planet_name"><?php echo $ThisPlanet->getDisplayName(); ?></span></td>
+				<td><?php echo $ThisPlanet->getDisplayName(); ?></td>
 			</tr>
 			<tr>
 				<td class="bold">Planet Type:</td>
@@ -40,26 +37,22 @@ class ExaminePlanetRenderer {
 			</tr>
 			<tr>
 				<td class="bold">Owner:</td>
-				<td>
-					<span id="planet_owner"><?php
-						if ($ThisPlanet->hasOwner()) {
-							echo $ThisPlanet->getOwner()->getLinkedDisplayName(false);
-						} else { ?>
-							Unclaimed<?php
-						} ?>
-					</span>
+				<td><?php
+					if ($ThisPlanet->hasOwner()) {
+						echo $ThisPlanet->getOwner()->getLinkedDisplayName(false);
+					} else { ?>
+						Unclaimed<?php
+					} ?>
 				</td>
 			</tr>
 			<tr>
 				<td class="bold">Alliance:</td>
-				<td>
-					<span id="planet_alliance"><?php
-						if ($ThisPlanet->hasOwner()) {
-							echo $ThisPlanet->getOwner()->getAllianceDisplayName(true);
-						} else { ?>
-							none<?php
-						} ?>
-					</span>
+				<td><?php
+					if ($ThisPlanet->hasOwner()) {
+						echo $ThisPlanet->getOwner()->getAllianceDisplayName(true);
+					} else { ?>
+						none<?php
+					} ?>
 				</td>
 			</tr>
 			<tr>
@@ -85,27 +78,24 @@ class ExaminePlanetRenderer {
 
 		<br />
 
-		<?php
-		SectorPlayersRenderer::render(
-			ThisAccount: $ThisAccount,
-			ThisPlanet: $ThisPlanet,
-			ThisPlayer: $ThisPlayer,
-			VisiblePlayers: $EligibleAttackers,
-			SectorPlayersLabel: $SectorPlayersLabel,
-		);
-		?>
-
-		<div class="center ajax"><?php
+		<p class="center"><?php
 			if (!$PlanetLand) { ?>
-				<div class="buttonA"><a class="buttonA enemyExamine" href="<?php echo $ThisPlanet->getAttackHREF(); ?>">Attack Planet (<?php echo TURNS_TO_SHOOT_PLANET; ?>)</a></div><?php
+				<a class="buttonA enemyExamine" href="<?php echo $ThisPlanet->getAttackHREF(); ?>">Attack Planet (<?php echo TURNS_TO_SHOOT_PLANET; ?>)</a><?php
 			} elseif ($ThisPlanet->isInhabitable()) { ?>
-				<div class="buttonA"><a class="buttonA" href="<?php echo $ThisPlanet->getLandHREF(); ?>">Land on Planet (<?php echo TURNS_TO_LAND; ?>)</a></div><?php
+				<a class="buttonA" href="<?php echo $ThisPlanet->getLandHREF(); ?>">Land on Planet (<?php echo TURNS_TO_LAND; ?>)</a><?php
 			} else { ?>
 				The planet is <span class="uninhab">uninhabitable</span> at this time.<?php
 			} ?>
-		</div>
+		</p>
 
 		<?php
+		if (!$PlanetLand) {
+			CombatPreviewRenderer::render(
+				fleets: ['Attackers' => $EligibleAttackers],
+				viewer: $ThisPlayer,
+				hasScanner: $ThisPlayer->getShip()->hasScanner(),
+			);
+		}
 	}
 
 }

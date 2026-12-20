@@ -50,8 +50,6 @@ class ExaminePlanet extends PlayerPage {
 			ThisPlanet: $planet,
 			PlanetLand: $planetLand,
 			EligibleAttackers: $eligibleAttackers,
-			SectorPlayersLabel: 'Attackers',
-			ThisAccount: $player->getAccount(),
 			ThisPlayer: $player,
 		);
 	}

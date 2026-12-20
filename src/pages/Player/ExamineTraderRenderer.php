@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Smr\Pages\Shared\CombatPreviewRenderer;
 use Smr\Player;
 use Smr\Sector;
 use Smr\Ship;
@@ -42,41 +43,12 @@ class ExamineTraderRenderer {
 		if (!$canAttack) {
 			$fightingPlayers = $ThisSector->getPotentialFightingTraders($ThisPlayer);
 		}
-		?>
 
-		<table class="standard centered inset">
-			<tr><?php
-				foreach ($fightingPlayers as $label => $fleet) { ?>
-					<th width="50%"><?php echo $label; ?> (<?php echo count($fleet); ?>)</th><?php
-				} ?>
-			</tr>
-			<tr><?php
-				foreach ($fightingPlayers as $fleet) {
-					?><td class="top"><?php
-					foreach ($fleet as $fleetPlayer) {
-						$fleetShip = $fleetPlayer->getShip();
-						if ($fleetPlayer->hasNewbieStatus()) { ?><span class="newbie"><?php }
-						echo $fleetPlayer->getLevelName(); ?><br /><?php
-						echo $fleetPlayer->getDisplayName() ?><br />
-						Race: <?php echo $fleetPlayer->getRaceName() ?><br />
-						Alliance: <?php echo $fleetPlayer->getAllianceDisplayName() ?><br /><br /><?php
-						echo $fleetShip->getName() ?><br />
-						Rating : <?php echo $fleetShip->getDisplayAttackRating() . '/' . $fleetShip->getDisplayDefenseRating() ?><br /><?php
-						if ($ThisShip->hasScanner()) { ?>
-							Shields : <?php echo $fleetShip->getShieldLow() . '-' . $fleetShip->getShieldHigh() ?><br />
-							Armour : <?php echo $fleetShip->getArmourLow() . '-' . $fleetShip->getArmourHigh() ?><br />
-							Hard Points: <?php echo $fleetShip->getNumWeapons() ?><br />
-							Combat Drones: <?php echo $fleetShip->getCDsLow() . '-' . $fleetShip->getCDsHigh() ?><br /><?php
-						}
-						if ($fleetPlayer->hasNewbieStatus()) { ?></span><?php } ?>
-						<br /><br /><?php
-					} ?>
-					</td><?php
-				} ?>
-			</tr>
-		</table>
-
-		<?php
+		CombatPreviewRenderer::render(
+			fleets: $fightingPlayers,
+			viewer: $ThisPlayer,
+			hasScanner: $ThisShip->hasScanner(),
+		);
 	}
 
 }

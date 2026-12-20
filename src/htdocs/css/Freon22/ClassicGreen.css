@@ -136,7 +136,7 @@ a.enemyExamine:active {
 }
 
 /* wep drop down */
-div.wep_drop1 .wep1 {
+.weaponList {
 	color: #F6FF00;
 }
 

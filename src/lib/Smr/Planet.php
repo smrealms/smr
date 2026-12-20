@@ -5,6 +5,7 @@ namespace Smr;
 use Exception;
 use Smr\Combat\CombatantInterface;
 use Smr\Combat\NormalCombatantInterface;
+use Smr\Combat\NormalCombatantRatings;
 use Smr\Combat\NormalDamageCombatResolver;
 use Smr\Combat\Results\Combatant\CombatantResult;
 use Smr\Combat\Results\Damage\NormalTakenDamage;
@@ -22,6 +23,8 @@ use Smr\PlanetTypes\PlanetType;
 
 /** @implements NormalCombatantInterface<Ship> */
 class Planet implements NormalCombatantInterface {
+
+	use NormalCombatantRatings;
 
 	/** @var array<int, array<int, self>> */
 	protected static array $CACHE_PLANETS = [];
