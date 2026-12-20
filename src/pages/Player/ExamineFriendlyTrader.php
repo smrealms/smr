@@ -30,10 +30,7 @@ class ExamineFriendlyTrader extends PlayerPage {
 		}
 
 		$template->pageTopic = 'Examine Ship';
-		$template->pageRenderer = fn() => ExamineFriendlyTraderRenderer::render(
-			TargetPlayer: $targetPlayer,
-			DisplayShipImages: $player->getAccount()->isDisplayShipImages(),
-		);
+		$template->pageRenderer = fn() => ExamineFriendlyTraderRenderer::render($targetPlayer);
 	}
 
 }

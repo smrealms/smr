@@ -9,17 +9,13 @@ use Smr\Player;
 
 class ExamineFriendlyTraderRenderer {
 
-	public static function render(Player $TargetPlayer, bool $DisplayShipImages): void {
+	public static function render(Player $TargetPlayer): void {
 		$Ship = $TargetPlayer->getShip();
-		$CustomShipName = $TargetPlayer->getCustomShipName($DisplayShipImages);
 		?>
 		<table class="standard centered inset">
 			<tr>
 				<th colspan="3">
-					<span class="yellow"><?php echo $Ship->getName(); ?></span><?php
-					if ($CustomShipName !== false) { ?>
-						<br /><?php echo $CustomShipName; ?><?php
-					} ?>
+					<span class="yellow"><?php echo $Ship->getName(); ?></span>
 				</th>
 			</tr>
 			<tr>

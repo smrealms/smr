@@ -7,7 +7,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use ReflectionProperty;
-use Smr\Account;
 use Smr\Combat\Weapon\Weapon;
 use Smr\Container\DiContainer;
 use Smr\Exceptions\UserError;
@@ -106,7 +105,7 @@ class ExamineTraderTest extends TestCase {
 		$target = $this->createStub(Player::class);
 		$target->method('getShip')->willReturn($ship);
 		$target->method('getLinkedDisplayName')->willReturn('Allied Pilot');
-		$target->method('getCustomShipName')->willReturn(false);
+		$target->method('getCustomShipName')->willReturn('Custom Ship Name');
 		$this->cacheTarget($target);
 
 		$sector = $this->createStub(Sector::class);
@@ -115,7 +114,6 @@ class ExamineTraderTest extends TestCase {
 		$player->method('traderMAPAlliance')->willReturn(true);
 		$player->method('canSee')->willReturn(true);
 		$player->method('getSector')->willReturn($sector);
-		$player->method('getAccount')->willReturn($this->createStub(Account::class));
 
 		$template = new Template();
 		new ExamineFriendlyTrader(self::TARGET_PLAYER_ID)->build($player, $template);
@@ -126,6 +124,7 @@ class ExamineTraderTest extends TestCase {
 		$output = ob_get_clean();
 		self::assertIsString($output);
 		self::assertStringContainsString('Allied Ship', $output);
+		self::assertStringNotContainsString('Custom Ship Name', $output);
 		self::assertStringContainsString('237/400', $output);
 		self::assertStringContainsString('163/300', $output);
 		self::assertStringContainsString('Combat Drones : 57/100', $output);
