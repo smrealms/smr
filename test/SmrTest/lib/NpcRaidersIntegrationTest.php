@@ -112,19 +112,13 @@ class NpcRaidersIntegrationTest extends BaseIntegrationSpec {
 		self::assertSame([], NpcRaiders::activeOperations($start));
 	}
 
-	public function test_syncOpResponses_tracks_raiders_before_the_operation(): void {
+	public function test_syncOpResponses_tracks_npc_roles_before_the_operation(): void {
 		require_once(TOOLS . 'chat_helpers/channel_msg_op_list.php');
 
 		$gameID = 42;
 		Game::createGame($gameID)->setGameTypeID(Game::GAME_TYPE_DEFAULT);
 		$alliance = Alliance::createAlliance($gameID, 'Raiders');
-		$leader = Player::createPlayer(
-			accountID: 1,
-			gameID: $gameID,
-			playerName: 'Commander',
-			raceID: RACE_HUMAN,
-			isNewbie: false,
-		);
+		// Create the NPC first to check that response lists are sorted by name.
 		$raider = Player::createPlayer(
 			accountID: 2,
 			gameID: $gameID,
@@ -132,6 +126,13 @@ class NpcRaidersIntegrationTest extends BaseIntegrationSpec {
 			raceID: RACE_HUMAN,
 			isNewbie: false,
 			npc: true,
+		);
+		$leader = Player::createPlayer(
+			accountID: 1,
+			gameID: $gameID,
+			playerName: 'Commander',
+			raceID: RACE_HUMAN,
+			isNewbie: false,
 		);
 		foreach ([$leader, $raider] as $member) {
 			$member->joinAlliance($alliance->getAllianceID(), log: false);
@@ -151,33 +152,33 @@ class NpcRaidersIntegrationTest extends BaseIntegrationSpec {
 		NpcRaiders::syncOpResponses($alliance);
 		NpcRaiders::syncOpResponses($alliance);
 		self::assertSame(
-			['YES (1):', '* Raider', 'MAYBE (1):', '* Commander'],
+			['YES (1):', '* Raider [NPC]', 'MAYBE (1):', '* Commander'],
 			shared_channel_msg_op_list($leader),
 		);
 
+		// Switching to Trader changes the automatic response to NO.
 		$db->update('npc_players', ['npc_type' => NpcType::Trader->value], $raider->SQLID);
 		NpcRaiders::syncOpResponses($alliance);
-		self::assertSame(['MAYBE (1):', '* Commander'], shared_channel_msg_op_list($leader));
-
-		$db->update('npc_players', ['npc_type' => NpcType::Raider->value], $raider->SQLID);
-		NpcRaiders::syncOpResponses($alliance);
 		self::assertSame(
-			['YES (1):', '* Raider', 'MAYBE (1):', '* Commander'],
+			['NO (1):', '* Raider [NPC]', 'MAYBE (1):', '* Commander'],
 			shared_channel_msg_op_list($leader),
 		);
 
-		// Switching to Sleeper removes the NPC's automatic YES response.
+		// Switching to Sleeper changes the automatic response to MAYBE.
 		$db->update('npc_players', ['npc_type' => NpcType::Sleeper->value], $raider->SQLID);
 		NpcRaiders::syncOpResponses($alliance);
-		self::assertSame(['MAYBE (1):', '* Commander'], shared_channel_msg_op_list($leader));
-		$db->update('npc_players', ['npc_type' => NpcType::Raider->value], $raider->SQLID);
-		NpcRaiders::syncOpResponses($alliance);
+		self::assertSame(
+			['MAYBE (2):', '* Commander', '* Raider [NPC]'],
+			shared_channel_msg_op_list($leader),
+		);
 
+		// Cancelling clears all responses, and rescheduling restores the automatic
+		// NPC response only.
 		$alliance->cancelOperation();
 		NpcRaiders::syncOpResponses($alliance);
 		self::assertSame(0, $db->count('alliance_has_op_response', $alliance->SQLID));
 		$alliance->scheduleOperation($start + 3600);
-		self::assertSame(['YES (1):', '* Raider'], shared_channel_msg_op_list($leader));
+		self::assertSame(['MAYBE (1):', '* Raider [NPC]'], shared_channel_msg_op_list($leader));
 
 		$alliance->setFlagshipPlayerID(0);
 		$alliance->update();

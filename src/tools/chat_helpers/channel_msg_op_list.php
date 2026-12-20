@@ -30,15 +30,20 @@ function shared_channel_msg_op_list(Player $player): array {
 		if (!$player->sameAlliance($respondingPlayer)) {
 			continue;
 		}
-		$responses[$dbRecord->getString('response')][] = $respondingPlayer;
+		$name = $respondingPlayer->getPlayerName();
+		if ($respondingPlayer->isNPC()) {
+			$name .= ' [NPC]';
+		}
+		$responses[$dbRecord->getString('response')][] = $name;
 	}
 
 	$results = [];
 	foreach ($responses as $response => $responders) {
 		if (count($responders) > 0) {
+			sort($responders);
 			$results[] = $response . ' (' . count($responders) . '):';
 			foreach ($responders as $responder) {
-				$results[] = '* ' . $responder->getPlayerName();
+				$results[] = '* ' . $responder;
 			}
 		}
 	}
