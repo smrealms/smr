@@ -2,17 +2,22 @@
 
 namespace Smr\Pages\Account\HistoryGames;
 
+use Override;
 use Smr\Account;
 use Smr\Template;
 
 class ExtendedStats extends HistoryPage {
 
 	public function __construct(
+		#[Override]
 		protected readonly string $historyDatabase,
+		#[Override]
 		protected readonly int $historyGameID,
+		#[Override]
 		protected readonly string $historyGameName,
 	) {}
 
+	#[Override]
 	protected function buildHistory(Account $account, Template $template): void {
 		$template->pageTopic = 'Extended Stats : ' . $this->historyGameName;
 		$this->addMenu($template);

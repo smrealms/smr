@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Planet;
 
+use Override;
 use Smr\Page\ReusableTrait;
 use Smr\Player;
 use Smr\Template;
@@ -10,6 +11,7 @@ use Smr\TradeGood;
 class Stockpile extends PlanetPage {
 
 	use ReusableTrait;
+	#[Override]
 	protected function buildPlanetPage(Player $player, Template $template): void {
 		$planet = $player->getSectorPlanet();
 		$ship = $player->getShip();

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Planet;
 
+use Override;
 use Smr\Html\Submit;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Planet;
@@ -23,6 +24,7 @@ class StockpileProcessor extends PlayerPageProcessor {
 		$this->actionPlanet = new Submit(self::ACTION, 'Planet');
 	}
 
+	#[Override]
 	public function build(Player $player): never {
 		$ship = $player->getShip();
 

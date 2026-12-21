@@ -3,6 +3,7 @@
 namespace Smr\Pages\Admin\UniGen;
 
 use Exception;
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Galaxy;
@@ -18,6 +19,7 @@ class EditGalaxiesAddProcessor extends AccountPageProcessor {
 		private readonly EditGalaxies $returnTo,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		$db = Database::getInstance();
 

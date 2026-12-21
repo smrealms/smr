@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Bar;
 
+use Override;
 use Smr\BarDrink;
 use Smr\Database;
 use Smr\Epoch;
@@ -19,6 +20,7 @@ class BuyDrinkProcessor extends PlayerPageProcessor {
 		private readonly string $action,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$db = Database::getInstance();
 

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Headquarters;
 
+use Override;
 use Smr\Bounty;
 use Smr\BountyType;
 use Smr\Globals;
@@ -18,6 +19,7 @@ class Government extends PlayerPage {
 		private readonly int $locationID,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		// check if our alignment is high enough
 		if ($player->hasEvilAlignment()) {

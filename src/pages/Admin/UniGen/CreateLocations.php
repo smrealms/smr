@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin\UniGen;
 
+use Override;
 use Smr\Account;
 use Smr\Admin\UniGenLocationCategories;
 use Smr\Galaxy;
@@ -20,6 +21,7 @@ class CreateLocations extends AccountPage {
 		private ?int $galaxyID = null,
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$this->galaxyID ??= Request::getInt('gal_on');
 		$this->returnTo->galaxyID = $this->galaxyID;

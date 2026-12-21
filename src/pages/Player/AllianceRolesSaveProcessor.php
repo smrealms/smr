@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Database;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
@@ -13,6 +14,7 @@ class AllianceRolesSaveProcessor extends PlayerPageProcessor {
 		private readonly int $allianceID,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		foreach (Request::getIntArray('role', []) as $playerID => $roleID) {
 			$db = Database::getInstance();

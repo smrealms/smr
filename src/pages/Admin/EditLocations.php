@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\HardwareType;
 use Smr\Location;
@@ -16,6 +17,7 @@ class EditLocations extends AccountPage {
 		private readonly ?int $locationTypeID = null,
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		// For the purposes of editing, the game ID doesn't matter (yet)
 		$gameID = 0;

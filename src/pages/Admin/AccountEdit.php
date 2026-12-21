@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Page\AccountPage;
@@ -16,6 +17,7 @@ class AccountEdit extends AccountPage {
 		private readonly int $editAccountID,
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$db = Database::getInstance();
 

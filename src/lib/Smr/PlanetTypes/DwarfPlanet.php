@@ -2,6 +2,7 @@
 
 namespace Smr\PlanetTypes;
 
+use Override;
 use Smr\PlanetMenuOption;
 
 class DwarfPlanet extends PlanetType {
@@ -26,24 +27,31 @@ class DwarfPlanet extends PlanetType {
 			'exp_gain' => 540,
 		],
 	];
+	#[Override]
 	protected function getStructureData(): array {
 		return self::STRUCTURES;
 	}
+	#[Override]
 	public function name(): string {
 		return 'Dwarf Planet';
 	}
+	#[Override]
 	public function imageLink(): string {
 		return 'images/planet3.png';
 	}
+	#[Override]
 	public function description(): string {
 		return 'A smaller than usual planet, with no native life present.';
 	}
+	#[Override]
 	public function maxAttackers(): int {
 		return 5;
 	}
+	#[Override]
 	public function maxLanded(): int {
 		return self::MAX_LANDED_UNLIMITED;
 	}
+	#[Override]
 	public function menuOptions(): array {
 		return PlanetMenuOption::cases();
 	}

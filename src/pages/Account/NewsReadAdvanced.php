@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Account;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Menu;
@@ -27,6 +28,7 @@ class NewsReadAdvanced extends AccountPage {
 		private readonly array $allianceIDs = [],
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$gameID = $this->gameID;
 

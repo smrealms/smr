@@ -3,6 +3,7 @@
 namespace Smr\Pages\Admin\UniGen;
 
 use Exception;
+use Override;
 use Smr\Account;
 use Smr\Galaxy;
 use Smr\Location;
@@ -19,6 +20,7 @@ class UploadSmrFileProcessor extends AccountPageProcessor {
 		private readonly int $gameID,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		if (Request::getUploadError('smr_file') !== UPLOAD_ERR_OK) {
 			create_error('Failed to upload SMR file!');

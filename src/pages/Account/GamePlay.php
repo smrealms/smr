@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Account;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Epoch;
@@ -22,6 +23,7 @@ class GamePlay extends AccountPage {
 		private readonly ?string $errorMessage = null,
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$template->pageTopic = 'Play Game';
 

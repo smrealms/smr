@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Database;
 use Smr\Exceptions\PlayerNotFound;
 use Smr\Page\PlayerPage;
@@ -20,6 +21,7 @@ class SearchForTraderResult extends PlayerPage {
 		private ?string $playerName = null,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$this->playerNumber ??= Request::getInt('player_number', 0);
 		$playerNumber = $this->playerNumber;

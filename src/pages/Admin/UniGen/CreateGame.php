@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin\UniGen;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Epoch;
@@ -14,6 +15,7 @@ use Smr\Template;
 class CreateGame extends AccountPage {
 
 	use ReusableTrait;
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$db = Database::getInstance();
 

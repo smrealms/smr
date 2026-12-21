@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Alliance;
 use Smr\Combat\Weapon\Weapon;
@@ -20,6 +21,7 @@ class NpcManageSetupGalaxyProcessor extends AccountPageProcessor {
 		private readonly int $selectedGameID,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		$galaxyID = Request::getInt('galaxy_id');
 		$allianceID = Request::getInt('alliance_id');

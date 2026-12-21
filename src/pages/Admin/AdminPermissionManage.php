@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\AdminPermissions;
 use Smr\Database;
@@ -16,6 +17,7 @@ class AdminPermissionManage extends AccountPage {
 		private readonly ?int $adminAccountID = null,
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$admin_id = $this->adminAccountID;
 

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Menu;
 use Smr\Page\PlayerPage;
 use Smr\Player;
@@ -14,6 +15,7 @@ class SectorScan extends PlayerPage {
 		private readonly int $targetSectorID,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$sector = $player->getSector();
 

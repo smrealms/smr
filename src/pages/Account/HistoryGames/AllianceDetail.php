@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Account\HistoryGames;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Pages\Shared\PreviousGameAllianceListRenderer;
@@ -11,13 +12,17 @@ use Smr\Template;
 class AllianceDetail extends HistoryPage {
 
 	public function __construct(
+		#[Override]
 		protected readonly string $historyDatabase,
+		#[Override]
 		protected readonly int $historyGameID,
+		#[Override]
 		protected readonly string $historyGameName,
 		private readonly int $allianceID,
 		private readonly Summary|ExtendedStatsDetail $previousPage,
 	) {}
 
+	#[Override]
 	protected function buildHistory(Account $account, Template $template): void {
 		$this->addMenu($template, $this->previousPage::class);
 

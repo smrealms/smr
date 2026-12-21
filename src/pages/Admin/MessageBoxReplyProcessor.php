@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Html\Submit;
 use Smr\Page\AccountPageProcessor;
@@ -23,6 +24,7 @@ class MessageBoxReplyProcessor extends AccountPageProcessor {
 		$this->actionPreview = new Submit(self::ACTION, 'Preview message');
 	}
 
+	#[Override]
 	public function build(Account $account): never {
 		$message = Request::get('message');
 		$banPoints = Request::getInt('BanPoints');

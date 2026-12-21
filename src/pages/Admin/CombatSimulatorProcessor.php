@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Combat\NormalDamageTeamResultsResolver;
 use Smr\Combat\Results\Combatant\TeamCombatResults;
@@ -50,6 +51,7 @@ class CombatSimulatorProcessor extends AccountPageProcessor {
 		$this->actionRunAll = new Submit(self::ACTION, 'run_all');
 	}
 
+	#[Override]
 	public function build(Account $account): never {
 		$usedNames = [];
 

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Bar;
 
+use Override;
 use Smr\Database;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
@@ -13,6 +14,7 @@ class TalkToBartenderGossipProcessor extends PlayerPageProcessor {
 		private readonly int $locationID,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$gossip = Request::get('gossip_tell');
 		if ($gossip !== '') {

@@ -3,6 +3,7 @@
 namespace Smr\Pages\Admin;
 
 use Exception;
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Html\Submit;
@@ -21,6 +22,7 @@ class ServerStatusProcessor extends AccountPageProcessor {
 		$this->actionOpen = new Submit(self::ACTION, 'Open');
 	}
 
+	#[Override]
 	public function build(Account $account): never {
 		$db = Database::getInstance();
 

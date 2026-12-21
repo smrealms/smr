@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Alliance;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
@@ -13,6 +14,7 @@ class AllianceJoinProcessor extends PlayerPageProcessor {
 		private readonly int $allianceID,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$alliance = Alliance::getAlliance($this->allianceID, $player->getGameID());
 

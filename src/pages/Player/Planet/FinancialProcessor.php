@@ -3,6 +3,7 @@
 namespace Smr\Pages\Player\Planet;
 
 use Exception;
+use Override;
 use Smr\Html\Submit;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
@@ -20,6 +21,7 @@ class FinancialProcessor extends PlayerPageProcessor {
 		$this->actionDeposit = new Submit(self::ACTION, 'Deposit');
 	}
 
+	#[Override]
 	public function build(Player $player): never {
 		if (!$player->isLandedOnPlanet()) {
 			create_error('You are not on a planet!');

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Page\PlayerPage;
 use Smr\Page\ReusableTrait;
 use Smr\Player;
@@ -11,6 +12,7 @@ class NewbieLeave extends PlayerPage {
 
 	use ReusableTrait;
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		if (!$player->getGame()->hasStarted()) {
 			create_error('You cannot leave newbie protection before the game begins!');

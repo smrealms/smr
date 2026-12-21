@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Chess;
 
+use Override;
 use Smr\Chess\ChessGame;
 use Smr\Database;
 use Smr\Page\PlayerPage;
@@ -12,6 +13,7 @@ use Smr\Template;
 class MatchList extends PlayerPage {
 
 	use ReusableTrait;
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$chessGames = ChessGame::getOngoingPlayerGames($player);
 		$template->pageTopic = 'Casino';

@@ -2,12 +2,14 @@
 
 namespace Smr\Pages\Account;
 
+use Override;
 use Smr\Account;
 use Smr\Page\AccountPageProcessor;
 use Smr\Request;
 
 class ContactFormProcessor extends AccountPageProcessor {
 
+	#[Override]
 	public function build(Account $account): never {
 		$receiver = Request::get('receiver');
 		$subject = Request::get('subject');

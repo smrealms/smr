@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Planet;
 
+use Override;
 use Smr\Page\PlayerPage;
 use Smr\Planet;
 use Smr\PlanetMenuOption;
@@ -15,6 +16,7 @@ abstract class PlanetPage extends PlayerPage {
 	/**
 	 * Common code for all the planet display pages
 	 */
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		if (!$player->isLandedOnPlanet()) {
 			// If not on planet, they must have been kicked by another player

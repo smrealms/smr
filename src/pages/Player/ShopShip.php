@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\HardwareType;
 use Smr\Location;
 use Smr\Page\PlayerPage;
@@ -16,6 +17,7 @@ class ShopShip extends PlayerPage {
 		private readonly ?int $shipTypeID = null,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$location = Location::getLocation($player->getGameID(), $this->locationID);
 		$template->pageTopic = $location->getName();

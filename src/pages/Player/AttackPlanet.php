@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Combat\Results\Full\PlanetFullCombatResults;
 use Smr\Page\PlayerPage;
 use Smr\Planet;
@@ -19,6 +20,7 @@ class AttackPlanet extends PlayerPage {
 		$this->skipRedirect = $playerDied;
 	}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		// Note that either player (due to death) or planet (due to being deleted,
 		// e.g. Sentinel Outpost) may no longer be in sector. In the case of a

@@ -3,6 +3,7 @@
 namespace SmrTest\lib;
 
 use Exception;
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\TestWith;
@@ -16,6 +17,7 @@ use SmrTest\TestUtils;
 #[CoversClass(Template::class)]
 class TemplateTest extends TestCase {
 
+	#[Override]
 	protected function setUp(): void {
 		// Start each test with a fresh container (and Template instance).
 		// This ensures the independence of each test.

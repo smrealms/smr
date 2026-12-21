@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Headquarters;
 
+use Override;
 use Smr\Database;
 use Smr\Menu;
 use Smr\Page\PlayerPage;
@@ -14,6 +15,7 @@ class BountyPlace extends PlayerPage {
 		private readonly int $locationID,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$template->pageTopic = 'Place Bounty';
 

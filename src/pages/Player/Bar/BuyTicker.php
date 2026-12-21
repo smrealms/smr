@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Bar;
 
+use Override;
 use Smr\Epoch;
 use Smr\Menu;
 use Smr\Page\PlayerPage;
@@ -14,6 +15,7 @@ class BuyTicker extends PlayerPage {
 		private readonly int $locationID,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$template->pageTopic = 'Buy System';
 		Menu::bar($this->locationID);

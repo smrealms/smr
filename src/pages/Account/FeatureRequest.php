@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Account;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Epoch;
@@ -21,6 +22,7 @@ class FeatureRequest extends AccountPage {
 		private readonly string $category = self::CATEGORY_NEW,
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$db = Database::getInstance();
 

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Location;
 use Smr\Page\PlayerPage;
 use Smr\Player;
@@ -13,6 +14,7 @@ class ShopHardware extends PlayerPage {
 		private readonly int $locationID,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		if (!$player->getSector()->hasLocation($this->locationID)) {
 			create_error('That location does not exist in this sector');

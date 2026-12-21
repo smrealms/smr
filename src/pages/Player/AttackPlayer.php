@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Combat\Results\Full\TraderFullCombatResults;
 use Smr\Page\PlayerPage;
 use Smr\Player;
@@ -17,6 +18,7 @@ class AttackPlayer extends PlayerPage {
 		$this->skipRedirect = $playerDied;
 	}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		if ($this->targetPlayerID !== null) {
 			$target = Player::getPlayer($this->targetPlayerID);

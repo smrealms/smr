@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin\UniGen;
 
+use Override;
 use Smr\Account;
 use Smr\Game;
 use Smr\Page\AccountPage;
@@ -27,6 +28,7 @@ class EditSector extends AccountPage {
 		return $clone;
 	}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$this->sectorID ??= Request::getInt('sector_edit');
 		$editSector = Sector::getSector($this->gameID, $this->sectorID);

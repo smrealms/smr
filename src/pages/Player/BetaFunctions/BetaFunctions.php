@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\BetaFunctions;
 
+use Override;
 use Smr\HardwareType;
 use Smr\Page\PlayerPage;
 use Smr\Page\ReusableTrait;
@@ -13,6 +14,7 @@ use Smr\WeaponType;
 class BetaFunctions extends PlayerPage {
 
 	use ReusableTrait;
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		if (!ENABLE_BETA) {
 			create_error('Beta functions are disabled.');

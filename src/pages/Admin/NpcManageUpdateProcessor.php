@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Page\AccountPageProcessor;
@@ -14,6 +15,7 @@ class NpcManageUpdateProcessor extends AccountPageProcessor {
 		private readonly int $gameID,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		$db = Database::getInstance();
 		if (Request::has('active-submit')) {

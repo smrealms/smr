@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\EnhancedWeaponEvent;
 use Smr\Location;
 use Smr\Page\PlayerPage;
@@ -14,6 +15,7 @@ class ShopWeapon extends PlayerPage {
 		private readonly int $locationID,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$location = Location::getLocation($player->getGameID(), $this->locationID);
 		$template->pageTopic = $location->getName();

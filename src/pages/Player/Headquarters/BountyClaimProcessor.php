@@ -3,6 +3,7 @@
 namespace Smr\Pages\Player\Headquarters;
 
 use Exception;
+use Override;
 use Smr\BountyType;
 use Smr\Location;
 use Smr\Page\PlayerPageProcessor;
@@ -14,6 +15,7 @@ class BountyClaimProcessor extends PlayerPageProcessor {
 		private readonly int $locationID,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		// Determine if we're claiming Fed or UG bounties
 		$location = Location::getLocation($player->getGameID(), $this->locationID);

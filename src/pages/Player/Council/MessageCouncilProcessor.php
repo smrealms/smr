@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Council;
 
+use Override;
 use Smr\Council;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Pages\Player\CurrentSector;
@@ -14,6 +15,7 @@ class MessageCouncilProcessor extends PlayerPageProcessor {
 		private readonly int $raceID,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$message = htmlentities(Request::get('message'), ENT_COMPAT, 'utf-8');
 

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Bank;
 
+use Override;
 use Smr\Database;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
@@ -9,6 +10,7 @@ use Smr\Request;
 
 class AnonBankCreateProcessor extends PlayerPageProcessor {
 
+	#[Override]
 	public function build(Player $player): never {
 		$password = Request::get('password');
 

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Account;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Epoch;
@@ -10,6 +11,7 @@ use Smr\Template;
 
 class Vote extends AccountPage {
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$template->pageTopic = 'Voting';
 

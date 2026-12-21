@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Database;
 use Smr\Exceptions\PlayerNotFound;
 use Smr\Page\PlayerPageProcessor;
@@ -17,6 +18,7 @@ class ChatSharingProcessor extends PlayerPageProcessor {
 		private readonly array $shareAccountIDs,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$db = Database::getInstance();
 

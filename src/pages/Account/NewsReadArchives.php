@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Account;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Menu;
@@ -18,6 +19,7 @@ class NewsReadArchives extends AccountPage {
 		private readonly int $gameID,
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$gameID = $this->gameID;
 

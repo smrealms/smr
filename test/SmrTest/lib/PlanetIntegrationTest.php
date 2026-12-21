@@ -3,6 +3,7 @@
 namespace SmrTest\lib;
 
 use Exception;
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Smr\Combat\Results\Damage\NormalTakenDamage;
@@ -15,6 +16,7 @@ use SmrTest\BaseIntegrationSpec;
 #[CoversClass(Planet::class)]
 class PlanetIntegrationTest extends BaseIntegrationSpec {
 
+	#[Override]
 	protected function tearDown(): void {
 		Planet::clearCache();
 	}

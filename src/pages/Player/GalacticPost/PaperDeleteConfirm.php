@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\GalacticPost;
 
+use Override;
 use Smr\Database;
 use Smr\Page\PlayerPage;
 use Smr\Player;
@@ -13,6 +14,7 @@ class PaperDeleteConfirm extends PlayerPage {
 		private readonly int $paperID,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$db = Database::getInstance();
 

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\BuyerRestriction;
 use Smr\Combat\Weapon\Weapon;
 use Smr\Location;
@@ -16,6 +17,7 @@ class ShopWeaponProcessor extends PlayerPageProcessor {
 		private readonly ?int $sellOrderID = null,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$ship = $player->getShip();
 

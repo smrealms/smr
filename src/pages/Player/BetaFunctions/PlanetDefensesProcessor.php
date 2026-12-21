@@ -2,10 +2,12 @@
 
 namespace Smr\Pages\Player\BetaFunctions;
 
+use Override;
 use Smr\Player;
 
 class PlanetDefensesProcessor extends BetaFunctionsPageProcessor {
 
+	#[Override]
 	public function buildBetaFunctionsProcessor(Player $player): void {
 		$player->getSectorPlanet()->setDefensesToMax();
 	}

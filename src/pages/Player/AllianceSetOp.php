@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Database;
 use Smr\Epoch;
 use Smr\Menu;
@@ -15,6 +16,7 @@ class AllianceSetOp extends PlayerPage {
 		private readonly ?string $message = null,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$account = $player->getAccount();
 		$alliance = $player->getAlliance();

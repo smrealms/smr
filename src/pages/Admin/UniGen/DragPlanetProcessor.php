@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin\UniGen;
 
+use Override;
 use Smr\Account;
 use Smr\Page\AccountPageProcessor;
 use Smr\Planet;
@@ -15,6 +16,7 @@ class DragPlanetProcessor extends AccountPageProcessor {
 		private readonly EditGalaxy $returnTo,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		// Move a planet from one sector to another.
 		$targetSectorID = Request::getInt('TargetSectorID');

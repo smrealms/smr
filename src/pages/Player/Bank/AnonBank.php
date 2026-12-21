@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Bank;
 
+use Override;
 use Smr\Database;
 use Smr\Menu;
 use Smr\Page\PlayerPage;
@@ -14,6 +15,7 @@ class AnonBank extends PlayerPage {
 		private readonly ?string $message = null,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$account = $player->getAccount();
 

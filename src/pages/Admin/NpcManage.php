@@ -3,6 +3,7 @@
 namespace Smr\Pages\Admin;
 
 use Exception;
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Galaxy;
@@ -21,6 +22,7 @@ class NpcManage extends AccountPage {
 		private readonly ?string $message = null,
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$template->pageTopic = 'Manage NPCs';
 

@@ -3,6 +3,7 @@
 namespace Smr\Pages\Player;
 
 use Exception;
+use Override;
 use Smr\Database;
 use Smr\HardwareType;
 use Smr\Menu;
@@ -14,6 +15,7 @@ use Smr\Template;
 class TraderStatus extends PlayerPage {
 
 	use ReusableTrait;
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$template->pageTopic = 'Trader Status';
 

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Database;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
@@ -15,6 +16,7 @@ class AllianceMessageBoardDeleteReplyProcessor extends PlayerPageProcessor {
 		private readonly int $replyID,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$db = Database::getInstance();
 		$db->delete('alliance_thread', [

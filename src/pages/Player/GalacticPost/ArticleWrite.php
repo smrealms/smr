@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\GalacticPost;
 
+use Override;
 use Smr\Database;
 use Smr\Menu;
 use Smr\Page\PlayerPage;
@@ -16,6 +17,7 @@ class ArticleWrite extends PlayerPage {
 		private readonly ?string $previewText = null,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		Menu::galacticPost();
 

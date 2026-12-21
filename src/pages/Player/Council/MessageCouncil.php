@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Council;
 
+use Override;
 use Smr\Menu;
 use Smr\Page\PlayerPage;
 use Smr\Page\ReusableTrait;
@@ -16,6 +17,7 @@ class MessageCouncil extends PlayerPage {
 		private readonly int $raceID,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$raceName = Race::getName($this->raceID);
 

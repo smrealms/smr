@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\AdminPermissions;
 use Smr\Page\AccountPage;
@@ -14,6 +15,7 @@ class AdminTools extends AccountPage {
 		private readonly ?string $errorMessage = null,
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$template->pageTopic = 'Admin Tools';
 

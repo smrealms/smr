@@ -2,6 +2,7 @@
 
 namespace SmrTest\lib;
 
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
@@ -20,6 +21,7 @@ class PlayerTest extends TestCase {
 	private const float TURN_SPEED = 10.0;
 	private const int TURN_INTERVAL = 360; // (3600 / TURN_SPEED)
 
+	#[Override]
 	protected function tearDown(): void {
 		DiContainer::initialize(false);
 	}

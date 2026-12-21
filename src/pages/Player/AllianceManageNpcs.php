@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Database;
 use Smr\Epoch;
 use Smr\Menu;
@@ -13,6 +14,7 @@ use Smr\Template;
 
 class AllianceManageNpcs extends PlayerPage {
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$alliance = $player->getAlliance();
 

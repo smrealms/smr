@@ -3,6 +3,7 @@
 namespace SmrTest\lib;
 
 use Doctrine\DBAL\Connection;
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
@@ -13,10 +14,12 @@ use Smr\NpcLock;
 #[CoversClass(NpcLock::class)]
 class NpcLockTest extends TestCase {
 
+	#[Override]
 	protected function setUp(): void {
 		DiContainer::initialize(false);
 	}
 
+	#[Override]
 	protected function tearDown(): void {
 		Database::resetInstance();
 		DiContainer::initialize(false);

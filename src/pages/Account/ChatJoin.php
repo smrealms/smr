@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Account;
 
+use Override;
 use Smr\Account;
 use Smr\Page\AccountPage;
 use Smr\Page\ReusableTrait;
@@ -12,6 +13,7 @@ class ChatJoin extends AccountPage {
 
 	use ReusableTrait;
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$session = Session::getInstance();
 		$player = $session->hasGame() ? $session->getPlayer() : null;

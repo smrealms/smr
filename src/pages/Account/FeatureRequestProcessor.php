@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Account;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Epoch;
@@ -10,6 +11,7 @@ use Smr\Request;
 
 class FeatureRequestProcessor extends AccountPageProcessor {
 
+	#[Override]
 	public function build(Account $account): never {
 		$feature = Request::get('feature');
 		if ($feature === '') {

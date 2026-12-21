@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Council;
 
+use Override;
 use Smr\CouncilVoting;
 use Smr\Menu;
 use Smr\Page\PlayerPage;
@@ -17,6 +18,7 @@ class ViewCouncil extends PlayerPage {
 		private readonly int $raceID,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$raceID = $this->raceID;
 

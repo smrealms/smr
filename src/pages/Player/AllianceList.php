@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Alliance;
 use Smr\Database;
 use Smr\Game;
@@ -13,6 +14,7 @@ use Smr\Template;
 class AllianceList extends PlayerPage {
 
 	use ReusableTrait;
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$template->pageTopic = 'List Of Alliances';
 

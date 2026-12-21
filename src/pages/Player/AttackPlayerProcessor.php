@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Combat\NormalDamageTeamResultsResolver;
 use Smr\Combat\Results\Combatant\TeamCombatResults;
 use Smr\Combat\Results\Full\TraderFullCombatResults;
@@ -17,6 +18,7 @@ class AttackPlayerProcessor extends PlayerPageProcessor {
 		private readonly int $targetPlayerID,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$account = $player->getAccount();
 		$sector = $player->getSector();

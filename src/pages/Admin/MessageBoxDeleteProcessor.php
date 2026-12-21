@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Page\AccountPageProcessor;
@@ -13,6 +14,7 @@ class MessageBoxDeleteProcessor extends AccountPageProcessor {
 		private readonly int $boxTypeID,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		$db = Database::getInstance();
 

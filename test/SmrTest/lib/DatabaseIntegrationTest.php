@@ -4,6 +4,7 @@ namespace SmrTest\lib;
 
 use Doctrine\DBAL\Connection;
 use Exception;
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
@@ -18,6 +19,7 @@ use Smr\RowLockMode;
 #[CoversClass(Database::class)]
 class DatabaseIntegrationTest extends TestCase {
 
+	#[Override]
 	protected function setUp(): void {
 		// Start each test with a fresh container (and connection).
 		// This ensures the independence of each test.

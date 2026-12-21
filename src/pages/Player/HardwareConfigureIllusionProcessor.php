@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
 use Smr\Request;
@@ -12,6 +13,7 @@ class HardwareConfigureIllusionProcessor extends PlayerPageProcessor {
 		private readonly bool $disable,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$ship = $player->getShip();
 

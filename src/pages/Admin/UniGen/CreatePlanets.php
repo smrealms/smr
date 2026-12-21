@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin\UniGen;
 
+use Override;
 use Smr\Account;
 use Smr\Galaxy;
 use Smr\Page\AccountPage;
@@ -19,6 +20,7 @@ class CreatePlanets extends AccountPage {
 		private ?int $galaxyID = null,
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$this->galaxyID ??= Request::getInt('gal_on');
 		$this->returnTo->galaxyID = $this->galaxyID;

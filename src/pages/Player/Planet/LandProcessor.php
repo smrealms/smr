@@ -2,12 +2,14 @@
 
 namespace Smr\Pages\Player\Planet;
 
+use Override;
 use Smr\Database;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
 
 class LandProcessor extends PlayerPageProcessor {
 
+	#[Override]
 	public function build(Player $player): never {
 		// is account validated?
 		if (!$player->getAccount()->isValidated()) {

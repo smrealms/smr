@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin\UniGen;
 
+use Override;
 use Smr\Account;
 use Smr\Exceptions\PathNotFound;
 use Smr\Game;
@@ -23,6 +24,7 @@ class CheckMap extends AccountPage {
 		private readonly EditGalaxy $returnTo,
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$game = Game::getGame($this->gameID);
 		$template->pageTopic = 'Check Map : ' . $game->getDisplayName();

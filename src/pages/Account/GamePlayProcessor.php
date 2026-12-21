@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Account;
 
+use Override;
 use Smr\Account;
 use Smr\Page\AccountPageProcessor;
 use Smr\Pages\Player\CurrentSector;
@@ -15,6 +16,7 @@ class GamePlayProcessor extends AccountPageProcessor {
 		private readonly int $playerID,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		$player = Player::getPlayer($this->playerID);
 

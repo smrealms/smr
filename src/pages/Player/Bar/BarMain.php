@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Bar;
 
+use Override;
 use Smr\Database;
 use Smr\Location;
 use Smr\Menu;
@@ -16,6 +17,7 @@ class BarMain extends PlayerPage {
 		private readonly ?string $message = null,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		//get bar name
 		$location = Location::getLocation($player->getGameID(), $this->locationID);

@@ -3,6 +3,7 @@
 namespace SmrTest\lib;
 
 use Exception;
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Smr\Container\DiContainer;
 use Smr\Epoch;
@@ -14,6 +15,7 @@ use SmrTest\BaseIntegrationSpec;
 #[CoversClass(SectorLock::class)]
 class SectorLockTest extends BaseIntegrationSpec {
 
+	#[Override]
 	protected function tearDown(): void {
 		// Reset the DI container to avoid contaminating other tests
 		DiContainer::initialize(false);

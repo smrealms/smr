@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Exceptions\PathNotFound;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
@@ -19,6 +20,7 @@ class CargoDumpProcessor extends PlayerPageProcessor {
 		private readonly ?int $goodAmount = null,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$ship = $player->getShip();
 		$sector = $player->getSector();

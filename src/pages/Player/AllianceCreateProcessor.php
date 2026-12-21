@@ -3,6 +3,7 @@
 namespace Smr\Pages\Player;
 
 use Exception;
+use Override;
 use Smr\Alliance;
 use Smr\Epoch;
 use Smr\Page\PlayerPageProcessor;
@@ -11,6 +12,7 @@ use Smr\Request;
 
 class AllianceCreateProcessor extends PlayerPageProcessor {
 
+	#[Override]
 	public function build(Player $player): never {
 		if ($player->getAllianceJoinable() > Epoch::time()) {
 			create_error('You cannot create an alliance for another ' . format_time($player->getAllianceJoinable() - Epoch::time()) . '.');

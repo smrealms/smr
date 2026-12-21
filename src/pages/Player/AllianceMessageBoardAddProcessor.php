@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Alliance;
 use Smr\Database;
 use Smr\Epoch;
@@ -29,6 +30,7 @@ class AllianceMessageBoardAddProcessor extends PlayerPageProcessor {
 		$this->actionCreate = new Submit(self::ACTION, 'create');
 	}
 
+	#[Override]
 	public function build(Player $player): never {
 		$db = Database::getInstance();
 

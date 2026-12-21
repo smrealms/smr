@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Database;
 use Smr\Menu;
 use Smr\Page\PlayerPage;
@@ -15,6 +16,7 @@ class MessageReportConfirm extends PlayerPage {
 		private readonly int $messageID,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		// get message form db
 		$db = Database::getInstance();

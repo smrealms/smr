@@ -2,6 +2,7 @@
 
 namespace Smr\PlanetTypes;
 
+use Override;
 use Smr\PlanetMenuOption;
 
 class AridPlanet extends PlanetType {
@@ -26,24 +27,31 @@ class AridPlanet extends PlanetType {
 			'exp_gain' => 180,
 		],
 	];
+	#[Override]
 	protected function getStructureData(): array {
 		return self::STRUCTURES;
 	}
+	#[Override]
 	public function name(): string {
 		return 'Arid Planet';
 	}
+	#[Override]
 	public function imageLink(): string {
 		return 'images/planet2.png';
 	}
+	#[Override]
 	public function description(): string {
 		return 'A world mostly devoid of surface water, but capable of supporting life.';
 	}
+	#[Override]
 	public function maxAttackers(): int {
 		return 5;
 	}
+	#[Override]
 	public function maxLanded(): int {
 		return 5;
 	}
+	#[Override]
 	public function menuOptions(): array {
 		return [
 			PlanetMenuOption::CONSTRUCTION,

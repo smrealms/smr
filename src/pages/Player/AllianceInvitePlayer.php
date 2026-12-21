@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\AllianceInvite;
 use Smr\Database;
 use Smr\Epoch;
@@ -12,6 +13,7 @@ use Smr\Template;
 
 class AllianceInvitePlayer extends PlayerPage {
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$alliance = $player->getAlliance();
 		$game = $player->getGame();

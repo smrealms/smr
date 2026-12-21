@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Alliance;
 use Smr\Database;
@@ -18,6 +19,7 @@ class NpcManageProcessor extends AccountPageProcessor {
 		private readonly int $accountID,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		$db = Database::getInstance();
 

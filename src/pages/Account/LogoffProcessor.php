@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Account;
 
+use Override;
 use Smr\Account;
 use Smr\Page\AccountPageProcessor;
 use Smr\Page\ReusableTrait;
@@ -12,6 +13,7 @@ class LogoffProcessor extends AccountPageProcessor {
 
 	use ReusableTrait;
 
+	#[Override]
 	public function build(Account $account): never {
 		$account->log(LOG_TYPE_LOGIN, 'logged off from ' . getIpAddress());
 

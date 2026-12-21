@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Headquarters;
 
+use Override;
 use Smr\Database;
 use Smr\Npc\NpcRaiders;
 use Smr\Npc\NpcType;
@@ -17,6 +18,7 @@ class HireTraderProcessor extends PlayerPageProcessor {
 		private readonly int $hireCost,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		// Pay the hiring fee
 		if ($player->getCredits() < $this->hireCost) {

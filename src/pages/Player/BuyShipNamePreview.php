@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Page\PlayerPage;
 use Smr\Player;
 use Smr\Template;
@@ -13,6 +14,7 @@ class BuyShipNamePreview extends PlayerPage {
 		private readonly int $cost,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$template->pageTopic = 'Naming Your Ship';
 

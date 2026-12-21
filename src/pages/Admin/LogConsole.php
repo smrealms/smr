@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Page\AccountPage;
@@ -16,6 +17,7 @@ class LogConsole extends AccountPage {
 		private readonly array $accountIDs = [],
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$template->pageTopic = 'Log Console';
 

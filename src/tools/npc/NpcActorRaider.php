@@ -2,6 +2,7 @@
 
 namespace Smr\Npc;
 
+use Override;
 use Smr\Alliance;
 use Smr\Database;
 use Smr\Epoch;
@@ -18,6 +19,7 @@ class NpcActorRaider extends NpcActor {
 	private ?int $repairNoticeRecipient = null;
 	private bool $nextActionLogIdle = true;
 
+	#[Override]
 	protected function processNextAction(): void {
 		$player = $this->lockPlayerSector($this->refreshPlayer());
 		$action = $this->getNextAction($player);

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Combat\Results\Full\TraderFullCombatResults;
 use Smr\DummyShip;
@@ -20,6 +21,7 @@ class CombatSimulator extends AccountPage {
 		private readonly array $defenders = [],
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$template->pageTopic = 'Combat Simulator';
 

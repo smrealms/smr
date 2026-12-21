@@ -3,6 +3,7 @@
 namespace Smr\Pages\Player\GalacticPost;
 
 use Exception;
+use Override;
 use Smr\Database;
 use Smr\Menu;
 use Smr\Page\PlayerPage;
@@ -11,6 +12,7 @@ use Smr\Template;
 
 class EditorOptions extends PlayerPage {
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		if (!$player->isGPEditor()) {
 			throw new Exception('Only the GP Editor is allowed to view this page!');

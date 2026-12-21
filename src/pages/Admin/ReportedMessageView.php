@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Game;
@@ -12,6 +13,7 @@ use Smr\Template;
 
 class ReportedMessageView extends AccountPage {
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$template->pageTopic = 'Viewing Reported Messages';
 

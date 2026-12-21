@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Bank;
 
+use Override;
 use Smr\Html\Submit;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
@@ -19,6 +20,7 @@ class PersonalBankProcessor extends PlayerPageProcessor {
 		$this->actionWithdraw = new Submit(self::ACTION, 'Withdraw');
 	}
 
+	#[Override]
 	public function build(Player $player): never {
 		$amount = Request::getInt('amount');
 		$action = Request::get(self::ACTION);

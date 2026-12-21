@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Page\AccountPageProcessor;
@@ -13,6 +14,7 @@ class AlbumApproveProcessor extends AccountPageProcessor {
 		private readonly bool $approved,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		$approved = $this->approved ? 'YES' : 'NO';
 

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\GalacticPost;
 
+use Override;
 use Smr\Database;
 use Smr\Epoch;
 use Smr\Globals;
@@ -25,6 +26,7 @@ class ArticleWriteProcessor extends PlayerPageProcessor {
 		$this->actionSubmit = new Submit(self::ACTION, 'Submit article');
 	}
 
+	#[Override]
 	public function build(Player $player): never {
 		$title = Request::get('title');
 		$message = Request::get('message');

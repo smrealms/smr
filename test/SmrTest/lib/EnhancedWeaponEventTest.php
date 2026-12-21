@@ -2,6 +2,7 @@
 
 namespace SmrTest\lib;
 
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use ReflectionClassConstant;
 use Smr\Container\DiContainer;
@@ -15,6 +16,7 @@ use SmrTest\TestUtils;
 #[CoversClass(EnhancedWeaponEvent::class)]
 class EnhancedWeaponEventTest extends BaseIntegrationSpec {
 
+	#[Override]
 	public static function tearDownAfterClass(): void {
 		DiContainer::initialize(false);
 	}

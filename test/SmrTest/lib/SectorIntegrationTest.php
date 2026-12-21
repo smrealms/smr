@@ -2,6 +2,7 @@
 
 namespace SmrTest\lib;
 
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Smr\Container\DiContainer;
 use Smr\Database;
@@ -15,6 +16,7 @@ use SmrTest\BaseIntegrationSpec;
 #[CoversClass(Sector::class)]
 class SectorIntegrationTest extends BaseIntegrationSpec {
 
+	#[Override]
 	protected function tearDown(): void {
 		Planet::clearCache();
 		Port::clearCache();

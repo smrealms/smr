@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Alliance;
 use Smr\Database;
 use Smr\Page\PlayerPageProcessor;
@@ -17,6 +18,7 @@ class AllianceTreatiesConfirmProcessor extends PlayerPageProcessor {
 		private readonly array $terms,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$alliance1 = $player->getAlliance();
 		$alliance2 = Alliance::getAlliance($this->otherAllianceID, $player->getGameID());

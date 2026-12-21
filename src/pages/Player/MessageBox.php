@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Database;
 use Smr\Menu;
 use Smr\Messages;
@@ -13,6 +14,7 @@ use Smr\Template;
 class MessageBox extends PlayerPage {
 
 	use ReusableTrait;
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$db = Database::getInstance();
 

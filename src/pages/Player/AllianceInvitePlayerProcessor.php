@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Database;
 use Smr\Epoch;
 use Smr\Page\PlayerPageProcessor;
@@ -10,6 +11,7 @@ use Smr\Request;
 
 class AllianceInvitePlayerProcessor extends PlayerPageProcessor {
 
+	#[Override]
 	public function build(Player $player): never {
 		$account = $player->getAccount();
 

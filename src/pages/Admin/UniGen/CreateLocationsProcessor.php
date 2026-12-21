@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin\UniGen;
 
+use Override;
 use Smr\Account;
 use Smr\Location;
 use Smr\Page\AccountPageProcessor;
@@ -28,6 +29,7 @@ class CreateLocationsProcessor extends AccountPageProcessor {
 		private readonly EditGalaxy $returnTo,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		$galSectors = Sector::getGalaxySectors($this->gameID, $this->galaxyID);
 		foreach ($galSectors as $galSector) {

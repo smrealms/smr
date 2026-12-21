@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Epoch;
@@ -17,6 +18,7 @@ class ManageDraftLeaders extends AccountPage {
 		private readonly ?string $processingMsg = null,
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$template->pageTopic = 'Manage Draft Leaders';
 

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Rankings;
 
+use Override;
 use Smr\Menu;
 use Smr\Page\PlayerPage;
 use Smr\Page\ReusableTrait;
@@ -14,6 +15,7 @@ class PlayerDeaths extends PlayerPage {
 
 	use ReusableTrait;
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$template->pageTopic = 'Death Rankings';
 

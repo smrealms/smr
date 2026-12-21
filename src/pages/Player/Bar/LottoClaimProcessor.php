@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Bar;
 
+use Override;
 use Smr\Database;
 use Smr\Lotto;
 use Smr\Page\PlayerPageProcessor;
@@ -13,6 +14,7 @@ class LottoClaimProcessor extends PlayerPageProcessor {
 		private readonly int $locationID,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$message = '';
 		//check if we really are a winner

@@ -4,11 +4,13 @@ namespace Smr\SocialLogin;
 
 use Exception;
 use League\OAuth2\Client\Provider\Google as GoogleProvider;
+use Override;
 use Smr\Exceptions\UserError;
 use Smr\Request;
 
 class Google extends SocialLogin {
 
+	#[Override]
 	public static function getLoginType(): string {
 		return 'Google';
 	}
@@ -21,6 +23,7 @@ class Google extends SocialLogin {
 		]);
 	}
 
+	#[Override]
 	public function getLoginUrl(): string {
 		if (GOOGLE_CLIENT_ID === '') {
 			// No google api specified. Continuing would throw an exception.
@@ -34,6 +37,7 @@ class Google extends SocialLogin {
 		return $authUrl;
 	}
 
+	#[Override]
 	public function login(): SocialIdentity {
 		if (!Request::has('code') || !Request::has('state')) {
 			throw new UserError(Request::get('error_message', ''));

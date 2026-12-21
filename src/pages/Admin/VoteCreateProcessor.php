@@ -3,6 +3,7 @@
 namespace Smr\Pages\Admin;
 
 use Exception;
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Epoch;
@@ -26,6 +27,7 @@ class VoteCreateProcessor extends AccountPageProcessor {
 		$this->actionPreviewOption = new Submit(self::ACTION, 'Preview Option');
 	}
 
+	#[Override]
 	public function build(Account $account): never {
 		$action = Request::get(self::ACTION);
 		if ($action === $this->actionPreviewVote->value) {

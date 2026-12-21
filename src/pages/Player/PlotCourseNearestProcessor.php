@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Exceptions\PathNotFound;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
@@ -11,6 +12,7 @@ use Smr\Request;
 
 class PlotCourseNearestProcessor extends PlayerPageProcessor {
 
+	#[Override]
 	public function build(Player $player): never {
 		$sector = $player->getSector();
 

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\BetaFunctions;
 
+use Override;
 use Smr\Player;
 use Smr\Request;
 use Smr\Sector;
@@ -9,6 +10,7 @@ use Smr\SectorLock;
 
 class SetSectorProcessor extends BetaFunctionsPageProcessor {
 
+	#[Override]
 	public function buildBetaFunctionsProcessor(Player $player): void {
 		$sector_to = Request::getInt('sector_to');
 		if (!Sector::sectorExists($player->getGameID(), $sector_to)) {

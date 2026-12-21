@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin\UniGen;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Galaxy;
@@ -21,6 +22,7 @@ class CreateWarps extends AccountPage {
 		private readonly ?string $message = null,
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$db = Database::getInstance();
 

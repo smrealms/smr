@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Bank;
 
+use Override;
 use Smr\Database;
 use Smr\Menu;
 use Smr\Page\PlayerPage;
@@ -15,6 +16,7 @@ class AnonBankDetail extends PlayerPage {
 		private readonly int $anonBankID,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$session = Session::getInstance();
 

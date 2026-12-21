@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Page\AccountPageProcessor;
@@ -13,6 +14,7 @@ class NpcManageAddAccountProcessor extends AccountPageProcessor {
 		private readonly int $selectedGameID,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		// Add a new NPC account
 		$login = Request::get('npc_login');

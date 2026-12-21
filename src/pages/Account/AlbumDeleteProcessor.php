@@ -2,12 +2,14 @@
 
 namespace Smr\Pages\Account;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Page\AccountPageProcessor;
 
 class AlbumDeleteProcessor extends AccountPageProcessor {
 
+	#[Override]
 	public function build(Account $account): never {
 		$db = Database::getInstance();
 		$db->delete('album', [

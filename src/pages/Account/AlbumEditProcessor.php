@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Account;
 
+use Override;
 use Smr\Account;
 use Smr\Album;
 use Smr\Database;
@@ -12,6 +13,7 @@ use Uri\WhatWg\Url;
 
 class AlbumEditProcessor extends AccountPageProcessor {
 
+	#[Override]
 	public function build(Account $account): never {
 		$location = Request::get('location');
 		$email = Request::get('email');

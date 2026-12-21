@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Page\AccountPageProcessor;
@@ -13,6 +14,7 @@ class AdminPermissionManageProcessor extends AccountPageProcessor {
 		private readonly int $adminAccountID,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		// Check to see if admin previously was displaying Admin tag
 		$hadAdminTag = Account::getAccount($this->adminAccountID)->hasPermission(PERMISSION_DISPLAY_ADMIN_TAG);

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin\UniGen;
 
+use Override;
 use Smr\Account;
 use Smr\Galaxy;
 use Smr\Page\AccountPageProcessor;
@@ -15,6 +16,7 @@ class ResetGalaxyProcessor extends AccountPageProcessor {
 		private readonly EditGalaxy $returnTo,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		$galaxy = Galaxy::getGalaxy($this->gameID, $this->galaxyID);
 

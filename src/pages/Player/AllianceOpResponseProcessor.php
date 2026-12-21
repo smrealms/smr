@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Database;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
@@ -13,6 +14,7 @@ class AllianceOpResponseProcessor extends PlayerPageProcessor {
 		private readonly int $allianceID,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$response = strtoupper(Request::get('op_response'));
 

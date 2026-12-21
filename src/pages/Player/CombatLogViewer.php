@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Combat\Results\Full\FullCombatResults;
 use Smr\Database;
 use Smr\Menu;
@@ -21,6 +22,7 @@ class CombatLogViewer extends PlayerPage {
 		private readonly int $currentLog = 0,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		// Set properties for the current display page
 		$display_id = $this->logIDs[$this->currentLog];

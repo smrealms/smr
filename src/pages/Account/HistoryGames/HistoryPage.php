@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Account\HistoryGames;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Page\AccountPage;
@@ -38,6 +39,7 @@ abstract class HistoryPage extends AccountPage {
 		$template->menuItems = $menuItems;
 	}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$db = Database::getInstance();
 		$db->switchDatabases($this->historyDatabase);

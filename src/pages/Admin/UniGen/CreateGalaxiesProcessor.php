@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin\UniGen;
 
+use Override;
 use Smr\Account;
 use Smr\Galaxy;
 use Smr\Page\AccountPageProcessor;
@@ -15,6 +16,7 @@ class CreateGalaxiesProcessor extends AccountPageProcessor {
 		private readonly int $numGalaxies,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		for ($i = 1; $i <= $this->numGalaxies; $i++) {
 			$galaxy = Galaxy::createGalaxy($this->gameID, $i);

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Account;
 
+use Override;
 use Smr\Account;
 use Smr\Alliance;
 use Smr\BountyType;
@@ -16,6 +17,7 @@ class PreviousGameAllianceDetail extends AccountPage {
 		private readonly int $allianceID,
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$gameID = $this->gameID;
 		$allianceID = $this->allianceID;

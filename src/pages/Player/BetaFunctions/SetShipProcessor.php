@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\BetaFunctions;
 
+use Override;
 use Smr\Player;
 use Smr\Request;
 
@@ -13,6 +14,7 @@ class SetShipProcessor extends BetaFunctionsPageProcessor {
 		SHIP_TYPE_SMS,
 	];
 
+	#[Override]
 	public function buildBetaFunctionsProcessor(Player $player): void {
 		$ship = $player->getShip();
 		$shipTypeID = Request::getInt('ship_type_id');

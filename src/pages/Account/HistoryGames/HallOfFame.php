@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Account\HistoryGames;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Template;
@@ -9,12 +10,16 @@ use Smr\Template;
 class HallOfFame extends HistoryPage {
 
 	public function __construct(
+		#[Override]
 		protected readonly string $historyDatabase,
+		#[Override]
 		protected readonly int $historyGameID,
+		#[Override]
 		protected readonly string $historyGameName,
 		private readonly ?string $stat = null,
 	) {}
 
+	#[Override]
 	protected function buildHistory(Account $account, Template $template): void {
 		$template->pageTopic = 'Hall of Fame : ' . $this->historyGameName;
 		$this->addMenu($template);

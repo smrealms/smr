@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Html\Submit;
@@ -20,6 +21,7 @@ class LogConsoleProcessor extends AccountPageProcessor {
 		$this->actionDelete = new Submit(self::ACTION, 'Delete');
 	}
 
+	#[Override]
 	public function build(Account $account): never {
 		$accountIDs = Request::getIntArray('account_ids');
 		// nothing marked?

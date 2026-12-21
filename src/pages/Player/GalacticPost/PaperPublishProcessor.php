@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\GalacticPost;
 
+use Override;
 use Smr\Database;
 use Smr\Epoch;
 use Smr\Page\PlayerPageProcessor;
@@ -13,6 +14,7 @@ class PaperPublishProcessor extends PlayerPageProcessor {
 		private readonly int $paperID,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		// Make sure this paper hasn't been published before
 		$db = Database::getInstance();

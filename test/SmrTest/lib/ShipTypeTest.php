@@ -2,6 +2,7 @@
 
 namespace SmrTest\lib;
 
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
@@ -13,6 +14,7 @@ use Smr\ShipType;
 #[CoversClass(ShipType::class)]
 class ShipTypeTest extends TestCase {
 
+	#[Override]
 	public static function setUpBeforeClass(): void {
 		// Ensure the cache has not been populated yet
 		ShipType::clearCache();

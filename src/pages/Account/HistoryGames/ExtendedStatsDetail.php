@@ -3,6 +3,7 @@
 namespace Smr\Pages\Account\HistoryGames;
 
 use Exception;
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Template;
@@ -10,12 +11,16 @@ use Smr\Template;
 class ExtendedStatsDetail extends HistoryPage {
 
 	public function __construct(
+		#[Override]
 		protected readonly string $historyDatabase,
+		#[Override]
 		protected readonly int $historyGameID,
+		#[Override]
 		protected readonly string $historyGameName,
 		protected readonly string $category,
 	) {}
 
+	#[Override]
 	protected function buildHistory(Account $account, Template $template): void {
 		$game_id = $this->historyGameID;
 		$template->pageTopic = 'Extended Stats : ' . $this->historyGameName;

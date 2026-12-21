@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\HardwareType;
 use Smr\Location;
 use Smr\Menu;
@@ -17,6 +18,7 @@ use Smr\WeaponType;
 class PlotCourse extends PlayerPage {
 
 	use ReusableTrait;
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$session = Session::getInstance();
 

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Account\HistoryGames;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Request;
@@ -9,6 +10,7 @@ use Smr\Template;
 
 class GameNews extends HistoryPage {
 
+	#[Override]
 	protected function buildHistory(Account $account, Template $template): void {
 		$template->pageTopic = 'Game News : ' . $this->historyGameName;
 		$this->addMenu($template);

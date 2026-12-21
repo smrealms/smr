@@ -3,6 +3,7 @@
 namespace Smr;
 
 use Exception;
+use Override;
 use Smr\Combat\CombatantInterface;
 use Smr\Combat\NormalCombatantInterface;
 use Smr\Combat\NormalCombatantRatings;
@@ -296,6 +297,7 @@ class Planet implements NormalCombatantInterface {
 		return $this->sectorID;
 	}
 
+	#[Override]
 	public function getSector(): Sector {
 		return Sector::getSector(gameID: $this->gameID, sectorID: $this->sectorID);
 	}
@@ -450,6 +452,7 @@ class Planet implements NormalCombatantInterface {
 		}
 	}
 
+	#[Override]
 	public function getShields(): int {
 		return $this->shields;
 	}
@@ -481,10 +484,12 @@ class Planet implements NormalCombatantInterface {
 		$this->setShields($this->getShields() + $number);
 	}
 
+	#[Override]
 	public function getMaxShields(): int {
 		return $this->getBuilding(PLANET_GENERATOR) * PLANET_GENERATOR_SHIELDS;
 	}
 
+	#[Override]
 	public function getArmour(): int {
 		return $this->armour;
 	}
@@ -516,14 +521,17 @@ class Planet implements NormalCombatantInterface {
 		$this->setArmour($this->getArmour() + $number);
 	}
 
+	#[Override]
 	public function getMaxArmour(): int {
 		return $this->getBuilding(PLANET_BUNKER) * PLANET_BUNKER_ARMOUR;
 	}
 
+	#[Override]
 	public function getCDs(): int {
 		return $this->drones;
 	}
 
+	#[Override]
 	public function hasCDs(): bool {
 		return $this->getCDs() > 0;
 	}
@@ -537,6 +545,7 @@ class Planet implements NormalCombatantInterface {
 		$this->hasChanged = true;
 	}
 
+	#[Override]
 	public function decreaseCDs(int $number): void {
 		if ($number === 0) {
 			return;
@@ -551,6 +560,7 @@ class Planet implements NormalCombatantInterface {
 		$this->setCDs($this->getCDs() + $number);
 	}
 
+	#[Override]
 	public function getMaxCDs(): int {
 		return $this->getBuilding(PLANET_HANGAR) * PLANET_HANGAR_DRONES;
 	}
@@ -993,6 +1003,7 @@ class Planet implements NormalCombatantInterface {
 		}
 	}
 
+	#[Override]
 	public function getLevel(): float {
 		return array_sum($this->getBuildings()) / 3;
 	}
@@ -1158,10 +1169,12 @@ class Planet implements NormalCombatantInterface {
 	/**
 	 * Returns the name of the planet, intended for combat messages.
 	 */
+	#[Override]
 	public function getCombatName(): string {
 		return '<span style="color:yellow;font-variant:small-caps">' . $this->getDisplayName() . ' (#' . $this->getSectorID() . ')</span>';
 	}
 
+	#[Override]
 	public function getCombatID(): int {
 		return $this->sectorID;
 	}
@@ -1289,6 +1302,7 @@ class Planet implements NormalCombatantInterface {
 	/**
 	 * @return array<int, Weapon>
 	 */
+	#[Override]
 	public function getWeapons(): array {
 		return array_merge(
 			array_fill(0, $this->getBuilding(PLANET_TURRET), Weapon::getWeapon(WEAPON_PLANET_TURRET)),
@@ -1307,10 +1321,12 @@ class Planet implements NormalCombatantInterface {
 		);
 	}
 
+	#[Override]
 	public function isDestroyed(): bool {
 		return $this->isBusted();
 	}
 
+	#[Override]
 	public function createCombatDrones(): CombatDrones {
 		return new CombatDrones($this->getCDs(), true);
 	}
@@ -1351,6 +1367,7 @@ class Planet implements NormalCombatantInterface {
 		return $results;
 	}
 
+	#[Override]
 	public function takeDamage(WeaponDamage $damage): NormalTakenDamage {
 		$alreadyDead = $this->isBusted();
 		$killingShot = $alreadyDead && !$this->hasBeenAttackedByWeapon; // no defenses before 1st shot
@@ -1419,6 +1436,7 @@ class Planet implements NormalCombatantInterface {
 		$db->delete('player_attacks_planet', $this->SQLID);
 	}
 
+	#[Override]
 	public function killBy(CombatantInterface $killer): PlanetDestroyedByPlayer {
 		$this->creditCurrentAttackersForKill();
 
@@ -1435,6 +1453,7 @@ class Planet implements NormalCombatantInterface {
 		return new PlanetDestroyedByPlayer($this, $killer);
 	}
 
+	#[Override]
 	public function reduceDamageDoneDCS(): float {
 		return DCS_PLANET_DAMAGE_DECIMAL_PERCENT;
 	}

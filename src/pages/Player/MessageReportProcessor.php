@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Database;
 use Smr\Epoch;
 use Smr\Page\PlayerPageProcessor;
@@ -14,6 +15,7 @@ class MessageReportProcessor extends PlayerPageProcessor {
 		private readonly int $messageID,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$page = new MessageView($this->folderID);
 

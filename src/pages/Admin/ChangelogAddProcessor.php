@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Html\Submit;
@@ -23,6 +24,7 @@ class ChangelogAddProcessor extends AccountPageProcessor {
 		$this->actionAdd = new Submit(self::ACTION, 'Add');
 	}
 
+	#[Override]
 	public function build(Account $account): never {
 		$change_title = Request::get('change_title');
 		$change_message = Request::get('change_message');

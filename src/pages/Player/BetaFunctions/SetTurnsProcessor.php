@@ -2,11 +2,13 @@
 
 namespace Smr\Pages\Player\BetaFunctions;
 
+use Override;
 use Smr\Player;
 use Smr\Request;
 
 class SetTurnsProcessor extends BetaFunctionsPageProcessor {
 
+	#[Override]
 	public function buildBetaFunctionsProcessor(Player $player): void {
 		$player->setTurns(Request::getInt('turns'));
 	}

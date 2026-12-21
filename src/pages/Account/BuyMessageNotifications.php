@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Account;
 
+use Override;
 use Smr\Account;
 use Smr\Messages;
 use Smr\Page\AccountPage;
@@ -13,6 +14,7 @@ class BuyMessageNotifications extends AccountPage {
 		private readonly ?string $message = null,
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$template->pageTopic = 'Message Notifications';
 

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Location;
 use Smr\Page\AccountPageProcessor;
@@ -13,6 +14,7 @@ class EditLocationProcessor extends AccountPageProcessor {
 		private readonly int $locationTypeID,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		// For the purposes of editing, the game ID doesn't matter (yet)
 		$gameID = 0;

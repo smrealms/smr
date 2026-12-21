@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin\UniGen;
 
+use Override;
 use Smr\Account;
 use Smr\Game;
 use Smr\Page\AccountPage;
@@ -14,6 +15,7 @@ class EditGalaxies extends AccountPage {
 		public readonly EditGalaxy $returnTo,
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$game = Game::getGame($this->gameID);
 		$template->pageTopic = 'Edit Galaxies : ' . $game->getDisplayName();

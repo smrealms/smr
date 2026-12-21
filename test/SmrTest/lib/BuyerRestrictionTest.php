@@ -2,6 +2,7 @@
 
 namespace SmrTest\lib;
 
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Smr\BuyerRestriction;
@@ -12,12 +13,14 @@ class BuyerRestrictionTest extends TestCase {
 
 	private static bool $original_libxml_use_internal_errors;
 
+	#[Override]
 	public static function setUpBeforeClass(): void {
 		// Get the original libxml state so we can restore it later
 		self::$original_libxml_use_internal_errors = libxml_use_internal_errors(true);
 		libxml_clear_errors();
 	}
 
+	#[Override]
 	public static function tearDownAfterClass(): void {
 		// Restore the original libxml state
 		libxml_use_internal_errors(self::$original_libxml_use_internal_errors);

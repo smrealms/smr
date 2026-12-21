@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Epoch;
@@ -21,6 +22,7 @@ class AnnouncementCreateProcessor extends AccountPageProcessor {
 		$this->actionCreate = new Submit(self::ACTION, 'create');
 	}
 
+	#[Override]
 	public function build(Account $account): never {
 		$message = Request::get('message');
 		if (Request::get(self::ACTION) === $this->actionPreview->value) {

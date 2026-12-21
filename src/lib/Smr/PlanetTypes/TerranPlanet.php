@@ -2,6 +2,7 @@
 
 namespace Smr\PlanetTypes;
 
+use Override;
 use Smr\PlanetMenuOption;
 
 class TerranPlanet extends PlanetType {
@@ -26,24 +27,31 @@ class TerranPlanet extends PlanetType {
 			'exp_gain' => 540,
 		],
 	];
+	#[Override]
 	protected function getStructureData(): array {
 		return self::STRUCTURES;
 	}
+	#[Override]
 	public function name(): string {
 		return 'Terran Planet';
 	}
+	#[Override]
 	public function imageLink(): string {
 		return 'images/planet1.png';
 	}
+	#[Override]
 	public function description(): string {
 		return 'A lush world, with forests, seas, sweeping meadows, and indigenous lifeforms.';
 	}
+	#[Override]
 	public function maxAttackers(): int {
 		return 10;
 	}
+	#[Override]
 	public function maxLanded(): int {
 		return self::MAX_LANDED_UNLIMITED;
 	}
+	#[Override]
 	public function menuOptions(): array {
 		return PlanetMenuOption::cases();
 	}

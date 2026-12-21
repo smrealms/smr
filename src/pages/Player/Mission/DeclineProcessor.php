@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Mission;
 
+use Override;
 use Smr\Mission;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Pages\Player\CurrentSector;
@@ -13,6 +14,7 @@ class DeclineProcessor extends PlayerPageProcessor {
 		private readonly Mission $mission,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$player->declineMission($this->mission);
 

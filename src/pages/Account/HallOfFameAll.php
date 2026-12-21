@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Account;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Epoch;
@@ -30,6 +31,7 @@ class HallOfFameAll extends AccountPage {
 		return new self($this->gameID, $viewType);
 	}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$game_id = $this->gameID;
 

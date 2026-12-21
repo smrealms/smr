@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\DatabaseResult;
@@ -14,6 +15,7 @@ class DatabaseCleanupProcessor extends AccountPageProcessor {
 		private readonly string $action,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		// Get initial storage size
 		$db = Database::getInstance();

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Chess;
 
+use Override;
 use Smr\Chess\ChessGame;
 use Smr\Page\PlayerPage;
 use Smr\Player;
@@ -14,6 +15,7 @@ class MatchPlay extends PlayerPage {
 		private readonly string $moveMessage = '',
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$chessGame = ChessGame::getChessGame($this->chessGameID);
 

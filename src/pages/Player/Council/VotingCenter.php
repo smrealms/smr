@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Council;
 
+use Override;
 use Smr\CouncilVoting;
 use Smr\Database;
 use Smr\Epoch;
@@ -16,6 +17,7 @@ use Smr\Template;
 class VotingCenter extends PlayerPage {
 
 	use ReusableTrait;
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		if (!$player->isOnCouncil()) {
 			create_error('You have to be on the council in order to vote.');

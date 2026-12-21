@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Bank;
 
+use Override;
 use Smr\Alliance;
 use Smr\Database;
 use Smr\Epoch;
@@ -24,6 +25,7 @@ class AllianceBankProcessor extends PlayerPageProcessor {
 		$this->actionWithdraw = new Submit(self::ACTION, 'Withdraw');
 	}
 
+	#[Override]
 	public function build(Player $player): never {
 		$amount = Request::getInt('amount');
 

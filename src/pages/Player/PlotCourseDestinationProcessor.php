@@ -2,12 +2,14 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
 use Smr\Request;
 
 class PlotCourseDestinationProcessor extends PlayerPageProcessor {
 
+	#[Override]
 	public function build(Player $player): never {
 		$type = Request::get('type');
 		$sectorId = Request::getInt('sectorId');

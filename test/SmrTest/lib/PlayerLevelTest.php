@@ -3,6 +3,7 @@
 namespace SmrTest\lib;
 
 use Exception;
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
@@ -11,6 +12,7 @@ use Smr\PlayerLevel;
 #[CoversClass(PlayerLevel::class)]
 class PlayerLevelTest extends TestCase {
 
+	#[Override]
 	public static function setUpBeforeClass(): void {
 		// Make sure cache is clear so we can cover the cache population code
 		PlayerLevel::clearCache();

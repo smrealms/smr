@@ -2,6 +2,7 @@
 
 namespace SmrTest\lib;
 
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use ReflectionProperty;
@@ -17,6 +18,7 @@ use SmrTest\TestUtils;
 #[CoversClass(MissionState::class)]
 class MissionStateTest extends TestCase {
 
+	#[Override]
 	protected function tearDown(): void {
 		MissionState::clearCache();
 	}

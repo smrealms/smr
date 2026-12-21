@@ -3,6 +3,7 @@
 namespace SmrTest\lib;
 
 use Exception;
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\TestWith;
 use Smr\Alliance;
@@ -13,6 +14,7 @@ use SmrTest\BaseIntegrationSpec;
 #[CoversClass(Alliance::class)]
 class AllianceIntegrationTest extends BaseIntegrationSpec {
 
+	#[Override]
 	protected function setUp(): void {
 		// Start each test with an empty alliance cache
 		Alliance::clearCache();

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin\UniGen;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Epoch;
@@ -15,6 +16,7 @@ class EditGameCreateStatusProcessor extends AccountPageProcessor {
 		private readonly EditGalaxy $returnTo,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		$mapReady = Request::has('map_ready') ? date('Y-m-d', Epoch::time()) : null;
 		$allEdit = Request::has('all_edit');

@@ -3,6 +3,7 @@
 namespace Smr\Pages\Player;
 
 use Exception;
+use Override;
 use Smr\ArrayValue;
 use Smr\Page\PlayerPage;
 use Smr\Page\ReusableTrait;
@@ -14,6 +15,7 @@ use Smr\TypeHelpers\Type;
 class LocalMap extends PlayerPage {
 
 	use ReusableTrait;
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		if ($player->isLandedOnPlanet()) {
 			create_error('You are on a planet!');

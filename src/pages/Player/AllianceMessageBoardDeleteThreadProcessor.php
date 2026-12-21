@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Database;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Page\ReusableTrait;
@@ -17,6 +18,7 @@ class AllianceMessageBoardDeleteThreadProcessor extends PlayerPageProcessor {
 		private readonly int $threadID,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$db = Database::getInstance();
 		$sqlParams = [

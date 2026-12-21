@@ -4,11 +4,13 @@ namespace Smr\SocialLogin;
 
 use Exception;
 use League\OAuth2\Client\Provider\Facebook as FacebookProvider;
+use Override;
 use Smr\Exceptions\UserError;
 use Smr\Request;
 
 class Facebook extends SocialLogin {
 
+	#[Override]
 	public static function getLoginType(): string {
 		return 'Facebook';
 	}
@@ -22,6 +24,7 @@ class Facebook extends SocialLogin {
 		]);
 	}
 
+	#[Override]
 	public function getLoginUrl(): string {
 		if (FACEBOOK_APP_ID === '') {
 			// No facebook app specified. Continuing would throw an exception.
@@ -35,6 +38,7 @@ class Facebook extends SocialLogin {
 		return $authUrl;
 	}
 
+	#[Override]
 	public function login(): SocialIdentity {
 		if (!Request::has('code') || !Request::has('state')) {
 			throw new UserError(Request::get('error_message', ''));

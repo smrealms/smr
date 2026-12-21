@@ -2,6 +2,7 @@
 
 namespace SmrTest\lib;
 
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Smr\Combat\Weapon\Weapon;
 use Smr\DatabaseShip;
@@ -13,6 +14,7 @@ class DatabaseShipIntegrationTest extends BaseIntegrationSpec {
 
 	private Player $player; // will be mocked
 
+	#[Override]
 	protected function setUp(): void {
 		// Start each test with an empty ship cache
 		DatabaseShip::clearCache();

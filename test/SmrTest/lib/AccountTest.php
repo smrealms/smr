@@ -2,6 +2,7 @@
 
 namespace SmrTest\lib;
 
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Smr\Account;
 use Smr\Exceptions\AccountNotFound;
@@ -13,6 +14,7 @@ use SmrTest\BaseIntegrationSpec;
 #[CoversClass(Account::class)]
 class AccountTest extends BaseIntegrationSpec {
 
+	#[Override]
 	protected function setUp(): void {
 		Account::clearCache();
 	}

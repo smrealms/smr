@@ -3,6 +3,7 @@
 namespace SmrTest\lib;
 
 use Exception;
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\TestWith;
 use Smr\Account;
@@ -16,6 +17,7 @@ class SessionIntegrationTest extends BaseIntegrationSpec {
 
 	private Session $session;
 
+	#[Override]
 	protected function setUp(): void {
 		// Start each test with a fresh container (and Smr\Session).
 		// This ensures the independence of each test.
@@ -23,6 +25,7 @@ class SessionIntegrationTest extends BaseIntegrationSpec {
 		$this->session = Session::getInstance();
 	}
 
+	#[Override]
 	protected function tearDown(): void {
 		// Clear superglobals to avoid impacting other tests
 		$_REQUEST = [];

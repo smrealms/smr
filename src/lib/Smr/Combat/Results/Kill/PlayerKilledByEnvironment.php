@@ -2,6 +2,7 @@
 
 namespace Smr\Combat\Results\Kill;
 
+use Override;
 use Smr\Force;
 use Smr\Pages\Shared\CombatKillMessageRenderer;
 use Smr\Planet;
@@ -17,6 +18,7 @@ final readonly class PlayerKilledByEnvironment implements KillResultInterface {
 		public int $lostCredits,
 	) {}
 
+	#[Override]
 	public function render(CombatKillMessageRenderer $renderer): void {
 		$renderer->renderPlayerKilledByEnvironment($this);
 	}

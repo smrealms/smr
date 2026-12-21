@@ -19,6 +19,7 @@ use staabm\PHPStanDba\Rules\SyntaxErrorInPreparedStatementMethodRule;
 #[CoversClass(DatabaseReadDynamicReturnTypeExtension::class)]
 class DatabaseReadRuleTest extends RuleTestCase {
 
+	#[Override]
 	protected function getRule(): Rule {
 		return self::getContainer()->getByType(SyntaxErrorInPreparedStatementMethodRule::class);
 	}

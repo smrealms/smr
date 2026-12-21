@@ -3,6 +3,7 @@
 namespace Smr\Pages\Player;
 
 use Exception;
+use Override;
 use Smr\CombatLogType;
 use Smr\Database;
 use Smr\Html\Submit;
@@ -26,6 +27,7 @@ class CombatLogListProcessor extends PlayerPageProcessor {
 		$this->actionSave = new Submit(self::ACTION, 'Save');
 	}
 
+	#[Override]
 	public function build(Player $player): never {
 		// If here, we have hit either the 'Save', 'Delete', or 'View' form buttons.
 		// Immediately return to the log list if we haven't selected any logs.

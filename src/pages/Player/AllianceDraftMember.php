@@ -3,6 +3,7 @@
 namespace Smr\Pages\Player;
 
 use Exception;
+use Override;
 use Smr\Alliance;
 use Smr\Database;
 use Smr\Exceptions\AllianceNotFound;
@@ -16,6 +17,7 @@ use Smr\Template;
 class AllianceDraftMember extends PlayerPage {
 
 	use ReusableTrait;
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		if (!$player->getGame()->isGameType(Game::GAME_TYPE_DRAFT)) {
 			throw new Exception('This page is only allowed in Draft games!');

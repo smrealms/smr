@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Epoch;
@@ -22,6 +23,7 @@ class MessageView extends PlayerPage {
 		private readonly bool $showAll = false,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$session = Session::getInstance();
 

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Planet;
 
+use Override;
 use Smr\Html\Submit;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
@@ -20,6 +21,7 @@ class DefenseWeaponProcessor extends PlayerPageProcessor {
 		return new Submit(self::ACTION_TRANSFER, (string)$order);
 	}
 
+	#[Override]
 	public function build(Player $player): never {
 		if (!$player->isLandedOnPlanet()) {
 			create_error('You are not on a planet!');

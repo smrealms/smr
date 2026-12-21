@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Database;
 use Smr\Npc\NpcShipUpgrades;
 use Smr\NpcLock;
@@ -16,6 +17,7 @@ class AllianceManageNpcsChangeShipProcessor extends PlayerPageProcessor {
 		private readonly int $previousShipID,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$shipTypeID = Request::getInt('ship_type_id');
 		$gotLock = NpcLock::withLock($this->npcPlayerID, function() use ($player, $shipTypeID): void {

@@ -78,6 +78,7 @@ class Weapon extends AbstractWeapon {
 	 * Return weapon name suitable for HTML display.
 	 * The name is displayed in green with pluses if enhancements are present.
 	 */
+	#[Override]
 	public function getName(): string {
 		$name = $this->weaponType->getName();
 		if ($this->hasEnhancements()) {
@@ -89,6 +90,7 @@ class Weapon extends AbstractWeapon {
 	/**
 	 * Return the weapon base accuracy.
 	 */
+	#[Override]
 	public function getBaseAccuracy(): int {
 		$baseAccuracy = $this->weaponType->getAccuracy();
 		if ($this->bonusAccuracy) {
@@ -100,6 +102,7 @@ class Weapon extends AbstractWeapon {
 	/**
 	 * Return the weapon shield damage.
 	 */
+	#[Override]
 	public function getShieldDamage(): int {
 		$shieldDamage = $this->weaponType->getShieldDamage();
 		if ($this->bonusDamage && $shieldDamage > 0) {
@@ -111,6 +114,7 @@ class Weapon extends AbstractWeapon {
 	/**
 	 * Return the weapon armour damage.
 	 */
+	#[Override]
 	public function getArmourDamage(): int {
 		$armourDamage = $this->weaponType->getArmourDamage();
 		if ($this->bonusDamage && $armourDamage > 0) {
@@ -240,6 +244,7 @@ class Weapon extends AbstractWeapon {
 		};
 	}
 
+	#[Override]
 	public function getModifiedDamageAgainstTarget(CombatantInterface $shooter, CombatantInterface $target): WeaponDamage {
 		if (!$this->canShootTarget($target)) {
 			return new WeaponDamage(shieldDamage: 0, armourDamage: 0, damageRollover: $this->isDamageRollover());

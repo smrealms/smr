@@ -3,6 +3,7 @@
 namespace Smr\Pages\Account;
 
 use Exception;
+use Override;
 use Smr\Account;
 use Smr\Album;
 use Smr\Exceptions\AlbumNotFound;
@@ -17,6 +18,7 @@ class AlbumEdit extends AccountPage {
 		private readonly ?string $successMsg = null,
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$template->pageTopic = 'Edit Photo';
 

@@ -3,6 +3,7 @@
 namespace SmrTest\lib;
 
 use Doctrine\DBAL\Exception\DriverException;
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Smr\Database;
@@ -15,6 +16,7 @@ use Smr\Database;
 #[CoversClass(Database::class)]
 class DatabaseInsertTest extends TestCase {
 
+	#[Override]
 	protected function setUp(): void {
 		// Create temporary tables
 		$db = Database::getInstance();
@@ -22,6 +24,7 @@ class DatabaseInsertTest extends TestCase {
 		$db->write('CREATE TABLE `test2` (`id` int NOT NULL AUTO_INCREMENT, `var` text DEFAULT NULL, PRIMARY KEY (`id`))');
 	}
 
+	#[Override]
 	protected function tearDown(): void {
 		// Remove temporary tables
 		$db = Database::getInstance();

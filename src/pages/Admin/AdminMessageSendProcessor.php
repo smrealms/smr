@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Epoch;
@@ -24,6 +25,7 @@ class AdminMessageSendProcessor extends AccountPageProcessor {
 		$this->actionSend = new Submit(self::ACTION, 'send');
 	}
 
+	#[Override]
 	public function build(Account $account): never {
 		$message = Request::get('message');
 		$expire = Request::getFloat('expire');

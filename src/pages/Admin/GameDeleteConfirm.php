@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Game;
 use Smr\Page\AccountPage;
@@ -14,6 +15,7 @@ class GameDeleteConfirm extends AccountPage {
 		private ?int $deleteGameID = null,
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$template->pageTopic = 'Delete Game - Confirmation';
 

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Chess;
 
+use Override;
 use Smr\Chess\ChessGame;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Pages\Player\CurrentSector;
@@ -13,6 +14,7 @@ class MatchResignProcessor extends PlayerPageProcessor {
 		private readonly int $chessGameID,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$chessGame = ChessGame::getChessGame($this->chessGameID);
 		$result = $chessGame->resign($player->getPlayerID());

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\MovementType;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
@@ -14,6 +15,7 @@ class SectorMoveProcessor extends PlayerPageProcessor {
 		private readonly CurrentSector|LocalMap $targetPage,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		require_once(LIB . 'Default/sector_mines.inc.php');
 

@@ -3,6 +3,7 @@
 namespace SmrTest\lib;
 
 use Exception;
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
@@ -13,6 +14,7 @@ use Smr\Session;
 #[CoversClass(Request::class)]
 class RequestTest extends TestCase {
 
+	#[Override]
 	public static function setUpBeforeClass(): void {
 		// All request variables are stored by PHP as strings
 		$_REQUEST = [
@@ -28,6 +30,7 @@ class RequestTest extends TestCase {
 		];
 	}
 
+	#[Override]
 	protected function setUp(): void {
 		// Reset the DI container for each test to ensure independence.
 		DiContainer::initialize(false);

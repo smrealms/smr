@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Album;
 use Smr\Epoch;
@@ -11,6 +12,7 @@ use Smr\Template;
 
 class AlbumApprove extends AccountPage {
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$template->pageTopic = 'Approve Album Entries';
 

@@ -2,11 +2,13 @@
 
 namespace Smr\Pages\Player\BetaFunctions;
 
+use Override;
 use Smr\Player;
 use Smr\Request;
 
 class SetHardwareProcessor extends BetaFunctionsPageProcessor {
 
+	#[Override]
 	public function buildBetaFunctionsProcessor(Player $player): void {
 		$ship = $player->getShip();
 		$type_hard = Request::getInt('type_hard');

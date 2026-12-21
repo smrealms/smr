@@ -5,6 +5,7 @@ namespace SmrTest\Container;
 use ArrayObject;
 use DI\Definition\StringDefinition;
 use Exception;
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\Attributes\TestWith;
@@ -17,6 +18,7 @@ class DiContainerTest extends TestCase {
 
 	private const string PHPDI_COMPILED_CONTAINER_FILE = '/tmp/CompiledContainer.php';
 
+	#[Override]
 	protected function tearDown(): void {
 		if (file_exists(self::PHPDI_COMPILED_CONTAINER_FILE)) {
 			unlink(self::PHPDI_COMPILED_CONTAINER_FILE);

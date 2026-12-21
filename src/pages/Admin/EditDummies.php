@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\DummyShip;
 use Smr\Page\AccountPage;
@@ -13,6 +14,7 @@ use Smr\WeaponType;
 
 class EditDummies extends AccountPage {
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$template->pageTopic = 'Edit Dummys';
 

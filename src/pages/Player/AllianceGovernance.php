@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Alliance;
 use Smr\Database;
 use Smr\Menu;
@@ -15,6 +16,7 @@ class AllianceGovernance extends PlayerPage {
 		private readonly int $allianceID,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$alliance_id = $this->allianceID;
 

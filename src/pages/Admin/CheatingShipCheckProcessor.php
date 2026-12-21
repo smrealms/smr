@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Page\AccountPageProcessor;
@@ -14,6 +15,7 @@ class CheatingShipCheckProcessor extends AccountPageProcessor {
 		private readonly int $playerID,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		//get our variables
 		$hardware_id = $this->hardwareTypeID;

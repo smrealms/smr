@@ -2,6 +2,7 @@
 
 namespace Smr\Discord;
 
+use Override;
 use Smr\Database;
 use Smr\Player;
 
@@ -25,6 +26,7 @@ abstract class DatabaseCommand extends Command {
 	/**
 	 * Wrapper to properly handle a DatabaseCommand response.
 	 */
+	#[Override]
 	final public function response(string ...$args): array {
 		try {
 			$link = new PlayerLink($this->message);

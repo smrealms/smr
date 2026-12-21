@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Combat\Results\Full\FullCombatResults;
 use Smr\Database;
 use Smr\Epoch;
@@ -27,6 +28,7 @@ class CurrentSector extends PlayerPage {
 		private readonly bool $showForceRefreshMessage = false,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$sector = $player->getSector();
 

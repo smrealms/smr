@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Html\Submit;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
@@ -21,6 +22,7 @@ class MessagePreferenceIgnoreGlobalsProcessor extends PlayerPageProcessor {
 		$this->actionNo = new Submit(self::ACTION, 'No');
 	}
 
+	#[Override]
 	public function build(Player $player): never {
 		$player->setIgnoreGlobals(Request::getBool(self::ACTION));
 

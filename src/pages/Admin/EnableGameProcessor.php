@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Game;
 use Smr\Page\AccountPageProcessor;
@@ -9,6 +10,7 @@ use Smr\Request;
 
 class EnableGameProcessor extends AccountPageProcessor {
 
+	#[Override]
 	public function build(Account $account): never {
 		$game = Game::getGame(Request::getInt('game_id'));
 		$game->setEnabled(true);

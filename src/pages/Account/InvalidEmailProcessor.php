@@ -3,6 +3,7 @@
 namespace Smr\Pages\Account;
 
 use Exception;
+use Override;
 use Smr\Account;
 use Smr\Html\Submit;
 use Smr\Page\AccountPageProcessor;
@@ -20,6 +21,7 @@ class InvalidEmailProcessor extends AccountPageProcessor {
 		$this->actionChange = new Submit(self::ACTION, 'Change E-mail Address');
 	}
 
+	#[Override]
 	public function build(Account $account): never {
 		$action = Request::get(self::ACTION);
 		if ($action === $this->actionResend->value) {

@@ -3,6 +3,7 @@
 namespace Smr;
 
 use Exception;
+use Override;
 use Smr\Combat\CombatantInterface;
 use Smr\Combat\NormalCombatantInterface;
 use Smr\Combat\NormalCombatantRatings;
@@ -164,10 +165,12 @@ class Ship implements NormalCombatantInterface {
 		return $this->getName();
 	}
 
+	#[Override]
 	public function getCombatName(): string {
 		return $this->player->getDisplayName();
 	}
 
+	#[Override]
 	public function getCombatID(): int {
 		return $this->player->getAccountID();
 	}
@@ -392,6 +395,7 @@ class Ship implements NormalCombatantInterface {
 		return $this->gameID;
 	}
 
+	#[Override]
 	public function getSector(): Sector {
 		return $this->getPlayer()->getSector();
 	}
@@ -506,6 +510,7 @@ class Ship implements NormalCombatantInterface {
 		return $this->getHardware($hardwareTypeID) === $this->shipType->getMaxHardware($hardwareTypeID);
 	}
 
+	#[Override]
 	public function getShields(): int {
 		return $this->getHardware(HARDWARE_SHIELDS);
 	}
@@ -530,10 +535,12 @@ class Ship implements NormalCombatantInterface {
 		return $this->hasMaxHardware(HARDWARE_SHIELDS);
 	}
 
+	#[Override]
 	public function getMaxShields(): int {
 		return $this->shipType->getMaxHardware(HARDWARE_SHIELDS);
 	}
 
+	#[Override]
 	public function getArmour(): int {
 		return $this->getHardware(HARDWARE_ARMOUR);
 	}
@@ -558,6 +565,7 @@ class Ship implements NormalCombatantInterface {
 		return $this->hasMaxHardware(HARDWARE_ARMOUR);
 	}
 
+	#[Override]
 	public function getMaxArmour(): int {
 		return $this->shipType->getMaxHardware(HARDWARE_ARMOUR);
 	}
@@ -578,6 +586,7 @@ class Ship implements NormalCombatantInterface {
 		return $this->hasMaxHardware(HARDWARE_MINE);
 	}
 
+	#[Override]
 	public function hasCDs(): bool {
 		return $this->getCDs() > 0;
 	}
@@ -590,6 +599,7 @@ class Ship implements NormalCombatantInterface {
 		return $this->getMines() > 0;
 	}
 
+	#[Override]
 	public function getCDs(): int {
 		return $this->getHardware(HARDWARE_COMBAT);
 	}
@@ -598,6 +608,7 @@ class Ship implements NormalCombatantInterface {
 		$this->setHardware(HARDWARE_COMBAT, $amount);
 	}
 
+	#[Override]
 	public function decreaseCDs(int $amount): void {
 		$this->setCDs($this->getCDs() - $amount);
 	}
@@ -606,6 +617,7 @@ class Ship implements NormalCombatantInterface {
 		$this->setCDs($this->getCDs() + $amount);
 	}
 
+	#[Override]
 	public function getMaxCDs(): int {
 		return $this->shipType->getMaxHardware(HARDWARE_COMBAT);
 	}
@@ -723,6 +735,7 @@ class Ship implements NormalCombatantInterface {
 	/**
 	 * @return array<int, Weapon>
 	 */
+	#[Override]
 	public function getWeapons(): array {
 		return $this->weapons;
 	}
@@ -892,6 +905,7 @@ class Ship implements NormalCombatantInterface {
 		return $results;
 	}
 
+	#[Override]
 	public function takeDamage(WeaponDamage $damage): NormalTakenDamage {
 		$alreadyDead = $this->getPlayer()->isDead();
 		$armourDamage = 0;
@@ -924,10 +938,12 @@ class Ship implements NormalCombatantInterface {
 		);
 	}
 
+	#[Override]
 	public function isDestroyed(): bool {
 		return $this->getPlayer()->isDead();
 	}
 
+	#[Override]
 	public function createCombatDrones(): CombatDrones {
 		return new CombatDrones($this->getCDs());
 	}
@@ -974,6 +990,7 @@ class Ship implements NormalCombatantInterface {
 		return $actualDamage;
 	}
 
+	#[Override]
 	public function killBy(CombatantInterface $killer): KillResultInterface {
 		if ($killer instanceof self) {
 			$result = $this->player->killPlayerByPlayer($killer->getPlayer());
@@ -999,10 +1016,12 @@ class Ship implements NormalCombatantInterface {
 		);
 	}
 
+	#[Override]
 	public function reduceDamageDoneDCS(): float {
 		return DCS_PLAYER_DAMAGE_DECIMAL_PERCENT;
 	}
 
+	#[Override]
 	public function getLevel(): int {
 		return $this->player->getLevelID();
 	}

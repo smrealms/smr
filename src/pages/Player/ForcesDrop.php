@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Force;
 use Smr\Page\PlayerPage;
 use Smr\Player;
@@ -13,6 +14,7 @@ class ForcesDrop extends PlayerPage {
 		private readonly ?int $ownerPlayerID = null,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		if ($this->ownerPlayerID !== null) {
 			$owner = Player::getPlayer($this->ownerPlayerID);
