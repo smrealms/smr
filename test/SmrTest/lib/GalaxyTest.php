@@ -2,6 +2,7 @@
 
 namespace SmrTest\lib;
 
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Smr\Exceptions\GalaxyNotFound;
 use Smr\Galaxy;
@@ -11,6 +12,7 @@ use SmrTest\BaseIntegrationSpec;
 #[CoversClass(Galaxy::class)]
 class GalaxyTest extends BaseIntegrationSpec {
 
+	#[Override]
 	protected function setUp(): void {
 		// Start each test with an empty galaxy cache
 		Galaxy::clearCache();

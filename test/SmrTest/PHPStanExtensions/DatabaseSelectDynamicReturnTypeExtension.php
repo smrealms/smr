@@ -2,6 +2,7 @@
 
 namespace SmrTest\PHPStanExtensions;
 
+use Override;
 use PhpParser\Node\Expr\MethodCall;
 use PHPStan\Analyser\Scope;
 use PHPStan\DependencyInjection\AutowiredService;
@@ -25,14 +26,17 @@ use staabm\PHPStanDba\QueryReflection\QueryReflector;
 #[AutowiredService]
 class DatabaseSelectDynamicReturnTypeExtension implements DynamicMethodReturnTypeExtension {
 
+	#[Override]
 	public function getClass(): string {
 		return Database::class;
 	}
 
+	#[Override]
 	public function isMethodSupported(MethodReflection $methodReflection): bool {
 		return $methodReflection->getName() === 'select';
 	}
 
+	#[Override]
 	public function getTypeFromMethodCall(
 		MethodReflection $methodReflection,
 		MethodCall $methodCall,

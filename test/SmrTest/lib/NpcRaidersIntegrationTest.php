@@ -2,6 +2,7 @@
 
 namespace SmrTest\lib;
 
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\CoversFunction;
 use Smr\Alliance;
@@ -26,6 +27,7 @@ use SmrTest\BaseIntegrationSpec;
 #[CoversFunction('shared_channel_msg_op_list')]
 class NpcRaidersIntegrationTest extends BaseIntegrationSpec {
 
+	#[Override]
 	protected function tearDown(): void {
 		Alliance::clearCache();
 		DatabaseShip::clearCache();

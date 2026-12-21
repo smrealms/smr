@@ -2,6 +2,7 @@
 
 namespace Smr\PlanetTypes;
 
+use Override;
 use Smr\PlanetMenuOption;
 
 class ProtoPlanet extends PlanetType {
@@ -38,24 +39,31 @@ class ProtoPlanet extends PlanetType {
 			'exp_gain' => 540,
 		],
 	];
+	#[Override]
 	protected function getStructureData(): array {
 		return self::STRUCTURES;
 	}
+	#[Override]
 	public function name(): string {
 		return 'Protoplanet';
 	}
+	#[Override]
 	public function imageLink(): string {
 		return 'images/planet5.png';
 	}
+	#[Override]
 	public function description(): string {
 		return 'A developing planet, not yet able to support the infrastructure of advanced technologies.';
 	}
+	#[Override]
 	public function maxAttackers(): int {
 		return 5;
 	}
+	#[Override]
 	public function maxLanded(): int {
 		return 5;
 	}
+	#[Override]
 	public function menuOptions(): array {
 		return PlanetMenuOption::cases();
 	}

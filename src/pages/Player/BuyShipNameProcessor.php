@@ -3,6 +3,7 @@
 namespace Smr\Pages\Player;
 
 use DOMDocument;
+use Override;
 use Smr\Globals;
 use Smr\Html\Submit;
 use Smr\Page\PlayerPageProcessor;
@@ -119,6 +120,7 @@ class BuyShipNameProcessor extends PlayerPageProcessor {
 		$this->actionLogo = new Submit(self::ACTION, 'logo');
 	}
 
+	#[Override]
 	public function build(Player $player): never {
 		$account = $player->getAccount();
 

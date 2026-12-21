@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Alliance;
 use Smr\Database;
 use Smr\Page\PlayerPageProcessor;
@@ -15,6 +16,7 @@ class AllianceTreatiesProcessor extends PlayerPageProcessor {
 		private readonly bool $allianceBankAccess = false,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		//get the alliances
 		if (!$player->hasAlliance()) {

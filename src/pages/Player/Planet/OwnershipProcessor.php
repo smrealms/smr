@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Planet;
 
+use Override;
 use Smr\Database;
 use Smr\Html\Submit;
 use Smr\Page\PlayerPageProcessor;
@@ -22,6 +23,7 @@ class OwnershipProcessor extends PlayerPageProcessor {
 		$this->actionRename = new Submit(self::ACTION, 'Rename');
 	}
 
+	#[Override]
 	public function build(Player $player): never {
 		if (!$player->isLandedOnPlanet()) {
 			create_error('You are not on a planet!');

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Combat\Results\Combatant\TeamCombatResults;
 use Smr\Combat\Results\Full\ForceFullCombatResults;
 use Smr\Database;
@@ -19,6 +20,7 @@ class AttackForcesProcessor extends PlayerPageProcessor {
 		private readonly bool $bump = false,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$ship = $player->getShip();
 

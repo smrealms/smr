@@ -3,6 +3,7 @@
 namespace SmrTest\pages\Player;
 
 use LogicException;
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
@@ -44,6 +45,7 @@ class ExamineTraderTest extends TestCase {
 
 	private const int TARGET_PLAYER_ID = 2;
 
+	#[Override]
 	protected function tearDown(): void {
 		Player::clearCache();
 		DiContainer::initialize(false);

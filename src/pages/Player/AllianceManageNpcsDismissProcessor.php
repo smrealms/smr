@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Alliance;
 use Smr\Database;
 use Smr\Npc\NpcRaiders;
@@ -16,6 +17,7 @@ class AllianceManageNpcsDismissProcessor extends PlayerPageProcessor {
 		private readonly int $npcPlayerID,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$gotLock = NpcLock::withLock($this->npcPlayerID, function() use ($player) {
 			$npc = Player::getPlayer($this->npcPlayerID, forceUpdate: true);

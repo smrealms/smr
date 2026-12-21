@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin\UniGen;
 
+use Override;
 use Smr\Account;
 use Smr\Location;
 use Smr\Page\AccountPageProcessor;
@@ -18,6 +19,7 @@ class EditSectorProcessor extends AccountPageProcessor {
 		private readonly EditSector $returnTo,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		$editSector = Sector::getSector($this->gameID, $this->sectorID);
 

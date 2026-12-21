@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Epoch;
@@ -13,6 +14,7 @@ class ChangelogSetLiveProcessor extends AccountPageProcessor {
 		private readonly int $versionID,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		$db = Database::getInstance();
 		$db->update(

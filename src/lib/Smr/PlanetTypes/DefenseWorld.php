@@ -2,6 +2,7 @@
 
 namespace Smr\PlanetTypes;
 
+use Override;
 use Smr\PlanetMenuOption;
 
 class DefenseWorld extends PlanetType {
@@ -32,24 +33,31 @@ class DefenseWorld extends PlanetType {
 			'exp_gain' => 9,
 		],
 	];
+	#[Override]
 	protected function getStructureData(): array {
 		return self::STRUCTURES;
 	}
+	#[Override]
 	public function name(): string {
 		return 'Defense World';
 	}
+	#[Override]
 	public function imageLink(): string {
 		return 'images/planet4.png';
 	}
+	#[Override]
 	public function description(): string {
 		return 'A fully armed and operational battle station loaded with excessive firepower.';
 	}
+	#[Override]
 	public function maxAttackers(): int {
 		return 10;
 	}
+	#[Override]
 	public function maxLanded(): int {
 		return self::MAX_LANDED_UNLIMITED;
 	}
+	#[Override]
 	public function menuOptions(): array {
 		return PlanetMenuOption::cases();
 	}

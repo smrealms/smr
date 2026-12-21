@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Account;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Html\Submit;
@@ -22,6 +23,7 @@ class ValidateProcessor extends AccountPageProcessor {
 		$this->actionSkip = new Submit(self::ACTION, 'skip');
 	}
 
+	#[Override]
 	public function build(Account $account): never {
 		$action = Request::get(self::ACTION);
 		if ($action === $this->actionResend->value) {

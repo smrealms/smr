@@ -2,12 +2,14 @@
 
 namespace Smr\Pages\Account\HistoryGames;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Template;
 
 class Summary extends HistoryPage {
 
+	#[Override]
 	protected function buildHistory(Account $account, Template $template): void {
 		//topic
 		$game_name = $this->historyGameName;

@@ -3,6 +3,7 @@
 namespace Smr\Pages\Player\Council;
 
 use Exception;
+use Override;
 use Smr\Database;
 use Smr\Epoch;
 use Smr\Html\Submit;
@@ -29,6 +30,7 @@ class VotingCenterProcessor extends PlayerPageProcessor {
 		$this->actionTreatyNo = new Submit(self::ACTION, 'NO');
 	}
 
+	#[Override]
 	public function build(Player $player): never {
 		$db = Database::getInstance();
 

@@ -2,19 +2,23 @@
 
 namespace Smr\Discord\Commands;
 
+use Override;
 use Smr\Discord\DatabaseCommand;
 use Smr\Player;
 
 class Turns extends DatabaseCommand {
 
+	#[Override]
 	public function name(): string {
 		return 'turns';
 	}
 
+	#[Override]
 	public function description(): string {
 		return 'Show current turns';
 	}
 
+	#[Override]
 	public function databaseResponse(string ...$args): array {
 		return array_map($this->getTurnsMessage(...), $this->player->getSharingPlayers());
 	}

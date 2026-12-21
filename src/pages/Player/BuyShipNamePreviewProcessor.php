@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
 
@@ -12,6 +13,7 @@ class BuyShipNamePreviewProcessor extends PlayerPageProcessor {
 		private readonly int $cost,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$account = $player->getAccount();
 

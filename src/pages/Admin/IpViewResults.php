@@ -3,6 +3,7 @@
 namespace Smr\Pages\Admin;
 
 use Exception;
+use Override;
 use Smr\Account;
 use Smr\Alliance;
 use Smr\Database;
@@ -14,6 +15,7 @@ use Smr\Template;
 class IpViewResults extends AccountPage {
 
 	use ReusableTrait;
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$session = Session::getInstance();
 		$variable = $session->getRequestVar('variable');

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Bank;
 
+use Override;
 use Smr\Alliance;
 use Smr\Database;
 use Smr\Epoch;
@@ -15,6 +16,7 @@ class AllianceBankReportProcessor extends PlayerPageProcessor {
 		private readonly string $text,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		// Send the bank report to the alliance message board
 		$alliance_id = $this->allianceID;

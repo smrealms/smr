@@ -3,6 +3,7 @@
 namespace SmrTest\lib\Combat\Weapon;
 
 use LogicException;
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\MockObject\Stub;
@@ -118,6 +119,7 @@ class MinesTest extends TestCase {
 				parent::__construct(10);
 			}
 
+			#[Override]
 			public function getModifiedForceAccuracyAgainstPlayer(
 				Force $forces,
 				Ship $target,

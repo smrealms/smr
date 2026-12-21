@@ -2,6 +2,7 @@
 
 namespace SmrTest\PHPStanExtensions;
 
+use Override;
 use PhpParser\Node;
 use PhpParser\Node\Expr\MethodCall;
 use PhpParser\Node\Identifier;
@@ -24,6 +25,7 @@ use Smr\DatabaseRecord;
 #[AutowiredService]
 class DatabaseRecordRule implements Rule {
 
+	#[Override]
 	public function getNodeType(): string {
 		return MethodCall::class;
 	}
@@ -31,6 +33,7 @@ class DatabaseRecordRule implements Rule {
 	/**
 	 * @return list<\PHPStan\Rules\IdentifierRuleError> List of error messages from this node
 	 */
+	#[Override]
 	public function processNode(Node $methodCall, Scope $scope): array {
 		if (!($methodCall->name instanceof Identifier)) {
 			// PHPStan mostly ignores methods that are variables, favoring

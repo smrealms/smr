@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Database;
 use Smr\Menu;
 use Smr\News;
@@ -17,6 +18,7 @@ class NewsReadCurrent extends PlayerPage {
 		private ?int $lastNewsUpdate = null,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$gameID = $player->getGameID();
 

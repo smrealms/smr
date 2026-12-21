@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Combat\Weapon\Weapon;
 use Smr\DummyShip;
@@ -10,6 +11,7 @@ use Smr\Request;
 
 class EditDummiesProcessor extends AccountPageProcessor {
 
+	#[Override]
 	public function build(Account $account): never {
 		$name = Request::get('dummy_name');
 		$dummyShip = DummyShip::getCachedDummyShip($name);

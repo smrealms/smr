@@ -2,6 +2,7 @@
 
 namespace SmrTest\PHPStanExtensions;
 
+use Override;
 use PhpParser\Node;
 use PhpParser\Node\Expr\CallLike;
 use PhpParser\Node\Expr\MethodCall;
@@ -65,6 +66,7 @@ final class ArrayValuesAreColumnsRule implements Rule {
 		}
 	}
 
+	#[Override]
 	public function getNodeType(): string {
 		return CallLike::class;
 	}
@@ -72,6 +74,7 @@ final class ArrayValuesAreColumnsRule implements Rule {
 	/**
 	 * @return list<\PHPStan\Rules\IdentifierRuleError>
 	 */
+	#[Override]
 	public function processNode(Node $callLike, Scope $scope): array {
 		if ($callLike instanceof MethodCall) {
 			if (!$callLike->name instanceof Identifier) {

@@ -2,12 +2,14 @@
 
 namespace Smr\Pages\Player\BetaFunctions;
 
+use Override;
 use Smr\Database;
 use Smr\Player;
 use Smr\Port;
 
 class RevealMapProcessor extends BetaFunctionsPageProcessor {
 
+	#[Override]
 	public function buildBetaFunctionsProcessor(Player $player): void {
 		$playerID = $player->getPlayerID();
 		$game_id = $player->getGameID();

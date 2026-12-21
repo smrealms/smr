@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Page\PlayerPage;
 use Smr\Player;
 use Smr\Template;
@@ -13,6 +14,7 @@ class ShopGoods extends PlayerPage {
 		private readonly ?string $tradeMessage = null,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$ship = $player->getShip();
 

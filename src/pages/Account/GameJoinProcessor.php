@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Account;
 
+use Override;
 use Smr\Account;
 use Smr\Alliance;
 use Smr\Database;
@@ -18,6 +19,7 @@ class GameJoinProcessor extends AccountPageProcessor {
 		private readonly int $gameID,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		$player_name = Request::get('player_name');
 

@@ -3,6 +3,7 @@
 namespace Smr\Pages\Player;
 
 use Exception;
+use Override;
 use Smr\Npc\NpcRaiders;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
@@ -10,6 +11,7 @@ use Smr\Request;
 
 class AllianceSetFlagshipProcessor extends PlayerPageProcessor {
 
+	#[Override]
 	public function build(Player $player): never {
 		$alliance = $player->getAlliance();
 

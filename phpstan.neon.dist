@@ -27,6 +27,7 @@ parameters:
     reportStaticMethodSignatures: true
     checkTooWideReturnTypesInProtectedAndPublicMethods: true
     checkDynamicProperties: true
+    checkMissingOverrideMethodAttribute: true
 
     dynamicConstantNames:
         BUG_REPORT_TO_ADDRESSES: list<string>

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Account;
 
+use Override;
 use Smr\Account;
 use Smr\Page\AccountPageProcessor;
 
@@ -11,6 +12,7 @@ class BuyMessageNotificationsProcessor extends AccountPageProcessor {
 		private readonly int $messageTypeID,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		if ($account->getTotalSmrCredits() < 1) {
 			create_error('You do not have enough SMR credits.');

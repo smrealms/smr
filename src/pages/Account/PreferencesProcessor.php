@@ -3,6 +3,7 @@
 namespace Smr\Pages\Account;
 
 use Exception;
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\DisplayNameValidator;
@@ -47,6 +48,7 @@ class PreferencesProcessor extends AccountPageProcessor {
 		$this->actionHotkeys = new Submit(self::ACTION, 'hotkeys');
 	}
 
+	#[Override]
 	public function build(Account $account): never {
 		$action = Request::get(self::ACTION);
 

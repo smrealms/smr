@@ -3,6 +3,7 @@
 namespace Smr\Combat\Weapon;
 
 use Exception;
+use Override;
 use Smr\Combat\CombatantInterface;
 use Smr\Combat\Results\Damage\WeaponDamage;
 use Smr\Combat\Results\Weapon\HitWeaponResult;
@@ -30,6 +31,7 @@ class ScoutDrones extends AbstractWeapon {
 		return max(0, min(100, $modifiedAccuracy));
 	}
 
+	#[Override]
 	public function getModifiedDamageAgainstTarget(
 		CombatantInterface $shooter,
 		CombatantInterface $target,

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\GalacticPost;
 
+use Override;
 use Smr\Database;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Page\ReusableTrait;
@@ -11,6 +12,7 @@ class CurrentEditionProcessor extends PlayerPageProcessor {
 
 	use ReusableTrait;
 
+	#[Override]
 	public function build(Player $player): never {
 		$db = Database::getInstance();
 		$dbResult = $db->read('SELECT * FROM galactic_post_paper WHERE online_since IS NOT NULL AND game_id = :game_id ORDER BY online_since DESC LIMIT 1', [

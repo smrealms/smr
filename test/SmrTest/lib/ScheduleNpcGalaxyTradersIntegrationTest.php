@@ -2,6 +2,7 @@
 
 namespace SmrTest\lib;
 
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Smr\Alliance;
 use Smr\Database;
@@ -23,6 +24,7 @@ use SmrTest\BaseIntegrationSpec;
 #[CoversClass(NpcActor::class)]
 class ScheduleNpcGalaxyTradersIntegrationTest extends BaseIntegrationSpec {
 
+	#[Override]
 	protected function tearDown(): void {
 		Alliance::clearCache();
 		DatabaseShip::clearCache();

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Menu;
 use Smr\Page\PlayerPage;
 use Smr\Page\ReusableTrait;
@@ -17,6 +18,7 @@ class MessageSend extends PlayerPage {
 		private readonly ?string $preview = null,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$template->pageTopic = 'Send Message';
 

@@ -12,7 +12,9 @@ class PlayerFake extends Player {
 	public readonly array $SQLID;
 
 	public function __construct(
+		#[Override]
 		protected readonly int $gameID,
+		#[Override]
 		protected readonly int $accountID,
 		int $playerID = 1,
 		?DatabaseRecord $dbRecord = null,

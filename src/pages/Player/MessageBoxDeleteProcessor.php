@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Database;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
@@ -12,6 +13,7 @@ class MessageBoxDeleteProcessor extends PlayerPageProcessor {
 		private readonly int $folderID,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$db = Database::getInstance();
 

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Account;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Page\AccountPage;
@@ -13,6 +14,7 @@ class LoginAnnouncements extends AccountPage {
 		private readonly bool $viewAll = false,
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$db = Database::getInstance();
 

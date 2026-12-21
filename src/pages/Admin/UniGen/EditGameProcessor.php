@@ -3,6 +3,7 @@
 namespace Smr\Pages\Admin\UniGen;
 
 use DateTime;
+use Override;
 use Smr\Account;
 use Smr\Game;
 use Smr\Page\AccountPageProcessor;
@@ -15,6 +16,7 @@ class EditGameProcessor extends AccountPageProcessor {
 		private readonly EditGalaxy $returnTo,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		$join = new DateTime(Request::get('game_join'));
 		$start = Request::get('game_start') === '' ? $join

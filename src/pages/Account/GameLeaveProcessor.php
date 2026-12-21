@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Account;
 
+use Override;
 use Smr\Account;
 use Smr\Page\AccountPageProcessor;
 use Smr\Page\Page;
@@ -19,6 +20,7 @@ class GameLeaveProcessor extends AccountPageProcessor {
 		$this->skipRedirect = true;
 	}
 
+	#[Override]
 	public function build(Account $account): never {
 		$session = Session::getInstance();
 

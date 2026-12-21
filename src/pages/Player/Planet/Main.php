@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Planet;
 
+use Override;
 use Smr\Database;
 use Smr\Page\ReusableTrait;
 use Smr\Player;
@@ -15,6 +16,7 @@ class Main extends PlanetPage {
 		private readonly ?string $errorMessage = null,
 	) {}
 
+	#[Override]
 	protected function buildPlanetPage(Player $player, Template $template): void {
 		$planet = $player->getSectorPlanet();
 

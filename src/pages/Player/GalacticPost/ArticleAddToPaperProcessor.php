@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\GalacticPost;
 
+use Override;
 use Smr\Database;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
@@ -13,6 +14,7 @@ class ArticleAddToPaperProcessor extends PlayerPageProcessor {
 		private readonly int $articleID,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		//limit 4 per paper...make sure we arent over that
 		$db = Database::getInstance();

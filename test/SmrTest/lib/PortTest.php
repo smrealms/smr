@@ -3,6 +3,7 @@
 namespace SmrTest\lib;
 
 use Exception;
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\TestWith;
@@ -22,11 +23,13 @@ use Smr\TransactionType;
 #[CoversClass(Port::class)]
 class PortTest extends TestCase {
 
+	#[Override]
 	protected function tearDown(): void {
 		Port::clearCache();
 		DiContainer::initialize(false);
 	}
 
+	#[Override]
 	public static function tearDownAfterClass(): void {
 		Sector::clearCache();
 		Game::clearCache();

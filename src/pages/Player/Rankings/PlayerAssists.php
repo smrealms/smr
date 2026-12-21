@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Rankings;
 
+use Override;
 use Smr\Menu;
 use Smr\Page\PlayerPage;
 use Smr\Pages\Shared\PlayerRankingsRenderer;
@@ -11,6 +12,7 @@ use Smr\Template;
 
 class PlayerAssists extends PlayerPage {
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$template->pageTopic = 'Assist Rankings';
 

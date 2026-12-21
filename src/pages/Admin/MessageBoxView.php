@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Game;
@@ -18,6 +19,7 @@ class MessageBoxView extends AccountPage {
 		private readonly ?int $boxTypeID = null,
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$db = Database::getInstance();
 

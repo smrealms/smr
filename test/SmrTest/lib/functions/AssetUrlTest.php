@@ -3,6 +3,7 @@
 namespace SmrTest\lib\functions;
 
 use Exception;
+use Override;
 use PHPUnit\Framework\Attributes\CoversFunction;
 use PHPUnit\Framework\TestCase;
 
@@ -11,10 +12,12 @@ class AssetUrlTest extends TestCase {
 
 	private string|false $assetMode;
 
+	#[Override]
 	protected function setUp(): void {
 		$this->assetMode = getenv('SMR_DEV_ASSETS');
 	}
 
+	#[Override]
 	protected function tearDown(): void {
 		// Restore original environment variable value
 		putenv('SMR_DEV_ASSETS' . ($this->assetMode === false ? '' : '=' . $this->assetMode));

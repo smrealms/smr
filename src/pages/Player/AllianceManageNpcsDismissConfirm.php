@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Menu;
 use Smr\Page\PlayerPage;
 use Smr\Player;
@@ -13,6 +14,7 @@ class AllianceManageNpcsDismissConfirm extends PlayerPage {
 		private readonly int $npcPlayerID,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$npc = Player::getPlayer($this->npcPlayerID);
 		$alliance = $player->getAlliance();

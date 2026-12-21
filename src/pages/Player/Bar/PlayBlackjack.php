@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Bar;
 
+use Override;
 use Smr\Blackjack\Card;
 use Smr\Blackjack\Hand;
 use Smr\Blackjack\Result;
@@ -61,6 +62,7 @@ class PlayBlackjack extends PlayerPage {
 		private readonly string $winningsMsg,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$template->pageTopic = 'BlackJack';
 		Menu::bar($this->locationID);

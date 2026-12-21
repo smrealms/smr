@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Album;
 use Smr\Page\AccountPage;
@@ -15,6 +16,7 @@ class AlbumModerate extends AccountPage {
 		private readonly int $albumAccountID,
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$template->pageTopic = 'Moderate Photo Album';
 

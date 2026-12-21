@@ -3,12 +3,14 @@
 namespace Smr\Pages\Account;
 
 use Exception;
+use Override;
 use Smr\Account;
 use Smr\Page\AccountPage;
 use Smr\Template;
 
 class InvalidEmail extends AccountPage {
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$template->pageTopic = 'Invalid E-mail Address';
 

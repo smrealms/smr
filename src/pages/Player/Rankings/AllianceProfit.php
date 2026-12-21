@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Rankings;
 
+use Override;
 use Smr\Menu;
 use Smr\Page\PlayerPage;
 use Smr\Pages\Shared\AllianceRankingsRenderer;
@@ -11,6 +12,7 @@ use Smr\Template;
 
 class AllianceProfit extends PlayerPage {
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$template->pageTopic = 'Alliance Profit Rankings';
 		Menu::rankings(1, 1);

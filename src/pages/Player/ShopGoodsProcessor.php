@@ -3,6 +3,7 @@
 namespace Smr\Pages\Player;
 
 use Exception;
+use Override;
 use Smr\Html\Submit;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
@@ -28,6 +29,7 @@ class ShopGoodsProcessor extends PlayerPageProcessor {
 		$this->actionSteal = new Submit(self::ACTION, TransactionType::STEAL);
 	}
 
+	#[Override]
 	public function build(Player $player): never {
 		$ship = $player->getShip();
 		$sector = $player->getSector();

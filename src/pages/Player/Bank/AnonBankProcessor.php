@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Bank;
 
+use Override;
 use Smr\Database;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
@@ -9,6 +10,7 @@ use Smr\Request;
 
 class AnonBankProcessor extends PlayerPageProcessor {
 
+	#[Override]
 	public function build(Player $player): never {
 		$account_num = Request::getInt('account_num');
 

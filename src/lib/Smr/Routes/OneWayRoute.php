@@ -2,6 +2,7 @@
 
 namespace Smr\Routes;
 
+use Override;
 use Smr\Path;
 use Smr\Port;
 use Smr\Race;
@@ -58,6 +59,7 @@ class OneWayRoute extends Route {
 		return $this->goodId;
 	}
 
+	#[Override]
 	public function getMoneyMultiplierSum(): int {
 		if ($this->goodId === GOODS_NOTHING) {
 			return 0;
@@ -70,10 +72,12 @@ class OneWayRoute extends Route {
 		return $sellPrice - $buyPrice;
 	}
 
+	#[Override]
 	public function getExpMultiplierSum(): int {
 		return $this->buyDi + $this->sellDi;
 	}
 
+	#[Override]
 	public function getTurnsForRoute(): int {
 		if ($this->goodId === GOODS_NOTHING) {
 			$tradeTurns = 0;
@@ -83,14 +87,17 @@ class OneWayRoute extends Route {
 		return $this->path->getTurns() + $tradeTurns;
 	}
 
+	#[Override]
 	public function getPortSectorIDs(): array {
 		return [$this->buySectorId, $this->sellSectorId];
 	}
 
+	#[Override]
 	public function containsPort(int $sectorID): bool {
 		return $this->sellSectorId === $sectorID || $this->buySectorId === $sectorID;
 	}
 
+	#[Override]
 	public function getOneWayRoutes(): array {
 		return [$this];
 	}
@@ -102,6 +109,7 @@ class OneWayRoute extends Route {
 		return TradeGood::get($this->goodId)->name;
 	}
 
+	#[Override]
 	public function getRouteString(): string {
 		$buy = $this->buySectorId . ' (' . Race::getName($this->buyPortRace) . ') buy ' . $this->getGoodName() . ' for ' . $this->buyDi . 'x';
 		$sell = ' to sell at ' . $this->sellSectorId . ' (' . Race::getName($this->sellPortRace) . ') for ' . $this->sellDi . 'x';

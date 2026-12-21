@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Database;
 use Smr\Exceptions\PlayerNotFound;
 use Smr\Page\PlayerPageProcessor;
@@ -14,6 +15,7 @@ class MessageBlacklistAddProcessor extends PlayerPageProcessor {
 		private readonly ?int $blacklistPlayerID = null,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		if ($this->blacklistPlayerID !== null) {
 			$blacklisted = Player::getPlayer($this->blacklistPlayerID);

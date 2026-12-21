@@ -3,6 +3,7 @@
 namespace Smr\Npc;
 
 use Exception;
+use Override;
 use Smr\Epoch;
 use Smr\Force;
 use Smr\Npc\Exceptions\AbandonTradeRoute;
@@ -38,6 +39,7 @@ class NpcActorTrader extends NpcActor {
 		$this->changeRoute();
 	}
 
+	#[Override]
 	protected function finishWork(Player $player): void {
 		if ($this->hired && $this->startingCredits !== null) {
 			// Give half earned profits to employer
@@ -55,6 +57,7 @@ class NpcActorTrader extends NpcActor {
 		}
 	}
 
+	#[Override]
 	protected function processNextAction(): never {
 		$player = $this->refreshPlayer();
 		// Before locking, extra sleep if we're trading at a port to make the
@@ -187,6 +190,7 @@ class NpcActorTrader extends NpcActor {
 		return $this->returnToSafety($player);
 	}
 
+	#[Override]
 	protected function moveToNextSector(Player $player): PlayerPageProcessor {
 		$action = parent::moveToNextSector($player);
 		// Before we move, lay forces if we're in our NPC galaxy

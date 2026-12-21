@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Database;
 use Smr\Menu;
 use Smr\Npc\NpcShipUpgrades;
@@ -16,6 +17,7 @@ class AllianceManageNpcsChangeOrders extends PlayerPage {
 		private readonly int $npcPlayerID,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$npc = Player::getPlayer($this->npcPlayerID);
 		$alliance = $player->getAlliance();

@@ -3,6 +3,7 @@
 namespace Smr\Pages\Player\Bank;
 
 use Exception;
+use Override;
 use Smr\Database;
 use Smr\Epoch;
 use Smr\Html\Submit;
@@ -25,6 +26,7 @@ class AnonBankDetailProcessor extends PlayerPageProcessor {
 		$this->actionPayment = new Submit(self::ACTION, 'Payment');
 	}
 
+	#[Override]
 	public function build(Player $player): never {
 		$action = Request::get(self::ACTION);
 		if (!in_array($action, [$this->actionDeposit->value, $this->actionPayment->value], true)) {

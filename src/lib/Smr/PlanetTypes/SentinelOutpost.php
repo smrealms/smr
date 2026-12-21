@@ -48,24 +48,31 @@ class SentinelOutpost extends PlanetType {
 			'exp_gain' => 0,
 		],
 	];
+	#[Override]
 	protected function getStructureData(): array {
 		return self::STRUCTURES;
 	}
+	#[Override]
 	public function name(): string {
 		return 'Sentinel Outpost';
 	}
+	#[Override]
 	public function imageLink(): string {
 		return 'images/planet6.png';
 	}
+	#[Override]
 	public function description(): string {
 		return 'An autonomous defense structure, not capable of supporting life.';
 	}
+	#[Override]
 	public function maxAttackers(): int {
 		return 10;
 	}
+	#[Override]
 	public function maxLanded(): int {
 		return self::MAX_LANDED_UNLIMITED;
 	}
+	#[Override]
 	public function menuOptions(): array {
 		return [PlanetMenuOption::MAIN, PlanetMenuOption::OWNERSHIP];
 	}

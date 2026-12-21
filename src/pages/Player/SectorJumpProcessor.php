@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Exceptions\PathNotFound;
 use Smr\Html\Submit;
 use Smr\MovementType;
@@ -24,6 +25,7 @@ class SectorJumpProcessor extends PlayerPageProcessor {
 		$this->actionCalculate = new Submit(self::ACTION, 'calculate');
 	}
 
+	#[Override]
 	public function build(Player $player): never {
 		$sector = $player->getSector();
 

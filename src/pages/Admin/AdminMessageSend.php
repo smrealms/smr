@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Game;
@@ -20,6 +21,7 @@ class AdminMessageSend extends AccountPage {
 		private readonly int $sendPlayerID = 0,
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$template->pageTopic = 'Send Admin Message';
 

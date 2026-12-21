@@ -3,6 +3,7 @@
 namespace Smr\Pages\Admin\UniGen;
 
 use DateTime;
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Epoch;
@@ -12,6 +13,7 @@ use Smr\Request;
 
 class CreateGameProcessor extends AccountPageProcessor {
 
+	#[Override]
 	public function build(Account $account): never {
 		$db = Database::getInstance();
 

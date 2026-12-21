@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Exceptions\PathNotFound;
 use Smr\Exceptions\SectorNotFound;
 use Smr\Page\PlayerPageProcessor;
@@ -17,6 +18,7 @@ class PlotCourseConventionalProcessor extends PlayerPageProcessor {
 		private readonly ?int $to = null,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$start = $this->from ?? Request::getInt('from');
 		$target = $this->to ?? Request::getInt('to');

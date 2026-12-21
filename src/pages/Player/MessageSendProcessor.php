@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Database;
 use Smr\Html\Submit;
 use Smr\Page\PlayerPageProcessor;
@@ -23,6 +24,7 @@ class MessageSendProcessor extends PlayerPageProcessor {
 		$this->actionPreview = new Submit(self::ACTION, 'preview');
 	}
 
+	#[Override]
 	public function build(Player $player): never {
 		$message = htmlentities(Request::get('message'), ENT_COMPAT, 'utf-8');
 

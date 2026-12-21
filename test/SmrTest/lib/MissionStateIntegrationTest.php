@@ -2,6 +2,7 @@
 
 namespace SmrTest\lib;
 
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Smr\MissionState;
 use SmrTest\BaseIntegrationSpec;
@@ -11,11 +12,13 @@ use SmrTest\Fakes\PlayerFake;
 #[CoversClass(MissionState::class)]
 class MissionStateIntegrationTest extends BaseIntegrationSpec {
 
+	#[Override]
 	protected function setUp(): void {
 		// Start each test with an empty cache
 		MissionState::clearCache();
 	}
 
+	#[Override]
 	protected function tearDown(): void {
 		MissionState::clearCache();
 	}

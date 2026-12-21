@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\GalacticPost;
 
+use Override;
 use Smr\Database;
 use Smr\Menu;
 use Smr\Page\PlayerPage;
@@ -14,6 +15,7 @@ class PaperEdit extends PlayerPage {
 		private readonly int $paperID,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$template->pageTopic = 'Edit Paper';
 		Menu::galacticPost();

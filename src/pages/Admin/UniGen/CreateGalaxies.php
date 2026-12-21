@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin\UniGen;
 
+use Override;
 use Smr\Account;
 use Smr\Galaxy;
 use Smr\Game;
@@ -16,6 +17,7 @@ class CreateGalaxies extends AccountPage {
 		private readonly int $gameID,
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$session = Session::getInstance();
 		$numGals = $session->getRequestVarInt('num_gals', 12);

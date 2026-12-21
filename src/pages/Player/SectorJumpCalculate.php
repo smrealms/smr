@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Exceptions\PathNotFound;
 use Smr\Menu;
 use Smr\Page\PlayerPage;
@@ -15,6 +16,7 @@ class SectorJumpCalculate extends PlayerPage {
 		private readonly int $targetSectorID,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$template->pageTopic = 'Jump Drive';
 		Menu::navigation($player);

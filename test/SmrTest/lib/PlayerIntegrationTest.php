@@ -2,6 +2,7 @@
 
 namespace SmrTest\lib;
 
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Smr\Account;
@@ -19,12 +20,14 @@ class PlayerIntegrationTest extends BaseIntegrationSpec {
 
 	private static int $gameID = 42;
 
+	#[Override]
 	protected function tearDown(): void {
 		Account::clearCache();
 		Player::clearCache();
 		MissionState::clearCache();
 	}
 
+	#[Override]
 	public static function setUpBeforeClass(): void {
 		// Make objects that must be accessed statically (can't be mocked)
 		MissionState::clearCache();
@@ -32,6 +35,7 @@ class PlayerIntegrationTest extends BaseIntegrationSpec {
 		Game::createGame(self::$gameID)->setGameTypeID(Game::GAME_TYPE_DEFAULT);
 	}
 
+	#[Override]
 	public static function tearDownAfterClass(): void {
 		Game::clearCache();
 	}

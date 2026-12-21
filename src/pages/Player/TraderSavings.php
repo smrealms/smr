@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Database;
 use Smr\Lotto;
 use Smr\Menu;
@@ -14,6 +15,7 @@ class TraderSavings extends PlayerPage {
 
 	use ReusableTrait;
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$template->pageTopic = 'Savings';
 

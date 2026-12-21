@@ -16,6 +16,7 @@ use SmrTest\PHPStanExtensions\CallArgumentResolver;
 #[CoversClass(CallArgumentResolver::class)]
 class ArrayValuesAreColumnsRuleTest extends RuleTestCase {
 
+	#[Override]
 	protected function getRule(): Rule {
 		return self::getContainer()->getByType(ArrayValuesAreColumnsRule::class);
 	}

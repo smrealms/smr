@@ -3,6 +3,7 @@
 namespace Smr\Pages\Account;
 
 use Closure;
+use Override;
 use Smr\Account;
 use Smr\Alliance;
 use Smr\Database;
@@ -20,6 +21,7 @@ class GameStats extends AccountPage {
 		private readonly int $gameID,
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		//get game id
 		$gameID = $this->gameID;

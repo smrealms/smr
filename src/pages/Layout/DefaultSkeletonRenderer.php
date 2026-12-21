@@ -2,8 +2,11 @@
 
 namespace Smr\Pages\Layout;
 
+use Override;
+
 class DefaultSkeletonRenderer extends AbstractSkeletonRenderer {
 
+	#[Override]
 	public static function render(SkeletonData $data): void {
 		$timeDisplay = $data->timeDisplay;
 

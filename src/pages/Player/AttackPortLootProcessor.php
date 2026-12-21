@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
 use Smr\Request;
@@ -13,6 +14,7 @@ class AttackPortLootProcessor extends PlayerPageProcessor {
 		private readonly int $goodID,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$ship = $player->getShip();
 

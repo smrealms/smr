@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Headquarters;
 
+use Override;
 use Smr\Location;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Pages\Player\CurrentSector;
@@ -13,6 +14,7 @@ class GovernmentProcessor extends PlayerPageProcessor {
 		private readonly int $locationID,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		// Player has selected to become a deputy/smuggler
 		$location = Location::getLocation($player->getGameID(), $this->locationID);

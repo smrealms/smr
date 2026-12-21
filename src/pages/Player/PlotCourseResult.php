@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Menu;
 use Smr\Page\PlayerPage;
 use Smr\Path;
@@ -14,6 +15,7 @@ class PlotCourseResult extends PlayerPage {
 		private readonly Path $path,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$path = $this->path;
 		$fullPath = implode(' - ', $path->getPath());

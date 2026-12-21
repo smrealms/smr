@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\GalacticPost;
 
+use Override;
 use Smr\Database;
 use Smr\Menu;
 use Smr\Page\PlayerPage;
@@ -14,6 +15,7 @@ class PastEditionSelect extends PlayerPage {
 		private readonly int $gameID,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$template->pageTopic = 'Past <i>Galactic Post</i> Editions';
 		Menu::galacticPost();

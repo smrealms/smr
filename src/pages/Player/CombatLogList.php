@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\CombatLogType;
 use Smr\Database;
 use Smr\Globals;
@@ -20,6 +21,7 @@ class CombatLogList extends PlayerPage {
 		private readonly ?string $message = null,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$db = Database::getInstance();
 

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Changelog;
 use Smr\Page\AccountPage;
@@ -17,6 +18,7 @@ class ChangelogAdd extends AccountPage {
 		private readonly string $affectedDb = '',
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$template->pageTopic = 'Change Log';
 

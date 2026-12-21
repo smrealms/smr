@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin\UniGen;
 
+use Override;
 use Smr\Account;
 use Smr\Location;
 use Smr\Page\AccountPageProcessor;
@@ -15,6 +16,7 @@ class DragLocationProcessor extends AccountPageProcessor {
 		private readonly EditGalaxy $returnTo,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		// Move a location from one sector to another
 		$targetSectorID = Request::getInt('TargetSectorID');

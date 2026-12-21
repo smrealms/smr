@@ -4,6 +4,7 @@ namespace Smr;
 
 use Exception;
 use Generator;
+use Override;
 use Smr\Combat\CombatantInterface;
 use Smr\Combat\NormalCombatantInterface;
 use Smr\Combat\NormalCombatantRatings;
@@ -747,10 +748,12 @@ class Port implements NormalCombatantInterface {
 		return '<span style="color:yellow;font-variant:small-caps">Port ' . $this->getSectorID() . '</span>';
 	}
 
+	#[Override]
 	public function getCombatName(): string {
 		return $this->getDisplayName();
 	}
 
+	#[Override]
 	public function getCombatID(): int {
 		return $this->sectorID;
 	}
@@ -910,6 +913,7 @@ class Port implements NormalCombatantInterface {
 		return $this->sectorID;
 	}
 
+	#[Override]
 	public function getSector(): Sector {
 		return Sector::getSector($this->getGameID(), $this->getSectorID());
 	}
@@ -923,6 +927,7 @@ class Port implements NormalCombatantInterface {
 		$this->cacheIsValid = false;
 	}
 
+	#[Override]
 	public function getLevel(): int {
 		return $this->level;
 	}
@@ -941,10 +946,12 @@ class Port implements NormalCombatantInterface {
 		return self::getMaxLevelByGame($this->gameID);
 	}
 
+	#[Override]
 	public function getShields(): int {
 		return $this->shields;
 	}
 
+	#[Override]
 	public function getMaxShields(): int {
 		return max($this->getShields(), $this->getRestockDefenses()[0]);
 	}
@@ -953,22 +960,27 @@ class Port implements NormalCombatantInterface {
 		return ($this->getShields() > 0);
 	}
 
+	#[Override]
 	public function getCDs(): int {
 		return $this->combatDrones;
 	}
 
+	#[Override]
 	public function getMaxCDs(): int {
 		return max($this->getCDs(), $this->getRestockDefenses()[1]);
 	}
 
+	#[Override]
 	public function hasCDs(): bool {
 		return ($this->getCDs() > 0);
 	}
 
+	#[Override]
 	public function getArmour(): int {
 		return $this->armour;
 	}
 
+	#[Override]
 	public function getMaxArmour(): int {
 		return max($this->getArmour(), $this->getRestockDefenses()[0]);
 	}
@@ -989,6 +1001,7 @@ class Port implements NormalCombatantInterface {
 		return $this->upgrade;
 	}
 
+	#[Override]
 	public function getNumWeapons(): int {
 		return $this->getLevel() + 3;
 	}
@@ -996,6 +1009,7 @@ class Port implements NormalCombatantInterface {
 	/**
 	 * @return array<int, Weapon>
 	 */
+	#[Override]
 	public function getWeapons(): array {
 		$portTurret = Weapon::getWeapon(WEAPON_PORT_TURRET);
 		return array_fill(0, $this->getNumWeapons(), $portTurret);
@@ -1064,6 +1078,7 @@ class Port implements NormalCombatantInterface {
 		$this->setShields($this->getShields() - $number);
 	}
 
+	#[Override]
 	public function decreaseCDs(int $number): void {
 		$this->setCDs($this->getCDs() - $number);
 	}
@@ -1402,14 +1417,17 @@ class Port implements NormalCombatantInterface {
 		);
 	}
 
+	#[Override]
 	public function isDestroyed(): bool {
 		return $this->isBusted();
 	}
 
+	#[Override]
 	public function createCombatDrones(): CombatDrones {
 		return new CombatDrones($this->getCDs(), true);
 	}
 
+	#[Override]
 	public function takeDamage(WeaponDamage $damage): NormalTakenDamage {
 		$alreadyDead = $this->isBusted();
 		$shieldDamage = 0;
@@ -1581,6 +1599,7 @@ class Port implements NormalCombatantInterface {
 		return $this->getGame()->canDestroyPorts() && ($this->getLevel() === 1);
 	}
 
+	#[Override]
 	public function killBy(CombatantInterface $killer): PortDestroyedByPlayer {
 		$killingShip = $killer;
 		$killer = $killer->getPlayer(); // credit the ship pilot
@@ -1612,6 +1631,7 @@ class Port implements NormalCombatantInterface {
 		return new PortDestroyedByPlayer($this, $killingShip);
 	}
 
+	#[Override]
 	public function reduceDamageDoneDCS(): float {
 		return DCS_PORT_DAMAGE_DECIMAL_PERCENT;
 	}

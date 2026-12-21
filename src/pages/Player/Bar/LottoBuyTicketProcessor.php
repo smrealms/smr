@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Bar;
 
+use Override;
 use Smr\Database;
 use Smr\Epoch;
 use Smr\Lotto;
@@ -14,6 +15,7 @@ class LottoBuyTicketProcessor extends PlayerPageProcessor {
 		private readonly int $locationID,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$db = Database::getInstance();
 

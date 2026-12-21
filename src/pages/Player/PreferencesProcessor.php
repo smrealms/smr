@@ -3,6 +3,7 @@
 namespace Smr\Pages\Player;
 
 use Exception;
+use Override;
 use Smr\Database;
 use Smr\Epoch;
 use Smr\Html\Submit;
@@ -27,6 +28,7 @@ class PreferencesProcessor extends PlayerPageProcessor {
 		$this->actionPlayerRace = new Submit(self::ACTION, 'player_race');
 	}
 
+	#[Override]
 	public function build(Player $player): never {
 		$db = Database::getInstance();
 		$account = $player->getAccount();

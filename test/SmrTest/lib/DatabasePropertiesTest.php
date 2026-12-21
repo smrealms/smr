@@ -3,6 +3,7 @@
 namespace SmrTest\lib;
 
 use Exception;
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
@@ -37,6 +38,7 @@ class DatabasePropertiesTest extends TestCase {
 		}
 	}
 
+	#[Override]
 	protected function setUp(): void {
 		// Store original environment (not protected by @backupGlobals!)
 		foreach (array_keys(self::TEST_ENV) as $name) {
@@ -48,6 +50,7 @@ class DatabasePropertiesTest extends TestCase {
 		}
 	}
 
+	#[Override]
 	protected function tearDown(): void {
 		// Remove test file
 		if (file_exists(self::MYSQL_PASSWORD_FILE)) {

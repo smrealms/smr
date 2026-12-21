@@ -2,10 +2,12 @@
 
 namespace Smr\Pages\Layout;
 
+use Override;
 use Smr\Globals;
 
 class Freon22SkeletonRenderer extends AbstractSkeletonRenderer {
 
+	#[Override]
 	public static function render(SkeletonData $data): void {
 		$timeDisplay = $data->timeDisplay;
 

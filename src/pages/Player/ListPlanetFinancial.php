@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Database;
 use Smr\Menu;
 use Smr\Page\PlayerPage;
@@ -17,6 +18,7 @@ class ListPlanetFinancial extends PlayerPage {
 		private readonly int $allianceID,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		Menu::planetList($this->allianceID, 1);
 

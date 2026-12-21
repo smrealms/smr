@@ -2,12 +2,14 @@
 
 namespace Smr\Pages\Account;
 
+use Override;
 use Smr\Account;
 use Smr\Page\AccountPage;
 use Smr\Template;
 
 class ReopenAccount extends AccountPage {
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		// This page should only be accessed by players whose accounts
 		// have been closed at their own request.

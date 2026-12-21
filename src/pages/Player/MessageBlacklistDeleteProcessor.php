@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Database;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
@@ -9,6 +10,7 @@ use Smr\Request;
 
 class MessageBlacklistDeleteProcessor extends PlayerPageProcessor {
 
+	#[Override]
 	public function build(Player $player): never {
 		$entry_ids = Request::getIntArray('entry_ids', []);
 		if (count($entry_ids) === 0) {

@@ -3,6 +3,7 @@
 namespace Smr\Pages\Admin\UniGen;
 
 use Exception;
+use Override;
 use Smr\Account;
 use Smr\Galaxy;
 use Smr\Location;
@@ -18,6 +19,7 @@ class CreateGalaxiesAutoProcessor extends AccountPageProcessor {
 		private readonly int $gameId,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		// Prepare locations
 		//***********************************

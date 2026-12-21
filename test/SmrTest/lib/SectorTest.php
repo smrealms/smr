@@ -3,6 +3,7 @@
 namespace SmrTest\lib;
 
 use Exception;
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Smr\Sector;
@@ -10,6 +11,7 @@ use Smr\Sector;
 #[CoversClass(Sector::class)]
 class SectorTest extends TestCase {
 
+	#[Override]
 	protected function setUp(): void {
 		Sector::clearCache();
 	}

@@ -3,6 +3,7 @@
 namespace SmrTest\lib;
 
 use DOMDocument;
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Smr\TradeGood;
@@ -12,6 +13,7 @@ class TradeGoodTest extends TestCase {
 
 	private static bool $original_libxml_use_internal_errors;
 
+	#[Override]
 	public static function setUpBeforeClass(): void {
 		// Make sure cache is clear so we can cover the cache population code
 		TradeGood::clearCache();
@@ -21,6 +23,7 @@ class TradeGoodTest extends TestCase {
 		libxml_clear_errors();
 	}
 
+	#[Override]
 	public static function tearDownAfterClass(): void {
 		// Restore the original libxml state
 		libxml_use_internal_errors(self::$original_libxml_use_internal_errors);

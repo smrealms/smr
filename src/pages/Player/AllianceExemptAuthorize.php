@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Database;
 use Smr\Menu;
 use Smr\Page\PlayerPage;
@@ -11,6 +12,7 @@ use Smr\Template;
 
 class AllianceExemptAuthorize extends PlayerPage {
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$alliance = $player->getAlliance();
 

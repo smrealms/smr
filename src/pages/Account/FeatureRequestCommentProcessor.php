@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Account;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Epoch;
@@ -15,6 +16,7 @@ class FeatureRequestCommentProcessor extends AccountPageProcessor {
 		private readonly FeatureRequestComments $previousPage,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		$comment = Request::get('comment');
 		if ($comment === '') {

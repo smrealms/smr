@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\GalacticPost;
 
+use Override;
 use Smr\Database;
 use Smr\Menu;
 use Smr\Page\PlayerPage;
@@ -15,6 +16,7 @@ class ArticleView extends PlayerPage {
 		private readonly bool $addedToNews = false,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$db = Database::getInstance();
 

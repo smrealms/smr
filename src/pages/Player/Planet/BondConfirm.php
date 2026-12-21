@@ -2,11 +2,13 @@
 
 namespace Smr\Pages\Player\Planet;
 
+use Override;
 use Smr\Player;
 use Smr\Template;
 
 class BondConfirm extends PlanetPage {
 
+	#[Override]
 	protected function buildPlanetPage(Player $player, Template $template): void {
 		$planet = $player->getSectorPlanet();
 

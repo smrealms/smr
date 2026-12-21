@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Account;
 
+use Override;
 use Smr\Account;
 use Smr\Exceptions\PlayerNotFound;
 use Smr\Game;
@@ -29,6 +30,7 @@ class HallOfFamePersonal extends AccountPage {
 		return new self($this->hofAccountID, $this->gameID, $viewType);
 	}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$account_id = $this->hofAccountID;
 		$game_id = $this->gameID;

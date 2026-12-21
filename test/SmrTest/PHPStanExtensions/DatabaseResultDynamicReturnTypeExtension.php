@@ -3,6 +3,7 @@
 namespace SmrTest\PHPStanExtensions;
 
 use Generator;
+use Override;
 use PhpParser\Node\Expr\MethodCall;
 use PHPStan\Analyser\Scope;
 use PHPStan\DependencyInjection\AutowiredService;
@@ -26,14 +27,17 @@ use staabm\PHPStanDba\DoctrineReflection\DoctrineReflection;
 #[AutowiredService]
 class DatabaseResultDynamicReturnTypeExtension implements DynamicMethodReturnTypeExtension {
 
+	#[Override]
 	public function getClass(): string {
 		return DatabaseResult::class;
 	}
 
+	#[Override]
 	public function isMethodSupported(MethodReflection $methodReflection): bool {
 		return in_array($methodReflection->getName(), ['record', 'records'], true);
 	}
 
+	#[Override]
 	public function getTypeFromMethodCall(
 		MethodReflection $methodReflection,
 		MethodCall $methodCall,

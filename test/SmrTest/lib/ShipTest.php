@@ -3,6 +3,7 @@
 namespace SmrTest\lib;
 
 use Exception;
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\TestWith;
@@ -32,6 +33,7 @@ class ShipTest extends TestCase {
 
 	private Player&Stub $player; // will be mocked
 
+	#[Override]
 	protected function setUp(): void {
 		// Create mock player that will be needed to create any ship
 		$this->player = $this->createStub(Player::class);
@@ -47,6 +49,7 @@ class ShipTest extends TestCase {
 			->willReturn(SHIP_TYPE_DEMONICA);
 	}
 
+	#[Override]
 	protected function tearDown(): void {
 		// Reset Globals::$RACE_RELATIONS due to test_shootPort
 		$raceRelations = new ReflectionProperty(Globals::class, 'RACE_RELATIONS');

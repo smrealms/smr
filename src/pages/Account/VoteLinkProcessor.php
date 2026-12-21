@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Account;
 
+use Override;
 use Smr\Account;
 use Smr\Page\AccountPageProcessor;
 use Smr\Page\Page;
@@ -14,6 +15,7 @@ class VoteLinkProcessor extends AccountPageProcessor {
 		private readonly VoteSite $voteSite,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		$voteLink = new VoteLink($this->voteSite, $account->getAccountID());
 		$voteLink->setClicked();

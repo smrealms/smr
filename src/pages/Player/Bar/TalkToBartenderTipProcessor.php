@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Bar;
 
+use Override;
 use Smr\EnhancedWeaponEvent;
 use Smr\Galaxy;
 use Smr\Globals;
@@ -15,6 +16,7 @@ class TalkToBartenderTipProcessor extends PlayerPageProcessor {
 		private readonly int $locationID,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$event = EnhancedWeaponEvent::getLatestEvent($player->getGameID());
 		$cost = $event->getWeapon()->getCost();

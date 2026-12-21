@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Messages;
 use Smr\Page\AccountPage;
@@ -18,6 +19,7 @@ class MessageBoxReply extends AccountPage {
 		private readonly int $rewardCredits = 0,
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$boxName = Messages::getAdminBoxNames()[$this->boxTypeID];
 		$template->pageTopic = 'Reply To ' . $boxName;

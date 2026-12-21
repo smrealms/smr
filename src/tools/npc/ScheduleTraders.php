@@ -2,6 +2,7 @@
 
 namespace Smr\Npc;
 
+use Override;
 use Smr\Database;
 use Smr\Player;
 
@@ -10,6 +11,7 @@ class ScheduleTraders implements ScheduleInterface {
 	private const int INTERVAL_SECONDS = 3600; // 1 hour
 	protected const ?int MAX_CONCURRENT = 2;
 
+	#[Override]
 	public function nextDelaySeconds(): float {
 		// Realign each timer to the interval so players can plan around dispatch times.
 		$delay = self::INTERVAL_SECONDS - time() % self::INTERVAL_SECONDS;
@@ -17,14 +19,17 @@ class ScheduleTraders implements ScheduleInterface {
 		return $delay;
 	}
 
+	#[Override]
 	public function type(): NpcType {
 		return NpcType::Trader;
 	}
 
+	#[Override]
 	public function maxConcurrent(): ?int {
 		return static::MAX_CONCURRENT;
 	}
 
+	#[Override]
 	public function selectCandidates(): iterable {
 		// Order by the last turn update as a proxy for available turns.
 		$now = time();

@@ -2,6 +2,7 @@
 
 namespace SmrTest\lib;
 
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Smr\Epoch;
 use Smr\Game;
@@ -12,6 +13,7 @@ use SmrTest\BaseIntegrationSpec;
 #[CoversClass(Game::class)]
 class GameIntegrationTest extends BaseIntegrationSpec {
 
+	#[Override]
 	protected function tearDown(): void {
 		Game::clearCache();
 	}

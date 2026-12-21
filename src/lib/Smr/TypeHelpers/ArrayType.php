@@ -2,6 +2,8 @@
 
 namespace Smr\TypeHelpers;
 
+use Override;
+
 /**
  * @template-covariant TKey of array-key = array-key
  * @template-covariant TValue = mixed
@@ -18,6 +20,7 @@ final class ArrayType extends Type {
 		private readonly ?Type $keyType = null,
 	) {}
 
+	#[Override]
 	public function accepts(mixed $value): bool {
 		if (!is_array($value)) {
 			return false;
@@ -31,6 +34,7 @@ final class ArrayType extends Type {
 		);
 	}
 
+	#[Override]
 	public function name(): string {
 		if ($this->keyType === null && $this->valueType === null) {
 			return 'array';

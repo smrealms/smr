@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin\UniGen;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Exceptions\GalaxyNotFound;
@@ -43,6 +44,7 @@ class EditGalaxy extends AccountPage {
 		return $clone;
 	}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$this->gameID ??= Request::getInt('game_id');
 		$this->galaxyID ??= Request::getInt('gal_on', 1);

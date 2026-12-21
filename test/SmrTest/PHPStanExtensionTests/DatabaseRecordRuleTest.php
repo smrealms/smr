@@ -16,6 +16,7 @@ use SmrTest\PHPStanExtensions\DatabaseRecordTypeResolver;
 #[CoversClass(DatabaseRecordTypeResolver::class)]
 class DatabaseRecordRuleTest extends RuleTestCase {
 
+	#[Override]
 	protected function getRule(): Rule {
 		return self::getContainer()->getByType(DatabaseRecordRule::class);
 	}

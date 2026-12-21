@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\GalacticPost;
 
+use Override;
 use Smr\Database;
 use Smr\Epoch;
 use Smr\Page\PlayerPageProcessor;
@@ -13,6 +14,7 @@ class ArticleAddToNewsProcessor extends PlayerPageProcessor {
 		private readonly int $articleID,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$db = Database::getInstance();
 		$dbResult = $db->select(

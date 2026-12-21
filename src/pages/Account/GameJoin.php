@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Account;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Epoch;
@@ -17,6 +18,7 @@ class GameJoin extends AccountPage {
 		private readonly int $gameID,
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$game = Game::getGame($this->gameID);
 

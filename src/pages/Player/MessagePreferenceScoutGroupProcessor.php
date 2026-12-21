@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Html\Submit;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
@@ -25,6 +26,7 @@ class MessagePreferenceScoutGroupProcessor extends PlayerPageProcessor {
 		$this->actionScoutGroup = $groupScouts;
 	}
 
+	#[Override]
 	public function build(Player $player): never {
 		$groupType = ScoutMessageGroupType::from(Request::get(self::ACTION));
 		$player->setScoutMessageGroupType($groupType);

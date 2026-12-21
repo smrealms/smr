@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Exceptions\PlayerNotFound;
@@ -15,6 +16,7 @@ class ChatSharing extends PlayerPage {
 		private readonly ?string $message = null,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$template->pageTopic = 'Chat Sharing Settings';
 

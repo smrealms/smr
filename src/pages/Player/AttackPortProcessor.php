@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Combat\NormalDamageTeamResultsResolver;
 use Smr\Combat\Results\Combatant\PortAttackerCombatResults;
 use Smr\Combat\Results\Full\PortFullCombatResults;
@@ -13,6 +14,7 @@ use Smr\SectorLock;
 
 class AttackPortProcessor extends PlayerPageProcessor {
 
+	#[Override]
 	public function build(Player $player): never {
 		$account = $player->getAccount();
 		$ship = $player->getShip();

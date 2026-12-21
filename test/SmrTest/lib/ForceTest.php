@@ -2,6 +2,7 @@
 
 namespace SmrTest\lib;
 
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\TestWith;
@@ -19,6 +20,7 @@ class ForceTest extends TestCase {
 
 	private Force $force;
 
+	#[Override]
 	protected function setUp(): void {
 		// Create an arbitrary empty force (we avoid using `getForce` for now
 		// because of the call to the complicated function `tidyUpForces`).

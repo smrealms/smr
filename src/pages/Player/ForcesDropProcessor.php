@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Force;
 use Smr\Globals;
 use Smr\Page\PlayerPageProcessor;
@@ -21,6 +22,7 @@ class ForcesDropProcessor extends PlayerPageProcessor {
 		private readonly ?string $referrer = null,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$ship = $player->getShip();
 

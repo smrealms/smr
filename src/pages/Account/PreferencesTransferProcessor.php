@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Account;
 
+use Override;
 use Smr\Account;
 use Smr\Page\AccountPageProcessor;
 
@@ -12,6 +13,7 @@ class PreferencesTransferProcessor extends AccountPageProcessor {
 		private readonly int $accountID,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		// take from us
 		$account->decreaseSmrCredits($this->amount);

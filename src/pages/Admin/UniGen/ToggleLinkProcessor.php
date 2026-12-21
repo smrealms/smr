@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin\UniGen;
 
+use Override;
 use Smr\Account;
 use Smr\Page\AccountPageProcessor;
 use Smr\Request;
@@ -14,6 +15,7 @@ class ToggleLinkProcessor extends AccountPageProcessor {
 		private readonly EditGalaxy $returnTo,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		$linkSector = Sector::getSector($this->gameID, Request::getInt('SectorID'));
 		$linkSector->toggleLink(Request::get('Dir'));

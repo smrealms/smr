@@ -3,6 +3,7 @@
 namespace Smr\Pages\Player;
 
 use Exception;
+use Override;
 use Smr\HardwareType;
 use Smr\Html\Submit;
 use Smr\Page\PlayerPageProcessor;
@@ -24,6 +25,7 @@ class ShopHardwareProcessor extends PlayerPageProcessor {
 		$this->actionSell = new Submit(self::ACTION, 'Sell');
 	}
 
+	#[Override]
 	public function build(Player $player): never {
 		$ship = $player->getShip();
 

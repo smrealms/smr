@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Alliance;
 use Smr\Menu;
 use Smr\Page\PlayerPage;
@@ -18,6 +19,7 @@ class AllianceBroadcast extends PlayerPage {
 		private readonly ?string $preview = null,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$alliance = Alliance::getAlliance($this->allianceID, $player->getGameID());
 		$template->pageTopic = $alliance->getAllianceDisplayName(false, true);

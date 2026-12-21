@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Page\AccountPage;
 use Smr\Template;
@@ -12,6 +13,7 @@ class AnnouncementCreate extends AccountPage {
 		private readonly ?string $preview = null,
 	) {}
 
+	#[Override]
 	public function build(Account $account, Template $template): void {
 		$template->pageTopic = 'Create Announcement';
 		$template->pageRenderer = fn() => AnnouncementCreateRenderer::render(

@@ -3,6 +3,7 @@
 namespace Smr\Pages\Player\Headquarters;
 
 use Exception;
+use Override;
 use Smr\BountyType;
 use Smr\Location;
 use Smr\Page\PlayerPageProcessor;
@@ -17,6 +18,7 @@ class BountyPlaceConfirmProcessor extends PlayerPageProcessor {
 		private readonly int $smrCredits,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		if (!$player->getSector()->hasLocation($this->locationID)) {
 			create_error('That location does not exist in this sector');

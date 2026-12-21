@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\BountyType;
 use Smr\Menu;
 use Smr\Page\PlayerPage;
@@ -12,6 +13,7 @@ use Smr\Template;
 class TraderBounties extends PlayerPage {
 
 	use ReusableTrait;
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$template->pageTopic = 'Bounties';
 

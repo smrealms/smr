@@ -3,6 +3,7 @@
 namespace Smr\Pages\Account;
 
 use Exception;
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Html\Submit;
@@ -32,6 +33,7 @@ class NewsReadAdvancedProcessor extends AccountPageProcessor {
 		$this->actionSearchAlliances = new Submit(self::ACTION, self::ACTION_ALLIANCES);
 	}
 
+	#[Override]
 	public function build(Account $account): never {
 		$submit = Request::get(self::ACTION);
 

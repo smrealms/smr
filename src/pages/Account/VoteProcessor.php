@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Account;
 
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Page\AccountPageProcessor;
@@ -15,6 +16,7 @@ class VoteProcessor extends AccountPageProcessor {
 		private readonly Page $targetPage,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		if ($account->isNHL()) {
 			create_error('This account is not allowed to cast a vote!');

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use PHPMailer\PHPMailer\PHPMailer;
 use Smr\Account;
 use Smr\Database;
@@ -15,6 +16,7 @@ class NewsletterSendProcessor extends AccountPageProcessor {
 		private readonly string $newsletterText,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		// mailer
 		$mail = setupMailer();

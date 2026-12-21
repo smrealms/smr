@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Alliance;
 use Smr\Database;
 use Smr\Epoch;
@@ -28,6 +29,7 @@ class AllianceMessageBoardView extends PlayerPage {
 		public ?string $preview = null,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$allianceID = $this->allianceID;
 

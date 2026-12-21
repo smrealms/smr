@@ -3,6 +3,7 @@
 namespace SmrTest\lib;
 
 use Exception;
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Smr\Container\DiContainer;
@@ -11,6 +12,7 @@ use Smr\Epoch;
 #[CoversClass(Epoch::class)]
 class EpochTest extends TestCase {
 
+	#[Override]
 	protected function tearDown(): void {
 		// Reset the DI container to avoid contaminating other tests
 		DiContainer::initialize(false);

@@ -4,6 +4,7 @@ namespace Smr\SocialLogin;
 
 use Abraham\TwitterOAuth\TwitterOAuth;
 use Exception;
+use Override;
 use Smr\ArrayValue;
 use Smr\Exceptions\UserError;
 use Smr\Request;
@@ -11,6 +12,7 @@ use Smr\TypeHelpers\Type;
 
 class Twitter extends SocialLogin {
 
+	#[Override]
 	public static function getLoginType(): string {
 		return 'Twitter';
 	}
@@ -27,6 +29,7 @@ class Twitter extends SocialLogin {
 		);
 	}
 
+	#[Override]
 	public function getLoginUrl(): string {
 		if (TWITTER_CONSUMER_KEY === '') {
 			// No twitter app specified. Continuing would throw an exception.
@@ -39,6 +42,7 @@ class Twitter extends SocialLogin {
 		return $auth->url('oauth/authenticate', $this->getSessionToken());
 	}
 
+	#[Override]
 	public function login(): SocialIdentity {
 		$token = $this->getSessionToken();
 		if ($token['oauth_token'] !== Request::get('oauth_token')) {

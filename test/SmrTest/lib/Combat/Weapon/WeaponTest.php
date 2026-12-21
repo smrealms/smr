@@ -2,6 +2,7 @@
 
 namespace SmrTest\lib\Combat\Weapon;
 
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
@@ -187,14 +188,17 @@ class WeaponTest extends TestCase {
 		return new class ($isTurret) extends Weapon {
 			public function __construct(private readonly bool $isTurret) {}
 
+			#[Override]
 			public function getBaseAccuracy(): int {
 				return 60;
 			}
 
+			#[Override]
 			public function getWeaponTypeID(): int {
 				return $this->isTurret ? WEAPON_PLANET_TURRET : 0;
 			}
 
+			#[Override]
 			public function getDamage(): WeaponDamage {
 				return new WeaponDamage(shieldDamage: 11, armourDamage: 9, damageRollover: false);
 			}

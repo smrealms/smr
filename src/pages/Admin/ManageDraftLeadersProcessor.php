@@ -3,6 +3,7 @@
 namespace Smr\Pages\Admin;
 
 use Exception;
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Exceptions\PlayerNotFound;
@@ -25,6 +26,7 @@ class ManageDraftLeadersProcessor extends AccountPageProcessor {
 		$this->actionRemove = new Submit(self::ACTION, 'Remove');
 	}
 
+	#[Override]
 	public function build(Account $account): never {
 		$db = Database::getInstance();
 

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Menu;
 use Smr\Page\PlayerPage;
 use Smr\Player;
@@ -9,6 +10,7 @@ use Smr\Template;
 
 class AllianceLeaveConfirm extends PlayerPage {
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$alliance = $player->getAlliance();
 

@@ -3,6 +3,7 @@
 namespace Smr\Pages\Admin;
 
 use Exception;
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Game;
@@ -14,6 +15,7 @@ class GameDeleteProcessor extends AccountPageProcessor {
 		private readonly int $deleteGameID,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		$game = Game::getGame($this->deleteGameID);
 		if ($game->isEnabled()) {

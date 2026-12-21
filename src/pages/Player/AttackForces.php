@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Combat\Results\Full\ForceFullCombatResults;
 use Smr\Force;
 use Smr\Page\PlayerPage;
@@ -19,6 +20,7 @@ class AttackForces extends PlayerPage {
 		$this->skipRedirect = $playerDied;
 	}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		if ($this->ownerPlayerID > 0) {
 			$target = Force::getForce($player->getGameID(), $player->getSectorID(), $this->ownerPlayerID);

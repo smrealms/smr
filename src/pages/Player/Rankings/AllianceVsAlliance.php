@@ -3,6 +3,7 @@
 namespace Smr\Pages\Player\Rankings;
 
 use Exception;
+use Override;
 use Smr\Alliance;
 use Smr\Database;
 use Smr\Menu;
@@ -23,6 +24,7 @@ class AllianceVsAlliance extends PlayerPage {
 		private ?array $versusAllianceIDs = null,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$template->pageTopic = 'Alliance VS Alliance Rankings';
 

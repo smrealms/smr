@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Combat\Results\Full\PortFullCombatResults;
 use Smr\Page\PlayerPage;
 use Smr\Player;
@@ -19,6 +20,7 @@ class AttackPort extends PlayerPage {
 		$this->skipRedirect = $playerDied;
 	}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		// Either player or port may no longer be in sector
 		$sector = Sector::getSector($player->getGameID(), $this->sectorID);

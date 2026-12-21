@@ -3,6 +3,7 @@
 namespace Smr;
 
 use Exception;
+use Override;
 use Smr\Combat\CombatantInterface;
 use Smr\Combat\ForceCombatantInterface;
 use Smr\Combat\Results\Combatant\ForceCombatResults;
@@ -199,6 +200,7 @@ class Force implements ForceCombatantInterface {
 		return $this->getMines() >= self::MAX_MINES;
 	}
 
+	#[Override]
 	public function hasCDs(): bool {
 		return $this->getCDs() > 0;
 	}
@@ -211,6 +213,7 @@ class Force implements ForceCombatantInterface {
 		return $this->getMines() > 0;
 	}
 
+	#[Override]
 	public function getCDs(): int {
 		return $this->combatDrones;
 	}
@@ -251,6 +254,7 @@ class Force implements ForceCombatantInterface {
 		$this->setMines($this->getMines() - $amount);
 	}
 
+	#[Override]
 	public function decreaseCDs(int $amount): void {
 		if ($amount < 0) {
 			throw new Exception('Cannot take negative CDs.');
@@ -385,6 +389,7 @@ class Force implements ForceCombatantInterface {
 		return $this->gameID;
 	}
 
+	#[Override]
 	public function getSector(): Sector {
 		return Sector::getSector($this->getGameID(), $this->getSectorID());
 	}
@@ -545,6 +550,7 @@ class Force implements ForceCombatantInterface {
 		return new ForceCombatResults($results, deadBeforeShot: false, forceDestroyed: !$this->exists());
 	}
 
+	#[Override]
 	public function takeDamage(WeaponDamage $damage): ForceTakenDamage {
 		$alreadyDead = !$this->exists();
 		$numMines = 0;
@@ -616,22 +622,27 @@ class Force implements ForceCombatantInterface {
 		return $numSDs;
 	}
 
+	#[Override]
 	public function killBy(CombatantInterface $killer): ForcesDestroyedByPlayer {
 		return new ForcesDestroyedByPlayer($this, $killer);
 	}
 
+	#[Override]
 	public function reduceDamageDoneDCS(): float {
 		return DCS_FORCE_DAMAGE_DECIMAL_PERCENT;
 	}
 
+	#[Override]
 	public function getCombatID(): int {
 		return $this->ownerPlayerID;
 	}
 
+	#[Override]
 	public function getCombatName(): string {
 		return 'forces'; // unused, should not matter
 	}
 
+	#[Override]
 	public function getLevel(): int {
 		return 1; // unused, should not matter
 	}

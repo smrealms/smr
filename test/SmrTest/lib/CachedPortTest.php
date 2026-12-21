@@ -2,6 +2,7 @@
 
 namespace SmrTest\lib;
 
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Smr\Container\DiContainer;
 use Smr\Epoch;
@@ -12,6 +13,7 @@ use SmrTest\BaseIntegrationSpec;
 #[CoversClass(Port::class)]
 class CachedPortTest extends BaseIntegrationSpec {
 
+	#[Override]
 	protected function tearDown(): void {
 		Port::clearCache();
 		// Reset the DI container to avoid contaminating other tests

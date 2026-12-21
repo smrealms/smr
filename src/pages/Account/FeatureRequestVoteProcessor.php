@@ -3,6 +3,7 @@
 namespace Smr\Pages\Account;
 
 use Exception;
+use Override;
 use Smr\Account;
 use Smr\Database;
 use Smr\Epoch;
@@ -24,6 +25,7 @@ class FeatureRequestVoteProcessor extends AccountPageProcessor {
 		$this->actionVote = new Submit(self::ACTION, 'Vote');
 	}
 
+	#[Override]
 	public function build(Account $account): never {
 		$db = Database::getInstance();
 

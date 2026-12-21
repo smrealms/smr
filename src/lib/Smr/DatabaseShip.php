@@ -2,6 +2,7 @@
 
 namespace Smr;
 
+use Override;
 use Smr\Combat\Weapon\Weapon;
 
 /**
@@ -49,6 +50,7 @@ class DatabaseShip extends Ship {
 		$this->loadIllusion();
 	}
 
+	#[Override]
 	public function update(): void {
 		$this->updateHardware();
 		$this->updateWeapons();
@@ -118,6 +120,7 @@ class DatabaseShip extends Ship {
 		$this->checkForExcessCargo();
 	}
 
+	#[Override]
 	public function updateCargo(): void {
 		if ($this->hasChangedCargo === false) {
 			return;

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Epoch;
 use Smr\Menu;
 use Smr\Page\PlayerPage;
@@ -13,6 +14,7 @@ class AllianceRemoveMember extends PlayerPage {
 
 	use ReusableTrait;
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$account = $player->getAccount();
 		$alliance = $player->getAlliance();

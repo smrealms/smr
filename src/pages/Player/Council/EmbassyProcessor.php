@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Council;
 
+use Override;
 use Smr\Council;
 use Smr\Database;
 use Smr\Epoch;
@@ -26,6 +27,7 @@ class EmbassyProcessor extends PlayerPageProcessor {
 		$this->actionWar = new Submit(self::ACTION, 'WAR');
 	}
 
+	#[Override]
 	public function build(Player $player): never {
 		if (!$player->isPresident()) {
 			create_error('Only the president can view the embassy.');

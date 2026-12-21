@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Epoch;
 use Smr\Force;
 use Smr\Page\PlayerPageProcessor;
@@ -12,6 +13,7 @@ class ForcesRefreshAllProcessor extends PlayerPageProcessor {
 
 	use ReusableTrait;
 
+	#[Override]
 	public function build(Player $player): never {
 		// Note: getSectorForces is cached and also called for sector display,
 		// so it saves time to call it here instead of a new query.

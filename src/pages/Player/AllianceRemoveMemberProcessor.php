@@ -3,6 +3,7 @@
 namespace Smr\Pages\Player;
 
 use Exception;
+use Override;
 use Smr\Game;
 use Smr\Page\PlayerPageProcessor;
 use Smr\Player;
@@ -10,6 +11,7 @@ use Smr\Request;
 
 class AllianceRemoveMemberProcessor extends PlayerPageProcessor {
 
+	#[Override]
 	public function build(Player $player): never {
 		$playerIDs = Request::getIntArray('player_id', []);
 

@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Admin;
 
+use Override;
 use Smr\Account;
 use Smr\Album;
 use Smr\Database;
@@ -15,6 +16,7 @@ class AlbumModerateProcessor extends AccountPageProcessor {
 		private readonly string $task,
 	) {}
 
+	#[Override]
 	public function build(Account $account): never {
 		$db = Database::getInstance();
 

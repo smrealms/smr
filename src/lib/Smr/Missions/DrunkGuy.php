@@ -2,6 +2,7 @@
 
 namespace Smr\Missions;
 
+use Override;
 use Smr\BarDrink;
 use Smr\Exceptions\MissionNotPossible;
 use Smr\Exceptions\MissionStepNotFound;
@@ -29,10 +30,12 @@ readonly class DrunkGuy extends Mission {
 	private int $hqSectorID;
 	private int $barSectorID;
 
+	#[Override]
 	public static function isAvailableToPlayer(Player $player): bool {
 		return $player->getSector()->hasX('Bar');
 	}
 
+	#[Override]
 	public function __construct(
 		Player $player,
 	) {
@@ -73,6 +76,7 @@ readonly class DrunkGuy extends Mission {
 		return $path->getEndSectorID();
 	}
 
+	#[Override]
 	public function getStep(int $step): MissionStep {
 		return match ($step) {
 			0 => new MissionStep(
@@ -104,6 +108,7 @@ readonly class DrunkGuy extends Mission {
 		};
 	}
 
+	#[Override]
 	public function reward(Player $player): string {
 		$credits = self::REWARD_CREDITS;
 		$player->increaseCredits($credits);

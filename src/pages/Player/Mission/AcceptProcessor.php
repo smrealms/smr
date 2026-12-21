@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Mission;
 
+use Override;
 use Smr\Mission;
 use Smr\MissionState;
 use Smr\Page\PlayerPageProcessor;
@@ -14,6 +15,7 @@ class AcceptProcessor extends PlayerPageProcessor {
 		private readonly Mission $mission,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		MissionState::addPlayerMission($player, $this->mission);
 

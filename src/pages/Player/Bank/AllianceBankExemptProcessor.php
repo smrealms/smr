@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Bank;
 
+use Override;
 use Smr\Database;
 use Smr\Page\Page;
 use Smr\Page\PlayerPageProcessor;
@@ -18,6 +19,7 @@ class AllianceBankExemptProcessor extends PlayerPageProcessor {
 		private readonly array $displayedTransactionIDs = [],
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$db = Database::getInstance();
 

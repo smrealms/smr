@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player;
 
+use Override;
 use Smr\Alliance;
 use Smr\Database;
 use Smr\Exceptions\PlayerNotFound;
@@ -21,6 +22,7 @@ class AllianceMessageBoard extends PlayerPage {
 		public ?bool $allianceEyesOnly = null,
 	) {}
 
+	#[Override]
 	public function build(Player $player, Template $template): void {
 		$db = Database::getInstance();
 

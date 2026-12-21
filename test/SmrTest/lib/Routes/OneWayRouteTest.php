@@ -2,6 +2,7 @@
 
 namespace SmrTest\lib\Routes;
 
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
@@ -13,6 +14,7 @@ class OneWayRouteTest extends TestCase {
 
 	private Path $path;
 
+	#[Override]
 	protected function setUp(): void {
 		$path = new Path(1);
 		$path->addLink(2);

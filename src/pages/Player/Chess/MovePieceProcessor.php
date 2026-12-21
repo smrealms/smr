@@ -2,6 +2,7 @@
 
 namespace Smr\Pages\Player\Chess;
 
+use Override;
 use Smr\Chess\ChessGame;
 use Smr\Chess\ChessPiece;
 use Smr\Chess\Loc;
@@ -16,6 +17,7 @@ class MovePieceProcessor extends PlayerPageProcessor {
 		private readonly int $chessGameID,
 	) {}
 
+	#[Override]
 	public function build(Player $player): never {
 		$chessGame = ChessGame::getChessGame($this->chessGameID);
 		$x = Request::getInt('x');

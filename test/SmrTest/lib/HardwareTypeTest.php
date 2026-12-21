@@ -2,6 +2,7 @@
 
 namespace SmrTest\lib;
 
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Smr\HardwareType;
@@ -9,6 +10,7 @@ use Smr\HardwareType;
 #[CoversClass(HardwareType::class)]
 class HardwareTypeTest extends TestCase {
 
+	#[Override]
 	public static function setUpBeforeClass(): void {
 		// Make sure cache is clear so we can cover the cache population code
 		HardwareType::clearCache();

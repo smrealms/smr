@@ -2,6 +2,7 @@
 
 namespace SmrTest\lib;
 
+use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
@@ -17,6 +18,7 @@ use Smr\Session;
 #[CoversClass(Page::class)]
 class PageIntegrationTest extends TestCase {
 
+	#[Override]
 	protected function setUp(): void {
 		// Reset the DI container for each test to ensure independence.
 		DiContainer::initialize(false);
