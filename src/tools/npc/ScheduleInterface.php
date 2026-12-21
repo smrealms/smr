@@ -13,7 +13,7 @@ interface ScheduleInterface {
 	public function type(): NpcType;
 
 	/**
-	 * Return null for no type-specific limit.
+	 * Return null for no schedule-specific limit.
 	 */
 	public function maxConcurrent(): ?int;
 

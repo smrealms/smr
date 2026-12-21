@@ -113,6 +113,10 @@ class NpcActorTrader extends NpcActor {
 			debug('Reached maximum number of actions: ' . NPC_MAX_ACTIONS);
 			return $this->returnToSafety($player);
 		}
+		if ($this->npcGalaxyID !== null && $player->getSector()->hasEnemyTraders($player)) {
+			debug('Enemy trader in sector');
+			return $this->returnToSafety($player);
+		}
 		if ($player->isUnderAttack()) {
 			// We're under attack and need to plot course to safety.
 			debug('Under Attack');

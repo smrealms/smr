@@ -1,7 +1,6 @@
 <?php declare(strict_types=1);
 
 use React\EventLoop\StreamSelectLoop;
-use Smr\Combat\Weapon\Weapon;
 use Smr\Container\DiContainer;
 use Smr\Database;
 use Smr\Epoch;
@@ -15,6 +14,7 @@ use Smr\Npc\NpcDriver;
 use Smr\Npc\NpcShipUpgrades;
 use Smr\Npc\NpcType;
 use Smr\Npc\NpcWorker;
+use Smr\Npc\ScheduleNpcGalaxyTraders;
 use Smr\Npc\ScheduleRaiders;
 use Smr\Npc\ScheduleTraders;
 use Smr\Page\Page;
@@ -74,7 +74,11 @@ try {
 	if (!$isWorker) {
 		$runner = new NpcDriver(
 			new StreamSelectLoop(),
-			[new ScheduleTraders(), new ScheduleRaiders()],
+			[
+				new ScheduleTraders(),
+				new ScheduleNpcGalaxyTraders(),
+				new ScheduleRaiders(),
+			],
 		);
 	} else {
 		if (!is_string($options['worker']) || !is_string($options['type'])) {
@@ -368,20 +372,7 @@ function setupShip(
 	// Equip the ship with as many lasers as it can hold
 	// Conditions help preserve any custom weapons on ship
 	if ($upgradedShip || $ship->hasOpenWeaponSlots()) {
-		$weaponIDs = [
-			WEAPON_TYPE_PLANETARY_PULSE_LASER,
-			WEAPON_TYPE_HUGE_PULSE_LASER,
-			WEAPON_TYPE_HUGE_PULSE_LASER,
-			WEAPON_TYPE_LARGE_PULSE_LASER,
-			WEAPON_TYPE_LARGE_PULSE_LASER,
-			WEAPON_TYPE_LARGE_PULSE_LASER,
-			WEAPON_TYPE_LASER,
-		];
-		$ship->removeAllWeapons();
-		while ($ship->hasOpenWeaponSlots() && count($weaponIDs) > 0) {
-			$weapon = Weapon::getWeapon(array_shift($weaponIDs));
-			$ship->addWeapon($weapon);
-		}
+		NpcShipUpgrades::equipWeapons($ship);
 	}
 
 	// Enable special hardware

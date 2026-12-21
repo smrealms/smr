@@ -8,7 +8,7 @@ use Smr\Player;
 class ScheduleTraders implements ScheduleInterface {
 
 	private const int INTERVAL_SECONDS = 3600; // 1 hour
-	private const int MAX_CONCURRENT = 2;
+	protected const ?int MAX_CONCURRENT = 2;
 
 	public function nextDelaySeconds(): float {
 		// Realign each timer to the interval so players can plan around dispatch times.
@@ -21,8 +21,8 @@ class ScheduleTraders implements ScheduleInterface {
 		return NpcType::Trader;
 	}
 
-	public function maxConcurrent(): int {
-		return self::MAX_CONCURRENT;
+	public function maxConcurrent(): ?int {
+		return static::MAX_CONCURRENT;
 	}
 
 	public function selectCandidates(): iterable {
@@ -41,10 +41,14 @@ class ScheduleTraders implements ScheduleInterface {
 		foreach ($result->records() as $record) {
 			$playerID = $record->getInt('player_id');
 			$player = Player::getPlayer($playerID, dbRecord: $record);
-			if (self::canStart($player, $now)) {
+			if ($this->isEligible($player, $now)) {
 				yield $playerID;
 			}
 		}
+	}
+
+	protected function isEligible(Player $player, int $now): bool {
+		return NpcActor::getNpcGalaxyID($player) === null && self::canStart($player, $now);
 	}
 
 	public static function canStart(Player $player, int $now): bool {

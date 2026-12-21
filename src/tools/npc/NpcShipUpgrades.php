@@ -2,7 +2,9 @@
 
 namespace Smr\Npc;
 
+use Smr\Combat\Weapon\Weapon;
 use Smr\Player;
+use Smr\Ship;
 use Smr\ShipType;
 
 final class NpcShipUpgrades {
@@ -90,6 +92,30 @@ final class NpcShipUpgrades {
 			SHIP_TYPE_DEATH_CRUISER,
 		],
 	];
+
+	/**
+	 * Replace the ship's weapons with the standard laser loadout.
+	 * If firstWeaponID is provided, prepend that weapon to the loadout before
+	 * filling the remaining hardpoints with lasers in their usual order.
+	 */
+	public static function equipWeapons(Ship $ship, ?int $firstWeaponID = null): void {
+		$weaponIDs = [
+			WEAPON_TYPE_PLANETARY_PULSE_LASER,
+			WEAPON_TYPE_HUGE_PULSE_LASER,
+			WEAPON_TYPE_HUGE_PULSE_LASER,
+			WEAPON_TYPE_LARGE_PULSE_LASER,
+			WEAPON_TYPE_LARGE_PULSE_LASER,
+			WEAPON_TYPE_LARGE_PULSE_LASER,
+			WEAPON_TYPE_LASER,
+		];
+		if ($firstWeaponID !== null) {
+			array_unshift($weaponIDs, $firstWeaponID);
+		}
+		$ship->removeAllWeapons();
+		while ($ship->hasOpenWeaponSlots() && count($weaponIDs) > 0) {
+			$ship->addWeapon(Weapon::getWeapon(array_shift($weaponIDs)));
+		}
+	}
 
 	public static function tier(int $shipTypeID): int {
 		// Determine current ship tier

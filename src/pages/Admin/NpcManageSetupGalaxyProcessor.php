@@ -9,6 +9,7 @@ use Smr\Database;
 use Smr\EnhancedWeaponEvent;
 use Smr\Force;
 use Smr\Galaxy;
+use Smr\Npc\NpcShipUpgrades;
 use Smr\Page\AccountPageProcessor;
 use Smr\PlanetTypes\PlanetType;
 use Smr\Request;
@@ -83,13 +84,12 @@ class NpcManageSetupGalaxyProcessor extends AccountPageProcessor {
 		}
 		$planet->update();
 
-		// Set up Raid Boss (leader in a Slayer with a Hell Blaster)
+		// Set up Raid Boss with an alignment-specific ship and a Hell Blaster.
 		if ($raidBoss) {
 			$leader = $alliance->getLeader();
 			$ship = $leader->getShip();
-			$ship->setTypeID(SHIP_TYPE_SLAYER);
-			$ship->removeAllWeapons();
-			$ship->addWeapon(Weapon::getWeapon(WEAPON_TYPE_HELL_BLASTER));
+			$ship->setTypeID($leader->getAlignment() < 0 ? SHIP_TYPE_DEMONICA : SHIP_TYPE_SLAYER);
+			NpcShipUpgrades::equipWeapons($ship, WEAPON_TYPE_HELL_BLASTER);
 
 			// Lock ship so we don't switch back to a starter ship
 			$db = Database::getInstance();
