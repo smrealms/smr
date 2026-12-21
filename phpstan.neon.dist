@@ -60,7 +60,7 @@ parameters:
             # The `$targetPlayer` has impure functions called on it, which
             # should reset its method return value cache, but PHPStan cannot
             # detect that this is happening. (Level 4)
-            message: '#Right side of || is always false.#'
+            rawMessage: 'Right side of || is always false.'
             path: src/pages/Player/AttackPlayerProcessor.php
             count: 1
         -
