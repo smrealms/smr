@@ -82,7 +82,7 @@ abstract class NpcActor {
 		return $player->getTurns() >= NPC_LOW_TURNS;
 	}
 
-	protected static function getNpcGalaxyID(Player $player): ?int {
+	public static function getNpcGalaxyID(Player $player): ?int {
 		if ($player->hasAlliance()) {
 			$alliance = $player->getAlliance();
 			if ($alliance->hasLeader()) {

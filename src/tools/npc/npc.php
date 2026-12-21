@@ -15,6 +15,7 @@ use Smr\Npc\NpcDriver;
 use Smr\Npc\NpcShipUpgrades;
 use Smr\Npc\NpcType;
 use Smr\Npc\NpcWorker;
+use Smr\Npc\ScheduleNpcGalaxyTraders;
 use Smr\Npc\ScheduleRaiders;
 use Smr\Npc\ScheduleTraders;
 use Smr\Page\Page;
@@ -74,7 +75,11 @@ try {
 	if (!$isWorker) {
 		$runner = new NpcDriver(
 			new StreamSelectLoop(),
-			[new ScheduleTraders(), new ScheduleRaiders()],
+			[
+				new ScheduleTraders(),
+				new ScheduleNpcGalaxyTraders(),
+				new ScheduleRaiders(),
+			],
 		);
 	} else {
 		if (!is_string($options['worker']) || !is_string($options['type'])) {

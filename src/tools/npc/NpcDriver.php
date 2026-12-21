@@ -9,14 +9,14 @@ use Throwable;
 
 /**
  * Runs NPC self-rescheduling dispatch timers and supervises worker
- * subprocesses from launch to shutdown. Enforces global and per-type worker
+ * subprocesses from launch to shutdown. Enforces global and per-schedule worker
  * limits.
  */
 class NpcDriver {
 
 	private const int SHUTDOWN_SECONDS = 20;
 
-	/** @var array<int, array{type: NpcType, process: Process}> */
+	/** @var array<int, array{schedule: ScheduleInterface, process: Process}> */
 	private array $workers = [];
 	private bool $stopping = false;
 
@@ -73,16 +73,15 @@ class NpcDriver {
 			return;
 		}
 
-		// Check to see if we have an open slots to start an NPC worker.
-		$type = $schedule->type();
-		$maxConcurrentForType = $schedule->maxConcurrent();
+		// Check to see if we have open slots to start an NPC worker.
+		$maxConcurrentForSchedule = $schedule->maxConcurrent();
 		$availableSlots = $this->maxWorkers - count($this->workers);
-		if ($maxConcurrentForType !== null) {
-			$workersOfType = count(array_filter(
+		if ($maxConcurrentForSchedule !== null) {
+			$workersForSchedule = count(array_filter(
 				$this->workers,
-				fn(array $worker): bool => $worker['type'] === $type,
+				fn(array $worker): bool => $worker['schedule'] === $schedule,
 			));
-			$availableSlots = min($availableSlots, $maxConcurrentForType - $workersOfType);
+			$availableSlots = min($availableSlots, $maxConcurrentForSchedule - $workersForSchedule);
 		}
 		if ($availableSlots <= 0) {
 			error_log('Insufficient worker slots. Skipping dispatch');
@@ -102,14 +101,14 @@ class NpcDriver {
 				if (isset($this->workers[$playerID])) {
 					continue;
 				}
-				$this->startWorker($playerID, $type);
+				$this->startWorker($playerID, $schedule);
 				--$availableSlots;
 				if ($availableSlots === 0) {
 					break;
 				}
 			}
 		} catch (Throwable $error) {
-			error_log('Failed to dispatch NPC type ' . $type->name . ': ' . $error);
+			error_log('Failed to dispatch NPC schedule ' . $schedule::class . ': ' . $error);
 			logException($error);
 		} finally {
 			// Treat each dispatch as a fresh invocation. Cached game data can
@@ -119,13 +118,13 @@ class NpcDriver {
 		}
 	}
 
-	private function startWorker(int $playerID, NpcType $type): void {
+	private function startWorker(int $playerID, ScheduleInterface $schedule): void {
 		error_log('Starting worker for NPC player ' . $playerID);
 
 		// "exec" replaces the shell so signals are delivered to the PHP worker.
 		$command = 'exec ' . escapeshellarg(PHP_BINARY)
 			. ' ' . escapeshellarg(__DIR__ . '/npc.php') . ' --worker ' . $playerID
-			. ' --type ' . escapeshellarg($type->value);
+			. ' --type ' . escapeshellarg($schedule->type()->value);
 		$worker = new Process(
 			cmd: $command,
 			fds: [
@@ -145,7 +144,7 @@ class NpcDriver {
 		});
 
 		$worker->start($this->loop);
-		$this->workers[$playerID] = ['type' => $type, 'process' => $worker];
+		$this->workers[$playerID] = ['schedule' => $schedule, 'process' => $worker];
 	}
 
 	private function workerExited(int $playerID, ?int $exitCode, ?int $signal): void {
