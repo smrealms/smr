@@ -13,7 +13,7 @@ use Smr\Template;
 class HireTrader extends PlayerPage {
 
 	public const int BASE_HIRE_COST = 150_000;
-	public const int MAX_NPCS_PER_ALLIANCE = 3;
+	public const int MAX_NPCS_PER_ALLIANCE = 4;
 
 	public function __construct(
 		private readonly int $locationID,

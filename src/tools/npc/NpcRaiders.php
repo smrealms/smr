@@ -15,7 +15,7 @@ final class NpcRaiders {
 	public const int ACTIVE_OP_SECONDS = 7200; // 2 hours
 
 	/**
-	 * Add NPC Raiders to alliance op responses for Discord/IRC queries.
+	 * Synchronize NPC alliance op responses according to their roles.
 	 */
 	public static function syncOpResponses(Alliance $alliance): void {
 		$db = Database::getInstance();
@@ -41,7 +41,12 @@ final class NpcRaiders {
 			);
 			$db->write(
 				'INSERT INTO alliance_has_op_response (alliance_id, game_id, player_id, response)
-				SELECT player.alliance_id, player.game_id, player.player_id, \'YES\'
+				SELECT player.alliance_id, player.game_id, player.player_id,
+					CASE npc_players.npc_type
+						WHEN :trader THEN \'NO\'
+						WHEN :sleeper THEN \'MAYBE\'
+						WHEN :raider THEN \'YES\'
+					END
 				FROM npc_players
 				JOIN player USING (player_id, game_id)
 				JOIN alliance USING (game_id, alliance_id)
@@ -49,9 +54,13 @@ final class NpcRaiders {
 					AND player.alliance_id = :alliance_id
 					AND player.npc = \'TRUE\'
 					AND npc_players.active = \'TRUE\'
-					AND npc_players.npc_type = :npc_type
 					AND alliance.flagship_player_id > 0',
-				[...$alliance->SQLID, 'npc_type' => NpcType::Raider->value],
+				[
+					...$alliance->SQLID,
+					'trader' => NpcType::Trader->value,
+					'sleeper' => NpcType::Sleeper->value,
+					'raider' => NpcType::Raider->value,
+				],
 			);
 		});
 	}

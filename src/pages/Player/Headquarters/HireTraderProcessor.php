@@ -3,6 +3,7 @@
 namespace Smr\Pages\Player\Headquarters;
 
 use Smr\Database;
+use Smr\Npc\NpcRaiders;
 use Smr\Npc\NpcType;
 use Smr\NpcLock;
 use Smr\Page\PlayerPageProcessor;
@@ -53,6 +54,7 @@ class HireTraderProcessor extends PlayerPageProcessor {
 				],
 				$npc->SQLID,
 			);
+			NpcRaiders::syncOpResponses($npc->getAlliance());
 		});
 		if (!$gotLock) {
 			// Tried to hire the NPC at the same time as another player.
