@@ -8,7 +8,7 @@ use Smr\Account;
 use Smr\Galaxy;
 use Smr\Location;
 use Smr\Page\AccountPageProcessor;
-use Smr\PlanetTypes\PlanetType;
+use Smr\PlanetTypes\PlanetTypeID;
 use Smr\Race;
 use Smr\Sector;
 use Smr\StdlibExtensions\InfiniteArrayIterator;
@@ -273,7 +273,7 @@ class CreateGalaxiesAutoProcessor extends AccountPageProcessor {
 					$sector->addLocation($ndz);
 				} else {
 					// Add Defense World in the center (for NHA)
-					$sector->createPlanet(PlanetType::TYPE_DEFENSE);
+					$sector->createPlanet(PlanetTypeID::Defense);
 					$sector->addLocation($uno); // for brave souls...?
 				}
 			}
@@ -383,10 +383,10 @@ class CreateGalaxiesAutoProcessor extends AccountPageProcessor {
 
 			// Add planets
 			$planetTypes = [
-				PlanetType::TYPE_TERRAN,
-				PlanetType::TYPE_DWARF,
-				array_rand_value([PlanetType::TYPE_ARID, PlanetType::TYPE_PROTO]),
-				array_rand_value([PlanetType::TYPE_ARID, PlanetType::TYPE_PROTO]),
+				PlanetTypeID::Terran,
+				PlanetTypeID::Dwarf,
+				array_rand_value([PlanetTypeID::Arid, PlanetTypeID::Proto]),
+				array_rand_value([PlanetTypeID::Arid, PlanetTypeID::Proto]),
 			];
 			foreach ($planetTypes as $planetType) {
 				$sector = findValidSector(

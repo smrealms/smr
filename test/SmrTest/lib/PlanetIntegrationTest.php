@@ -10,6 +10,7 @@ use Smr\Combat\Results\Damage\NormalTakenDamage;
 use Smr\Combat\Results\Damage\WeaponDamage;
 use Smr\Database;
 use Smr\Planet;
+use Smr\PlanetTypes\PlanetTypeID;
 use Smr\TradeGood;
 use SmrTest\BaseIntegrationSpec;
 
@@ -25,7 +26,7 @@ class PlanetIntegrationTest extends BaseIntegrationSpec {
 		// Test arbitrary input
 		$sectorID = 2;
 		$gameID = 42;
-		$typeID = 3;
+		$typeID = PlanetTypeID::Dwarf;
 		$inhabitableTime = 5;
 
 		$planet = Planet::createPlanet($gameID, $sectorID, $typeID, $inhabitableTime);
@@ -39,15 +40,15 @@ class PlanetIntegrationTest extends BaseIntegrationSpec {
 	}
 
 	public function test_createPlanet_already_exists(): void {
-		Planet::createPlanet(1, 1, 1, 1);
+		Planet::createPlanet(1, 1, PlanetTypeID::Terran, 1);
 		$this->expectException(Exception::class);
 		$this->expectExceptionMessageIsOrContains('Planet already exists');
-		Planet::createPlanet(1, 1, 1, 1);
+		Planet::createPlanet(1, 1, PlanetTypeID::Terran, 1);
 	}
 
 	public function test_removePlanet(): void {
 		// Check that planet exists
-		$planet = Planet::createPlanet(1, 1, 1, 1);
+		$planet = Planet::createPlanet(1, 1, PlanetTypeID::Terran, 1);
 		self::assertTrue($planet->exists());
 
 		Planet::removePlanet(1, 1);
@@ -59,7 +60,7 @@ class PlanetIntegrationTest extends BaseIntegrationSpec {
 		$gameID = 42;
 		$origSectorID = 1;
 		$targetSectorID = 2;
-		$planet = Planet::createPlanet($gameID, $origSectorID, typeID: 3, inhabitableTime: 5);
+		$planet = Planet::createPlanet($gameID, $origSectorID, typeID: PlanetTypeID::Dwarf, inhabitableTime: 5);
 		$planet->setName('NPC planet');
 		$planet->setOwnerPlayerID(7);
 		$planet->setCredits(100);
@@ -91,7 +92,7 @@ class PlanetIntegrationTest extends BaseIntegrationSpec {
 		self::assertSame('NPC planet', $movedPlanet->getDisplayName());
 		self::assertSame(7, $movedPlanet->getOwnerPlayerID());
 		self::assertSame(100, $movedPlanet->getCredits());
-		self::assertSame(3, $movedPlanet->getTypeID());
+		self::assertSame(PlanetTypeID::Dwarf, $movedPlanet->getTypeID());
 		self::assertSame(5, $movedPlanet->getInhabitableTime());
 		self::assertSame(2, $movedPlanet->getBuilding(PLANET_GENERATOR));
 
@@ -123,7 +124,7 @@ class PlanetIntegrationTest extends BaseIntegrationSpec {
 	}
 
 	public function test_name(): void {
-		$planet = Planet::createPlanet(1, 1, 1, 1);
+		$planet = Planet::createPlanet(1, 1, PlanetTypeID::Terran, 1);
 		// Check default name
 		self::assertSame('Unknown', $planet->getDisplayName());
 
@@ -134,7 +135,7 @@ class PlanetIntegrationTest extends BaseIntegrationSpec {
 
 	public function test_owner(): void {
 		// Check default owner
-		$planet = Planet::createPlanet(1, 1, 1, 1);
+		$planet = Planet::createPlanet(1, 1, PlanetTypeID::Terran, 1);
 		self::assertFalse($planet->hasOwner());
 		self::assertSame(0, $planet->getOwnerPlayerID());
 
@@ -152,7 +153,7 @@ class PlanetIntegrationTest extends BaseIntegrationSpec {
 
 	public function test_password(): void {
 		// Check default password
-		$planet = Planet::createPlanet(1, 1, 1, 1);
+		$planet = Planet::createPlanet(1, 1, PlanetTypeID::Terran, 1);
 		self::assertSame('', $planet->getPassword());
 
 		// Set a new password
@@ -167,7 +168,7 @@ class PlanetIntegrationTest extends BaseIntegrationSpec {
 
 	public function test_credits(): void {
 		// Check default credits
-		$planet = Planet::createPlanet(1, 1, 1, 1);
+		$planet = Planet::createPlanet(1, 1, PlanetTypeID::Terran, 1);
 		self::assertSame(0, $planet->getCredits());
 
 		// Check increase/decrease credits
@@ -181,7 +182,7 @@ class PlanetIntegrationTest extends BaseIntegrationSpec {
 
 	public function test_bonds(): void {
 		// Check default bond
-		$planet = Planet::createPlanet(1, 1, 1, 1);
+		$planet = Planet::createPlanet(1, 1, PlanetTypeID::Terran, 1);
 		self::assertSame(0, $planet->getBonds());
 
 		// Check increase/decrease bonds
@@ -195,7 +196,7 @@ class PlanetIntegrationTest extends BaseIntegrationSpec {
 
 	public function test_bond_maturity(): void {
 		// Check default maturity
-		$planet = Planet::createPlanet(1, 1, 1, 1);
+		$planet = Planet::createPlanet(1, 1, PlanetTypeID::Terran, 1);
 		self::assertSame(0, $planet->getMaturity());
 
 		// Set a new bond maturity
@@ -206,7 +207,7 @@ class PlanetIntegrationTest extends BaseIntegrationSpec {
 
 	public function test_stockpile(): void {
 		// Check default stockpile
-		$planet = Planet::createPlanet(1, 1, 1, 1);
+		$planet = Planet::createPlanet(1, 1, PlanetTypeID::Terran, 1);
 		self::assertFalse($planet->hasStockpile());
 		self::assertSame([], $planet->getStockpile());
 		foreach (TradeGood::getAllIDs() as $goodID) {
@@ -252,28 +253,28 @@ class PlanetIntegrationTest extends BaseIntegrationSpec {
 	}
 
 	public function test_setStockpile_throws_when_negative(): void {
-		$planet = Planet::createPlanet(1, 1, 1, 1);
+		$planet = Planet::createPlanet(1, 1, PlanetTypeID::Terran, 1);
 		$this->expectException(Exception::class);
 		$this->expectExceptionMessageIs('Trying to set negative stockpile.');
 		$planet->setStockpile(GOODS_ORE, -20);
 	}
 
 	public function test_setBuilding_throws_when_negative(): void {
-		$planet = Planet::createPlanet(1, 1, 1, 1);
+		$planet = Planet::createPlanet(1, 1, PlanetTypeID::Terran, 1);
 		$this->expectException(Exception::class);
 		$this->expectExceptionMessageIs('Cannot set negative number of buildings.');
 		$planet->setBuilding(PLANET_HANGAR, -1);
 	}
 
 	public function test_destroyBuilding_throws_when_invalid(): void {
-		$planet = Planet::createPlanet(1, 1, 1, 1);
+		$planet = Planet::createPlanet(1, 1, PlanetTypeID::Terran, 1);
 		$this->expectException(Exception::class);
 		$this->expectExceptionMessageIs('Cannot set negative number of buildings.');
 		$planet->destroyBuilding(PLANET_TURRET, 1);
 	}
 
 	public function test_checkForDowngrade(): void {
-		$planet = Planet::createPlanet(1, 1, 1, 1);
+		$planet = Planet::createPlanet(1, 1, PlanetTypeID::Terran, 1);
 
 		// If we don't do enough damage, we should never downgrade
 		self::assertSame([], $planet->checkForDowngrade(0));
@@ -289,7 +290,7 @@ class PlanetIntegrationTest extends BaseIntegrationSpec {
 	}
 
 	public function test_buildings(): void {
-		$planet = Planet::createPlanet(1, 1, 1, 1);
+		$planet = Planet::createPlanet(1, 1, PlanetTypeID::Terran, 1);
 
 		// Tests with no buildings
 		self::assertFalse($planet->hasBuilding(PLANET_HANGAR));
@@ -311,7 +312,7 @@ class PlanetIntegrationTest extends BaseIntegrationSpec {
 
 	public function test_defenses(): void {
 		// Make a Defense World planet
-		$planet = Planet::createPlanet(1, 1, 4, 1);
+		$planet = Planet::createPlanet(1, 1, PlanetTypeID::Defense, 1);
 
 		// Add buildings so that we can add defenses
 		$planet->increaseBuilding(PLANET_GENERATOR, 1);
@@ -391,22 +392,21 @@ class PlanetIntegrationTest extends BaseIntegrationSpec {
 	}
 
 	/**
-	 * @param int $planetType
 	 * @param array<int, int> $expected
 	 */
 	#[DataProvider('provider_getMaxBuildings')]
-	public function test_getMaxBuildings(int $planetType, array $expected): void {
+	public function test_getMaxBuildings(PlanetTypeID $planetType, array $expected): void {
 		$planet = Planet::createPlanet(1, 1, $planetType, 1);
 		self::assertSame($expected, $planet->getMaxBuildings());
 	}
 
 	/**
-	 * @return array<array{int, array<int, int>}>
+	 * @return array<array{PlanetTypeID, array<int, int>}>
 	 */
 	public static function provider_getMaxBuildings(): array {
 		return [
 			[
-				1,
+				PlanetTypeID::Terran,
 				[
 					PLANET_GENERATOR => 25,
 					PLANET_HANGAR => 100,
@@ -414,7 +414,7 @@ class PlanetIntegrationTest extends BaseIntegrationSpec {
 				],
 			],
 			[
-				2,
+				PlanetTypeID::Arid,
 				[
 					PLANET_GENERATOR => 25,
 					PLANET_BUNKER => 25,
@@ -425,7 +425,7 @@ class PlanetIntegrationTest extends BaseIntegrationSpec {
 	}
 
 	public function test_setBuildingsToMax(): void {
-		$planet = Planet::createPlanet(1, 1, 1, 1);
+		$planet = Planet::createPlanet(1, 1, PlanetTypeID::Terran, 1);
 		self::assertSame(0., $planet->getLevel());
 		self::assertFalse($planet->atMaxLevel());
 		$planet->setBuildingsToMax();
@@ -435,7 +435,7 @@ class PlanetIntegrationTest extends BaseIntegrationSpec {
 	}
 
 	public function test_setDefensesToMax(): void {
-		$planet = Planet::createPlanet(1, 1, 1, 1);
+		$planet = Planet::createPlanet(1, 1, PlanetTypeID::Terran, 1);
 		$planet->setBuildingsToMax();
 		$planet->setDefensesToMax();
 		self::assertSame($planet->getMaxShields(), $planet->getShields());
@@ -450,7 +450,7 @@ class PlanetIntegrationTest extends BaseIntegrationSpec {
 	#[DataProvider('dataProvider_takeDamage')]
 	public function test_takeDamage(string $case, WeaponDamage $damage, NormalTakenDamage $expected, int $shields, int $cds, int $armour): void {
 		// Set up a port with a fixed amount of defenses
-		$planet = Planet::createPlanet(1, 1, 4, 1);
+		$planet = Planet::createPlanet(1, 1, PlanetTypeID::Defense, 1);
 		$planet->setBuilding(PLANET_GENERATOR, 1);
 		$planet->setBuilding(PLANET_HANGAR, 2);
 		$planet->setBuilding(PLANET_BUNKER, 1);

@@ -83,7 +83,7 @@ class SectorIntegrationTest extends BaseIntegrationSpec {
 		self::assertNull($sector->getPlanetOrNull());
 
 		// Now create a planet
-		$planet = $sector->createPlanet(type: 1, inhabitableTime: 0);
+		$planet = $sector->createPlanet(inhabitableTime: 0);
 
 		self::assertSame($planet, $sector->getPlanetOrNull());
 	}

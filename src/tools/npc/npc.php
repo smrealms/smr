@@ -25,7 +25,7 @@ use Smr\Pages\Player\CurrentSector;
 use Smr\Pages\Player\PlotCourseConventionalProcessor;
 use Smr\Pages\Player\SectorMoveProcessor;
 use Smr\Pages\Player\ShopGoodsProcessor;
-use Smr\PlanetTypes\PlanetType;
+use Smr\PlanetTypes\PlanetTypeID;
 use Smr\Player;
 use Smr\Plotter;
 use Smr\Port;
@@ -196,7 +196,7 @@ function plotToSafety(Player $player): PlayerPageProcessor {
 		// we'll want to land on player-owned planets in the future.
 		$planets = array_filter(
 			$player->getAlliance()->getPlanets(),
-			fn($planet) => $planet->getTypeID() === PlanetType::TYPE_OUTPOST,
+			fn($planet) => $planet->getTypeID() === PlanetTypeID::Outpost,
 		);
 		if (count($planets) > 0) {
 			// Plot to a random planet

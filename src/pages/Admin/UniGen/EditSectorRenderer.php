@@ -6,6 +6,7 @@ use Smr\Account;
 use Smr\Location;
 use Smr\Planet;
 use Smr\PlanetTypes\PlanetType;
+use Smr\PlanetTypes\PlanetTypeID;
 use Smr\Port;
 use Smr\Race;
 use Smr\Sector;
@@ -37,8 +38,8 @@ class EditSectorRenderer {
 			<b>Type: </b>
 			<select name="plan_type">
 				<option value="0">No Planet</option><?php
-				foreach (array_keys(PlanetType::PLANET_TYPES) as $type) { ?>
-					<option value="<?php echo $type; ?>" <?php echo ($type === $Planet?->getTypeID() ? 'selected' : ''); ?>><?php echo PlanetType::getTypeInfo($type)->name(); ?></option><?php
+				foreach (PlanetTypeID::cases() as $type) { ?>
+					<option value="<?php echo $type->value; ?>" <?php echo ($type === $Planet?->getTypeID() ? 'selected' : ''); ?>><?php echo PlanetType::getTypeInfo($type)->name(); ?></option><?php
 				} ?>
 			</select><br /><?php
 			if ($Planet !== null) { ?>

@@ -8,6 +8,7 @@ use Smr\Account;
 use Smr\Galaxy;
 use Smr\Location;
 use Smr\Page\AccountPageProcessor;
+use Smr\PlanetTypes\PlanetTypeID;
 use Smr\Port;
 use Smr\Request;
 use Smr\Sector;
@@ -130,7 +131,8 @@ class UploadSmrFileProcessor extends AccountPageProcessor {
 
 			// Planets
 			if (isset($vals['Planet'])) {
-				$editSector->createPlanet(str2int($vals['Planet']));
+				$planetTypeID = PlanetTypeID::from(str2int($vals['Planet']));
+				$editSector->createPlanet($planetTypeID);
 			}
 		}
 
