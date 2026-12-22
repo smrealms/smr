@@ -3,18 +3,18 @@
 namespace Smr\Pages\Admin\UniGen;
 
 use Smr\Galaxy;
+use Smr\PlanetTypes\PlanetType;
+use Smr\PlanetTypes\PlanetTypeID;
 
 class CreatePlanetsRenderer {
 
 	/**
 	 * @param array<int, Galaxy> $Galaxies
-	 * @param array<int, string> $AllowedTypes
-	 * @param array<int, int> $NumberOfPlanets
+	 * @param array<value-of<PlanetTypeID>, non-negative-int> $NumberOfPlanets
 	 */
 	public static function render(
 		array $Galaxies,
 		string $JumpGalaxyHREF,
-		array $AllowedTypes,
 		Galaxy $Galaxy,
 		array $NumberOfPlanets,
 		string $CreatePlanetsFormHREF,
@@ -39,10 +39,10 @@ class CreatePlanetsRenderer {
 					<th>Planet Type</th>
 					<th>Amount</th>
 				</tr><?php
-				foreach ($AllowedTypes as $ID => $Name) { ?>
+				foreach (PlanetTypeID::cases() as $typeID) { ?>
 					<tr>
-						<td class="right"><?php echo $Name; ?></td>
-						<td><input class="center" type="number" value="<?php echo $NumberOfPlanets[$ID]; ?>" size="5" name="type<?php echo $ID; ?>"></td>
+						<td class="right"><?php echo PlanetType::getTypeInfo($typeID)->name(); ?></td>
+						<td><input class="center" type="number" value="<?php echo $NumberOfPlanets[$typeID->value]; ?>" size="5" name="type<?php echo $typeID->value; ?>"></td>
 					</tr><?php
 				} ?>
 				<tr>

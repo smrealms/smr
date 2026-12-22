@@ -12,7 +12,7 @@ use Smr\Force;
 use Smr\Galaxy;
 use Smr\Npc\NpcShipUpgrades;
 use Smr\Page\AccountPageProcessor;
-use Smr\PlanetTypes\PlanetType;
+use Smr\PlanetTypes\PlanetTypeID;
 use Smr\Request;
 
 class NpcManageSetupGalaxyProcessor extends AccountPageProcessor {
@@ -55,7 +55,7 @@ class NpcManageSetupGalaxyProcessor extends AccountPageProcessor {
 		// Add Sentinel Outpost planet owned by leader
 		$sectors = array_filter($galaxy->getSectors(), fn($sector) => !$sector->hasPlanet());
 		$planetSector = array_rand_value($sectors);
-		$planet = $planetSector->createPlanet(PlanetType::TYPE_OUTPOST, inhabitableTime: 0);
+		$planet = $planetSector->createPlanet(PlanetTypeID::Outpost, inhabitableTime: 0);
 		$planet->setOwnerPlayerID($alliance->getLeaderPlayerID());
 		$planet->setName($alliance->getAllianceName() . ' Stronghold');
 		$planet->setBuildingsToMax();

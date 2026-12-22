@@ -149,7 +149,7 @@ class SectorsFile {
 				}
 				$planet = $sector->getPlanetOrNull();
 				if ($planet !== null) {
-					$file .= 'Planet=' . $planet->getTypeID() . EOL;
+					$file .= 'Planet=' . $planet->getTypeID()->value . EOL;
 				}
 				if ($sector->hasLocation()) {
 					$locationsString = 'Locations=';

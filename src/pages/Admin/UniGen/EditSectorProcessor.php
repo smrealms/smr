@@ -6,6 +6,7 @@ use Override;
 use Smr\Account;
 use Smr\Location;
 use Smr\Page\AccountPageProcessor;
+use Smr\PlanetTypes\PlanetTypeID;
 use Smr\Request;
 use Smr\Sector;
 use Smr\TradeGood;
@@ -24,10 +25,11 @@ class EditSectorProcessor extends AccountPageProcessor {
 		$editSector = Sector::getSector($this->gameID, $this->sectorID);
 
 		//update planet
-		$planetTypeID = Request::getInt('plan_type');
-		if ($planetTypeID === 0) {
+		$rawTypeID = Request::getInt('plan_type');
+		if ($rawTypeID === 0) {
 			$editSector->removePlanet();
 		} else {
+			$planetTypeID = PlanetTypeID::from($rawTypeID);
 			$planet = $editSector->getPlanetOrNull();
 			if ($planet === null) {
 				$editSector->createPlanet($planetTypeID);

@@ -21,6 +21,7 @@ use Smr\Pages\Player\Planet\BondConfirm;
 use Smr\Pages\Player\Planet\ConstructionProcessor;
 use Smr\Pages\Player\Planet\LandProcessor;
 use Smr\PlanetTypes\PlanetType;
+use Smr\PlanetTypes\PlanetTypeID;
 
 /** @implements NormalCombatantInterface<Ship> */
 class Planet implements NormalCombatantInterface {
@@ -59,7 +60,7 @@ class Planet implements NormalCombatantInterface {
 	protected array $currentlyBuilding;
 	/** @var array<int, Weapon> */
 	protected array $mountedWeapons;
-	protected int $typeID;
+	protected PlanetTypeID $typeID;
 	protected PlanetType $typeInfo;
 
 	protected bool $hasChanged = false;
@@ -113,7 +114,7 @@ class Planet implements NormalCombatantInterface {
 		return self::$CACHE_PLANETS[$gameID][$sectorID];
 	}
 
-	public static function createPlanet(int $gameID, int $sectorID, int $typeID = 1, ?int $inhabitableTime = null): self {
+	public static function createPlanet(int $gameID, int $sectorID, PlanetTypeID $typeID = PlanetTypeID::Terran, ?int $inhabitableTime = null): self {
 		if (self::getPlanet($gameID, $sectorID)->exists()) {
 			throw new Exception('Planet already exists in sector ' . $sectorID . ' game ' . $gameID);
 		}
@@ -129,7 +130,7 @@ class Planet implements NormalCombatantInterface {
 			'game_id' => $gameID,
 			'sector_id' => $sectorID,
 			'inhabitable_time' => $inhabitableTime,
-			'planet_type_id' => $typeID,
+			'planet_type_id' => $typeID->value,
 		]);
 		return self::getPlanet($gameID, $sectorID, true);
 	}
@@ -226,7 +227,7 @@ class Planet implements NormalCombatantInterface {
 			$this->bonds = $dbRecord->getInt('bonds');
 			$this->maturity = $dbRecord->getInt('maturity');
 			$this->inhabitableTime = $dbRecord->getInt('inhabitable_time');
-			$this->typeID = $dbRecord->getInt('planet_type_id');
+			$this->typeID = $dbRecord->getIntEnum('planet_type_id', PlanetTypeID::class);
 
 			$this->typeInfo = PlanetType::getTypeInfo($this->getTypeID());
 			$this->checkBondMaturity();
@@ -821,22 +822,22 @@ class Planet implements NormalCombatantInterface {
 		$this->setArmour($this->getMaxArmour());
 	}
 
-	public function getTypeID(): int {
+	public function getTypeID(): PlanetTypeID {
 		return $this->typeID;
 	}
 
-	public function setTypeID(int $num): void {
-		if (isset($this->typeID) && $this->typeID === $num) {
+	public function setTypeID(PlanetTypeID $typeID): void {
+		if (isset($this->typeID) && $this->typeID === $typeID) {
 			return;
 		}
-		$this->typeID = $num;
 		$db = Database::getInstance();
 		$db->update(
 			'planet',
-			['planet_type_id' => $num],
+			['planet_type_id' => $typeID->value],
 			$this->SQLID,
 		);
-		$this->typeInfo = PlanetType::getTypeInfo($this->getTypeID());
+		$this->typeID = $typeID;
+		$this->typeInfo = PlanetType::getTypeInfo($typeID);
 
 		//trim buildings first
 		foreach ($this->getBuildings() as $id => $amt) {

@@ -6,7 +6,7 @@ use Override;
 use Smr\Account;
 use Smr\Galaxy;
 use Smr\Page\AccountPageProcessor;
-use Smr\PlanetTypes\PlanetType;
+use Smr\PlanetTypes\PlanetTypeID;
 use Smr\Request;
 use Smr\Sector;
 
@@ -28,8 +28,8 @@ class CreatePlanetsProcessor extends AccountPageProcessor {
 			}
 		}
 
-		foreach (array_keys(PlanetType::PLANET_TYPES) as $planetTypeID) {
-			$numberOfPlanets = Request::getInt('type' . $planetTypeID);
+		foreach (PlanetTypeID::cases() as $planetTypeID) {
+			$numberOfPlanets = Request::getInt('type' . $planetTypeID->value);
 			for ($i = 1; $i <= $numberOfPlanets; $i++) {
 				$galSector = findValidSector(
 					$galSectors,

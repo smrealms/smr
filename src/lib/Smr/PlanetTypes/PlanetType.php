@@ -12,14 +12,6 @@ abstract class PlanetType {
 
 	public const int MAX_LANDED_UNLIMITED = -1;
 
-	// These types are associated with database indexes and must not change
-	public const int TYPE_TERRAN = 1;
-	public const int TYPE_ARID = 2;
-	public const int TYPE_DWARF = 3;
-	public const int TYPE_DEFENSE = 4;
-	public const int TYPE_PROTO = 5;
-	public const int TYPE_OUTPOST = 6;
-
 	/**
 	 * Returns the properties of all the structures this planet type can build.
 	 *
@@ -45,29 +37,15 @@ abstract class PlanetType {
 	/** @var array<int, PlanetStructureType> */
 	private array $structures;
 
-	/**
-	 * Associates the planet_type_id with the planet class.
-	 * These indices must not be changed!
-	 */
-	public const array PLANET_TYPES = [
-		self::TYPE_TERRAN => TerranPlanet::class,
-		self::TYPE_ARID => AridPlanet::class,
-		self::TYPE_DWARF => DwarfPlanet::class,
-		self::TYPE_DEFENSE => DefenseWorld::class,
-		self::TYPE_PROTO => ProtoPlanet::class,
-		self::TYPE_OUTPOST => SentinelOutpost::class,
-	];
-
-	/**
-	 * Returns an instance of the planet type from the given $typeID.
-	 * This is the intended method to construct a PlanetType child class.
-	 */
-	public static function getTypeInfo(int $typeID): self {
-		if (!isset(self::PLANET_TYPES[$typeID])) {
-			throw new Exception('Planet type ID does not exist: ' . $typeID);
-		}
-		$planetType = self::PLANET_TYPES[$typeID];
-		return new $planetType();
+	public static function getTypeInfo(PlanetTypeID $typeID): self {
+		return match ($typeID) {
+			PlanetTypeID::Terran => new TerranPlanet(),
+			PlanetTypeID::Arid => new AridPlanet(),
+			PlanetTypeID::Dwarf => new DwarfPlanet(),
+			PlanetTypeID::Defense => new DefenseWorld(),
+			PlanetTypeID::Proto => new ProtoPlanet(),
+			PlanetTypeID::Outpost => new SentinelOutpost(),
+		};
 	}
 
 	/**

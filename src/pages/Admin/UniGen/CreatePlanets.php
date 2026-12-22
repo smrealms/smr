@@ -7,7 +7,7 @@ use Smr\Account;
 use Smr\Galaxy;
 use Smr\Page\AccountPage;
 use Smr\Page\ReusableTrait;
-use Smr\PlanetTypes\PlanetType;
+use Smr\PlanetTypes\PlanetTypeID;
 use Smr\Request;
 use Smr\Template;
 
@@ -25,16 +25,10 @@ class CreatePlanets extends AccountPage {
 		$this->galaxyID ??= Request::getInt('gal_on');
 		$this->returnTo->galaxyID = $this->galaxyID;
 
-		// Get a list of all available planet types
-		$allowedTypes = [];
-		foreach (array_keys(PlanetType::PLANET_TYPES) as $PlanetTypeID) {
-			$allowedTypes[$PlanetTypeID] = PlanetType::getTypeInfo($PlanetTypeID)->name();
-		}
-
 		// Initialize all planet counts to zero
 		$numberOfPlanets = [];
-		foreach (array_keys($allowedTypes) as $ID) {
-			$numberOfPlanets[$ID] = 0;
+		foreach (PlanetTypeID::cases() as $typeID) {
+			$numberOfPlanets[$typeID->value] = 0;
 		}
 
 		// Get the current number of each type of planet
@@ -42,14 +36,13 @@ class CreatePlanets extends AccountPage {
 		foreach ($galaxy->getSectors() as $galSector) {
 			$planet = $galSector->getPlanetOrNull();
 			if ($planet !== null) {
-				$numberOfPlanets[$planet->getTypeID()]++;
+				$numberOfPlanets[$planet->getTypeID()->value]++;
 			}
 		}
 
 		$template->pageRenderer = fn() => CreatePlanetsRenderer::render(
 			Galaxies: Galaxy::getGameGalaxies($this->gameID),
 			JumpGalaxyHREF: new self($this->gameID, $this->returnTo)->href(),
-			AllowedTypes: $allowedTypes,
 			Galaxy: $galaxy,
 			NumberOfPlanets: $numberOfPlanets,
 			CreatePlanetsFormHREF: new CreatePlanetsProcessor(
