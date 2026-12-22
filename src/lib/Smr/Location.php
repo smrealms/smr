@@ -15,8 +15,8 @@ use Smr\Pages\Player\ShopWeapon;
 
 class Location {
 
-	/** @var array<int, self> */
-	protected static array $CACHE_ALL_LOCATIONS;
+	/** @var ?array<int, self> */
+	protected static ?array $CACHE_ALL_LOCATIONS = null;
 	/** @var array<int, self> */
 	protected static array $CACHE_LOCATIONS = [];
 	/** @var array<int, array<int, array<int, self>>> */
@@ -44,7 +44,7 @@ class Location {
 	protected array $weaponsSold;
 
 	public static function clearCache(): void {
-		self::$CACHE_ALL_LOCATIONS = [];
+		self::$CACHE_ALL_LOCATIONS = null;
 		self::$CACHE_LOCATIONS = [];
 		self::$CACHE_SECTOR_LOCATIONS = [];
 	}
@@ -53,7 +53,7 @@ class Location {
 	 * @return array<int, self>
 	 */
 	public static function getAllLocations(int $gameID, bool $forceUpdate = false): array {
-		if ($forceUpdate || !isset(self::$CACHE_ALL_LOCATIONS)) {
+		if ($forceUpdate || self::$CACHE_ALL_LOCATIONS === null) {
 			$db = Database::getInstance();
 			$dbResult = $db->select('location_type');
 			$locations = [];
