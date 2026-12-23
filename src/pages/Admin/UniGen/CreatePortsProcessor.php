@@ -24,14 +24,14 @@ class CreatePortsProcessor extends AccountPageProcessor {
 		$numLevelPorts = [];
 		$maxPortLevel = Port::getMaxLevelByGame($this->gameID);
 		for ($i = 1; $i <= $maxPortLevel; $i++) {
-			$numLevelPorts[$i] = Request::getInt('port' . $i);
+			$numLevelPorts[$i] = Request::getInt('port' . $i, 0);
 		}
 		$totalPorts = array_sum($numLevelPorts);
 
 		$totalRaceDist = 0;
 		$numRacePorts = [];
 		foreach (Race::getAllIDs() as $raceID) {
-			$racePercent = Request::getInt('race' . $raceID);
+			$racePercent = Request::getInt('race' . $raceID, 0);
 			if ($racePercent !== 0) {
 				$totalRaceDist += $racePercent;
 				$numRacePorts[$raceID] = ICeil($racePercent / 100 * $totalPorts);
