@@ -151,7 +151,7 @@ class GamePlay extends AccountPage {
 		foreach (Globals::getHistoryDatabases() as $databaseName => $oldColumn) {
 			//Old previous games
 			$db->switchDatabases($databaseName);
-			$dbResult = $db->select('game');
+			$dbResult = $db->select('game', orderBy: ['game_id'], order: ['DESC']);
 			foreach ($dbResult->records() as $dbRecord) {
 				$game_id = $dbRecord->getInt('game_id');
 				$index = $databaseName . $game_id;
