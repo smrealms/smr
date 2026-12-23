@@ -27,7 +27,7 @@ class HardwareConfigure extends PlayerPage {
 
 			$ships = [];
 			$db = Database::getInstance();
-			$dbResult = $db->select('ship_type', [], ['ship_type_id', 'ship_name']);
+			$dbResult = $db->select('ship_type', [], ['ship_type_id', 'ship_name'], orderBy: ['ship_name']);
 			foreach ($dbResult->records() as $dbRecord) {
 				$ships[$dbRecord->getInt('ship_type_id')] = $dbRecord->getString('ship_name');
 			}

@@ -64,7 +64,7 @@ class Sector {
 			$dbResult = $db->select('sector', [
 				'game_id' => $gameID,
 				'galaxy_id' => $galaxyID,
-			]);
+			], orderBy: ['sector_id']);
 			$sectors = [];
 			foreach ($dbResult->records() as $dbRecord) {
 				$sectorID = $dbRecord->getInt('sector_id');

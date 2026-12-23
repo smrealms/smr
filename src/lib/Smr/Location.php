@@ -55,7 +55,7 @@ class Location {
 	public static function getAllLocations(int $gameID, bool $forceUpdate = false): array {
 		if ($forceUpdate || self::$CACHE_ALL_LOCATIONS === null) {
 			$db = Database::getInstance();
-			$dbResult = $db->select('location_type');
+			$dbResult = $db->select('location_type', orderBy: ['location_type_id']);
 			$locations = [];
 			foreach ($dbResult->records() as $dbRecord) {
 				$locationTypeID = $dbRecord->getInt('location_type_id');

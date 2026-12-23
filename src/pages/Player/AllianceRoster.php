@@ -36,7 +36,7 @@ class AllianceRoster extends PlayerPage {
 			$roles = [];
 
 			// get all roles from db for faster access later
-			$dbResult = $db->select('alliance_has_roles', $alliance->SQLID, ['role_id', 'role']);
+			$dbResult = $db->select('alliance_has_roles', $alliance->SQLID, ['role_id', 'role'], orderBy: ['role_id']);
 			foreach ($dbResult->records() as $dbRecord) {
 				$roles[$dbRecord->getInt('role_id')] = $dbRecord->getString('role');
 			}

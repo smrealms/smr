@@ -76,6 +76,16 @@ class ShipTypeTest extends TestCase {
 		self::assertSame($shipType1, $shipType2);
 	}
 
+	public function test_getAll_orders_ship_types_after_individual_lookup(): void {
+		ShipType::clearCache();
+		ShipType::get(SHIP_TYPE_FEDERAL_ULTIMATUM);
+
+		$ids = array_keys(ShipType::getAll());
+		$sortedIDs = $ids;
+		sort($sortedIDs);
+		self::assertSame($sortedIDs, $ids);
+	}
+
 	public function test_can_have_special_hardware(): void {
 		// Demonica has all special hardware
 		$shipType = ShipType::get(SHIP_TYPE_DEMONICA);

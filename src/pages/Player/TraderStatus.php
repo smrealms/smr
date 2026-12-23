@@ -41,7 +41,7 @@ class TraderStatus extends PlayerPage {
 
 		$notes = [];
 		$db = Database::getInstance();
-		$dbResult = $db->select('player_has_notes', $player->SQLID);
+		$dbResult = $db->select('player_has_notes', $player->SQLID, orderBy: ['note_id'], order: ['DESC']);
 		foreach ($dbResult->records() as $dbRecord) {
 			$note = $dbRecord->getObject('note', true);
 			if (!is_string($note)) {
@@ -49,7 +49,6 @@ class TraderStatus extends PlayerPage {
 			}
 			$notes[$dbRecord->getInt('note_id')] = htmlentities($note);
 		}
-		$notes = array_reverse($notes, true); // display newest first
 
 		$template->pageRenderer = fn() => TraderStatusRenderer::render(
 			LeaveNewbieHREF: $player->hasNewbieTurns() ? new NewbieLeave()->href() : null,

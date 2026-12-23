@@ -22,7 +22,7 @@ class AllianceRoles extends PlayerPage {
 		Menu::alliance($alliance->getAllianceID());
 
 		$db = Database::getInstance();
-		$dbResult = $db->select('alliance_has_roles', $alliance->SQLID);
+		$dbResult = $db->select('alliance_has_roles', $alliance->SQLID, orderBy: ['role_id']);
 		$allianceRoles = [];
 		foreach ($dbResult->records() as $dbRecord) {
 			$roleID = $dbRecord->getInt('role_id');

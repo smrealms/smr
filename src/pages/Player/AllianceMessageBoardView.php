@@ -108,6 +108,7 @@ class AllianceMessageBoardView extends PlayerPage {
 			'alliance_thread',
 			[...$alliance->SQLID, 'thread_id' => $thread_id],
 			['text', 'player_id', 'time', 'reply_id'],
+			orderBy: ['reply_id'],
 		);
 
 		$thread['CanDelete'] = $dbResult->getNumRecords() > 1 && $thread['CanDelete'];

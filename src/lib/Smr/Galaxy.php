@@ -42,7 +42,7 @@ class Galaxy {
 	public static function getGameGalaxies(int $gameID, bool $forceUpdate = false): array {
 		if ($forceUpdate || !isset(self::$CACHE_GAME_GALAXIES[$gameID])) {
 			$db = Database::getInstance();
-			$dbResult = $db->select('game_galaxy', ['game_id' => $gameID]);
+			$dbResult = $db->select('game_galaxy', ['game_id' => $gameID], orderBy: ['galaxy_id']);
 			$galaxies = [];
 			foreach ($dbResult->records() as $dbRecord) {
 				$galaxyID = $dbRecord->getInt('galaxy_id');

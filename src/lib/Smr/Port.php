@@ -278,7 +278,7 @@ class Port implements NormalCombatantInterface {
 		}
 		if (!isset($this->goodAmounts)) {
 			$db = Database::getInstance();
-			$dbResult = $db->select('port_has_goods', $this->SQLID);
+			$dbResult = $db->select('port_has_goods', $this->SQLID, orderBy: ['good_id']);
 			foreach ($dbResult->records() as $dbRecord) {
 				$goodID = $dbRecord->getInt('good_id');
 				$this->goodTransactions[$goodID] = $dbRecord->getStringEnum('transaction_type', TransactionType::class);

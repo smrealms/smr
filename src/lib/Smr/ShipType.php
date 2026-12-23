@@ -53,12 +53,13 @@ class ShipType {
 	 */
 	public static function getAll(): array {
 		$db = Database::getInstance();
-		$dbResult = $db->select('ship_type');
+		$dbResult = $db->select('ship_type', orderBy: ['ship_type_id']);
+		$shipTypes = [];
 		foreach ($dbResult->records() as $dbRecord) {
-			// populate the cache
-			self::get($dbRecord->getInt('ship_type_id'), $dbRecord);
+			$shipTypeID = $dbRecord->getInt('ship_type_id');
+			$shipTypes[$shipTypeID] = self::get($shipTypeID, $dbRecord);
 		}
-		return self::$CACHE_SHIP_TYPES;
+		return $shipTypes;
 	}
 
 	protected function __construct(DatabaseRecord $dbRecord) {
@@ -94,6 +95,7 @@ class ShipType {
 			'ship_type_support_hardware',
 			['ship_type_id' => $this->typeID],
 			['hardware_type_id', 'max_amount'],
+			orderBy: ['hardware_type_id'],
 		);
 
 		$maxHardware = [];
