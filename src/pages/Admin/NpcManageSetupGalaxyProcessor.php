@@ -52,10 +52,18 @@ class NpcManageSetupGalaxyProcessor extends AccountPageProcessor {
 		}
 		Force::saveForces();
 
-		// Add Sentinel Outpost planet owned by leader
-		$sectors = array_filter($galaxy->getSectors(), fn($sector) => !$sector->hasPlanet());
-		$planetSector = array_rand_value($sectors);
-		$planet = $planetSector->createPlanet(PlanetTypeID::Outpost, inhabitableTime: 0);
+		// Claim an unowned Sentinel Outpost for the leader, or create one in a random sector.
+		$planet = array_find(
+			$galaxy->getPlanets(),
+			fn($planet) => $planet->getTypeID() === PlanetTypeID::Outpost && !$planet->hasOwner(),
+		);
+		if ($planet === null) {
+			$sectors = array_filter($galaxy->getSectors(), fn($sector) => !$sector->hasPlanet());
+			$planetSector = array_rand_value($sectors);
+			$planet = $planetSector->createPlanet(PlanetTypeID::Outpost, inhabitableTime: 0);
+		} else {
+			$planet->setInhabitableTime(0);
+		}
 		$planet->setOwnerPlayerID($alliance->getLeaderPlayerID());
 		$planet->setName($alliance->getAllianceName() . ' Stronghold');
 		$planet->setBuildingsToMax();

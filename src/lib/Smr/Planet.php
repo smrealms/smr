@@ -912,6 +912,7 @@ class Planet implements NormalCombatantInterface {
 					'owner_player_id' => $this->ownerPlayerID,
 					'password' => $this->password,
 					'planet_name' => $this->planetName,
+					'inhabitable_time' => $this->inhabitableTime,
 					'shields' => $this->shields,
 					'armour' => $this->armour,
 					'drones' => $this->drones,
@@ -1186,6 +1187,14 @@ class Planet implements NormalCombatantInterface {
 
 	public function getInhabitableTime(): int {
 		return $this->inhabitableTime;
+	}
+
+	public function setInhabitableTime(int $inhabitableTime): void {
+		if ($this->inhabitableTime === $inhabitableTime) {
+			return;
+		}
+		$this->inhabitableTime = $inhabitableTime;
+		$this->hasChanged = true;
 	}
 
 	public function getExamineHREF(): string {
