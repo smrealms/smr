@@ -44,7 +44,7 @@ class Race {
 	 * Note: Some playable races may be excluded on a game-by-game basis
 	 * by omitting racial HQ locations. See Game::getPlayableRaceIDs.
 	 *
-	 * @return array<int>
+	 * @return list<int>
 	 */
 	public static function getPlayableIDs(): array {
 		return array_keys(self::getPlayableNames());

@@ -12,6 +12,7 @@ use Smr\Npc\NpcType;
 use Smr\NpcLock;
 use Smr\Page\AccountPage;
 use Smr\Player;
+use Smr\Race;
 use Smr\ShipType;
 use Smr\Template;
 
@@ -43,7 +44,7 @@ class NpcManage extends AccountPage {
 
 		$npcs = [];
 		$db = Database::getInstance();
-		$dbResult = $db->select('npc_accounts');
+		$dbResult = $db->select('npc_accounts', orderBy: ['account_id']);
 		foreach ($dbResult->records() as $dbRecord) {
 			$accountID = $dbRecord->getInt('account_id');
 
@@ -56,6 +57,7 @@ class NpcManage extends AccountPage {
 				'default_player_name' => htmlentities($dbRecord->getString('default_player_name')),
 				'default_alliance' => htmlentities($dbRecord->getString('default_alliance_name')),
 				'href' => $page->href(),
+				'race_id' => RACE_ALSKANT,
 				'player' => null,
 			];
 		}
@@ -95,9 +97,9 @@ class NpcManage extends AccountPage {
 				playerID: $npc->getPlayerID(),
 				gameID: $selectedGameID,
 			)->href();
+			$npcs[$accountID]['race_id'] = $npc->getRaceID();
 			$npcs[$accountID]['player'] = [
 				'name' => $npc->getDisplayName(),
-				'race' => $npc->getRaceName(),
 				'alliance' => $npc->getAllianceDisplayName(),
 				'ship' => ShipType::get($npc->getShipTypeID())->getName(),
 				'disable_toggles' => (
@@ -107,6 +109,18 @@ class NpcManage extends AccountPage {
 				...$npcPlayerSettings[$npc->getPlayerID()],
 			];
 			$npcPlayers[] = $npc;
+		}
+
+		// Empty rows use the next playable race after the preceding created NPC.
+		$raceIDs = Race::getPlayableIDs();
+		$defaultRaceID = RACE_ALSKANT;
+		foreach ($npcs as $accountID => $row) {
+			if ($row['player'] === null) {
+				$npcs[$accountID]['race_id'] = $defaultRaceID;
+				continue;
+			}
+			$index = array_search($row['race_id'], $raceIDs, true);
+			$defaultRaceID = $index === false ? RACE_ALSKANT : ($raceIDs[$index + 1] ?? RACE_ALSKANT);
 		}
 
 		// Get galaxy/alliance options for NPC galaxies

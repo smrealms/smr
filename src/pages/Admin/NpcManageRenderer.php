@@ -8,7 +8,7 @@ class NpcManageRenderer {
 
 	/**
 	 * @param list<array{Name: string, ID: int, Selected: bool}> $Games
-	 * @param array<int, array{default_player_name: string, default_alliance: string, href: string, player: ?array{active: bool, working: bool, lock_ship: bool, disable_toggles: bool, name: string, type: \Smr\Npc\NpcType, race: string, alliance: string, ship: string}}> $Npcs
+	 * @param array<int, array{default_player_name: string, default_alliance: string, href: string, race_id: int, player: ?array{active: bool, working: bool, lock_ship: bool, disable_toggles: bool, name: string, type: \Smr\Npc\NpcType, alliance: string, ship: string}}> $Npcs
 	 * @param list<\Smr\Galaxy> $NpcGalaxyChoices
 	 * @param array<int, string> $NpcGalaxyAllianceChoices
 	 * @param array<int, \Smr\ShipType> $ShipTypes
@@ -65,8 +65,8 @@ class NpcManageRenderer {
 							<td><input form="<?php echo $formID; ?>" required name="player_name" value="<?php echo $npc['default_player_name']; ?>" /></td>
 							<td>
 								<select form="<?php echo $formID; ?>" name="race_id"><?php
-									foreach (Race::getPlayableIDs() as $raceID) { ?>
-										<option value="<?php echo $raceID; ?>"><?php echo Race::getName($raceID); ?></option><?php
+									foreach (Race::getPlayableNames() as $raceID => $raceName) { ?>
+										<option value="<?php echo $raceID; ?>" <?php if ($raceID === $npc['race_id']) { ?>selected<?php } ?>><?php echo $raceName; ?></option><?php
 									} ?>
 								</select>
 							</td>
@@ -91,7 +91,7 @@ class NpcManageRenderer {
 							</td>
 							<td><?php echo $npcPlayer['type']->value; ?></td>
 							<td><?php echo $npcPlayer['name']; ?></td>
-							<td><?php echo $npcPlayer['race']; ?></td>
+							<td><?php echo Race::getName($npc['race_id']); ?></td>
 							<td><?php echo $npcPlayer['alliance']; ?></td>
 							<td><?php echo $npcPlayer['ship']; ?></td>
 							<td class="center">
