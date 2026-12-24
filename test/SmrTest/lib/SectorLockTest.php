@@ -2,10 +2,12 @@
 
 namespace SmrTest\lib;
 
+use Doctrine\DBAL\Connection;
 use Exception;
 use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Smr\Container\DiContainer;
+use Smr\Database;
 use Smr\Epoch;
 use Smr\Exceptions\SectorLockTimeout;
 use Smr\Exceptions\UserError;
@@ -132,6 +134,48 @@ class SectorLockTest extends BaseIntegrationSpec {
 		self::assertTrue($lock->release());
 		// Expect that we can call release again without throwing
 		self::assertFalse($lock->release());
+	}
+
+	public function test_release_allows_concurrent_queue_insert(): void {
+		// Releasing the only queue entry also runs stale-lock cleanup on the empty queue.
+		// The old DELETE by timestamp could lock the gap where the next entry would go.
+		$lock = SectorLock::getInstance();
+		$lock->acquire(1, 1, 1);
+		$lock->release();
+
+		// BaseIntegrationSpec keeps the first connection's transaction open after release(),
+		// so a second connection can test for that gap lock without racing the cleanup.
+		$other = DiContainer::makeClass(Connection::class);
+		// Fail quickly if the insert blocks. A successful insert returns immediately.
+		$other->executeStatement('SET SESSION innodb_lock_wait_timeout = 1');
+		$other->beginTransaction();
+		try {
+			// Another player should be able to join the queue for a different sector.
+			self::assertSame(1, $other->insert('locks_queue', [
+				'game_id' => 1,
+				'player_id' => 2,
+				'sector_id' => 2,
+				'timestamp' => Epoch::time(),
+			]));
+		} finally {
+			$other->rollBack();
+			$other->close();
+		}
+	}
+
+	public function test_release_cleans_up_only_expired_entries_and_own_lock(): void {
+		$db = Database::getInstance();
+		$other = ['game_id' => 1, 'player_id' => 2, 'sector_id' => 2];
+		$expiredID = $db->insertAutoIncrement('locks_queue', [...$other, 'timestamp' => 0]);
+		$freshID = $db->insertAutoIncrement('locks_queue', [...$other, 'timestamp' => Epoch::time()]);
+
+		$lock = SectorLock::getInstance();
+		$lock->acquire(1, 1, 1);
+		$lock->release();
+
+		self::assertFalse($db->select('locks_queue', ['lock_id' => $expiredID])->hasRecord());
+		self::assertTrue($db->select('locks_queue', ['lock_id' => $freshID])->hasRecord());
+		self::assertFalse($db->select('locks_queue', ['game_id' => 1, 'player_id' => 1])->hasRecord());
 	}
 
 	public function test_isActive(): void {

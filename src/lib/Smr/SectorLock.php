@@ -165,10 +165,15 @@ class SectorLock {
 		$db->delete('locks_queue', ['lock_id' => $this->lockID]);
 		$this->lockID = null;
 
-		// Clean up stale locks separately to avoid deadlocks between indexes.
-		$db->write('DELETE FROM locks_queue WHERE timestamp < :lock_time', [
+		// A timestamp range DELETE can lock the timestamp index before the primary
+		// key, in the opposite order from a concurrent release by lock_id.
+		// Queue entries never change, so we can read expired IDs and delete by primary key.
+		$expired = $db->read('SELECT lock_id FROM locks_queue WHERE timestamp < :lock_time', [
 			'lock_time' => Epoch::time() - self::LOCK_DURATION,
 		]);
+		foreach ($expired->records() as $record) {
+			$db->delete('locks_queue', ['lock_id' => $record->getInt('lock_id')]);
+		}
 		return true;
 	}
 
