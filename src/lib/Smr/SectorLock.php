@@ -87,7 +87,9 @@ class SectorLock {
 		]);
 
 		// Return once we are next in the queue.
-		for ($i = 0; $i < 250; ++$i) {
+		$checks = 0;
+		$locksInQueue = null;
+		while ($checks < 250) {
 			if (time() - Epoch::time() > self::RETRY_DURATION) {
 				break;
 			}
@@ -109,6 +111,7 @@ class SectorLock {
 				'lock_id' => $db->escapeNumber($this->lockID),
 			]);
 			$locksInQueue = $dbResult->record()->getInt('COUNT(*)');
+			++$checks;
 			if ($locksInQueue === 0) {
 				return true;
 			}
@@ -128,7 +131,11 @@ class SectorLock {
 		}
 
 		$this->setFailed();
-		throw new SectorLockTimeout('Sector lock acquisition timed out!');
+
+		throw new SectorLockTimeout(
+			'Sector lock acquisition timed out for player ' . $playerID . ' in sector ' . $sectorID
+			. ' after ' . $checks . ' checks with ' . ($locksInQueue ?? 'unknown') . ' locks ahead in the queue.',
+		);
 	}
 
 	public function getSectorID(): int {
