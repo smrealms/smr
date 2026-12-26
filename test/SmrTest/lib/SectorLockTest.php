@@ -106,9 +106,11 @@ class SectorLockTest extends BaseIntegrationSpec {
 
 		$lock = SectorLock::getInstance();
 		$this->expectException(SectorLockTimeout::class);
-		$this->expectExceptionMessageIs('Sector lock acquisition timed out!');
+		$this->expectExceptionMessageIs(
+			'Sector lock acquisition timed out for player 2 in sector 3 after 0 checks with unknown locks ahead in the queue.',
+		);
 		try {
-			$lock->acquire(1, 1, 1);
+			$lock->acquire(1, 2, 3);
 		} catch (SectorLockTimeout $exception) {
 			self::assertTrue($lock->hasFailed());
 			self::assertFalse($lock->isActive());
