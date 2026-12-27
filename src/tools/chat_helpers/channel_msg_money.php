@@ -21,13 +21,13 @@ function shared_channel_msg_money(Player $player): array {
 
 	// get money on ships and personal bank accounts
 	$db = Database::getInstance();
-	$dbResult = $db->read('SELECT IFNULL(SUM(credits), 0) as total_onship, IFNULL(SUM(bank), 0) as total_onbank FROM player WHERE alliance_id = :alliance_id AND game_id = :game_id', [
+	$dbResult = $db->read('SELECT IFNULL(SUM(credits), 0) AS total_onship, IFNULL(SUM(bank), 0) AS total_onbank FROM player WHERE alliance_id = :alliance_id AND game_id = :game_id AND npc = \'FALSE\'', [
 		'alliance_id' => $player->getAllianceID(),
 		'game_id' => $player->getGameID(),
 	]);
 
 	$dbRecord = $dbResult->record();
-	$result[] = 'Alliance members carry a total of ' . number_format($dbRecord->getInt('total_onship')) . ' credits with them';
+	$result[] = 'Alliance members (excluding NPCs) carry a total of ' . number_format($dbRecord->getInt('total_onship')) . ' credits with them';
 	$result[] = 'and keep a total of ' . number_format($dbRecord->getInt('total_onbank')) . ' credits in their personal bank accounts.';
 
 	// get money on planets
