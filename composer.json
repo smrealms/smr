@@ -16,7 +16,7 @@
 		"phpmailer/phpmailer": "7.5.0",
 		"react/child-process": "0.6.7",
 		"react/event-loop": "1.6.0",
-		"team-reflex/discord-php": "10.71.*",
+		"team-reflex/discord-php": "10.79.*",
 		"vanilla/nbbc": "3.0.0"
 	},
 	"autoload": {
