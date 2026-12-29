@@ -12,7 +12,7 @@
 		"league/oauth2-facebook": "2.3.0",
 		"league/oauth2-google": "5.0.0",
 		"php": "^8.5",
-		"php-di/php-di": "7.1.1",
+		"php-di/php-di": "7.1.2",
 		"phpmailer/phpmailer": "7.5.0",
 		"react/child-process": "0.6.7",
 		"react/event-loop": "1.6.0",
